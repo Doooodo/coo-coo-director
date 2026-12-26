@@ -81,7 +81,7 @@
     @media (min-width: 680px) {
       .app-shell {
         padding: 18px 20px;
-        align-items: center;
+        align-items: safe center;
       }
     }
 
@@ -98,8 +98,9 @@
 
     @media (min-width: 680px) {
       .dossier-frame {
-        min-height: 760px;
-        max-height: 92dvh;
+        height: min(760px, calc(100dvh - 36px));
+        min-height: 0;
+        max-height: none;
         border: 2px solid var(--ink);
         border-radius: 6px;
         box-shadow:
@@ -371,6 +372,8 @@
       .game-screen {
         min-height: 0;
         height: 100%;
+        overflow-y: auto;
+        overscroll-behavior: contain;
       }
     }
 
@@ -1482,6 +1485,91 @@
       .decision-btn-sub {
         font-size: 11px;
       }
+    }
+
+    /* ==================== DESKTOP (≥680px): 내부 스크롤 대응 & 짧은 높이 압축 ==================== */
+    @media (min-width: 680px) {
+      .card-stage {
+        flex: 1 0 auto;
+      }
+
+      .decision-bar {
+        position: sticky;
+        bottom: 0;
+        z-index: 6;
+      }
+    }
+
+    /* 낮은 데스크톱 뷰포트(1280×720, 1366×768 등): 여백을 줄여 프레임 안에 맞춤 */
+    @media (min-width: 680px) and (max-height: 800px) {
+      .city-banner-wrap { height: 52px; }
+      .metrics-bar { padding: 8px 12px; }
+      .ordinance-strip { padding: 3px 12px; }
+      .card-stage { padding: 6px 16px; }
+      .news-ticker { min-height: 40px; padding: 6px 14px; }
+      .decision-bar {
+        padding-top: 8px;
+        padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+      }
+    }
+
+    /* ==================== SHORT VIEWPORT COMPACTION ==================== */
+    /* 701~760px 높이(1280×720 등): 타이틀이 프레임 안에 들어오도록 살짝 압축 */
+    @media (min-width: 680px) and (max-height: 760px) {
+      .title-screen { padding: 14px 18px 14px; gap: 10px; }
+      .certificate-inner { padding: 14px 16px 12px; }
+      .cert-meta { margin-bottom: 8px; padding-bottom: 6px; }
+      .cert-emblem { width: 56px; height: 56px; margin: 0 auto 6px; }
+      .cert-game-title { margin-bottom: 10px; }
+      .cert-body { line-height: 1.65; margin-bottom: 10px; }
+      .cert-rules { padding: 10px 4px; margin: 10px 0 12px; }
+      .cert-sign-row { margin-top: 8px; }
+      .title-actions { gap: 8px; }
+    }
+
+    /* ≤700px 높이(375×667, 360×640, 1024×600 등): 더 압축 */
+    @media (max-height: 700px) {
+      /* 타이틀(임명장): '출근하기'·'엔딩 도감' 버튼이 첫 화면에 들어오도록 압축 */
+      .title-screen { padding: 10px 14px 12px; gap: 8px; }
+      .certificate-inner { padding: 12px 12px 10px; }
+      .cert-meta { font-size: 11px; margin-bottom: 6px; padding-bottom: 5px; }
+      .cert-emblem { width: 42px; height: 42px; margin: 0 auto 2px; }
+      .cert-heading { font-size: 24px; margin-bottom: 2px; }
+      .cert-game-title { font-size: 14px; margin-bottom: 8px; }
+      .cert-body { font-size: 13px; line-height: 1.55; margin-bottom: 8px; }
+      .cert-rules { padding: 8px 2px; margin: 8px 0; gap: 6px 8px; font-size: 11.5px; }
+      .cert-rule-icon { font-size: 12.5px; }
+      .cert-sign-row { margin-top: 6px; }
+      .cert-record { font-size: 11px; line-height: 1.4; }
+      .cert-record strong { font-size: 12.5px; }
+      .cert-mayor-sign { font-size: 12.5px; gap: 6px; }
+      .cert-seal { width: 34px; height: 34px; font-size: 8.5px; }
+      .title-actions { gap: 6px; }
+      .btn-primary { min-height: 46px; padding: 9px 16px; font-size: 15px; }
+      .btn-secondary { min-height: 38px; padding: 7px 14px; font-size: 13px; }
+      .title-hint { font-size: 11px; margin-top: 0; }
+
+      /* 게임 화면: 상단 크롬을 살짝 압축해 작은 폰에서도 결재 버튼까지 한 화면에 */
+      .game-header { padding: 5px 14px; }
+      .city-banner-wrap { height: 46px; }
+      .metrics-bar { padding: 6px 12px; }
+      .card-stage { padding: 8px 16px 6px; }
+      .news-ticker { min-height: 36px; padding: 5px 14px; }
+      .news-text { font-size: 12px; line-height: 1.3; }
+      .decision-bar { padding: 6px 12px calc(8px + env(safe-area-inset-bottom, 0px)); gap: 8px; }
+      .decision-btn { min-height: 56px; }
+    }
+
+    @media (max-height: 650px) {
+      /* 360×640 이하 등 극단적으로 낮은 화면: 한 번 더 압축 */
+      .icon-btn { height: 32px; }
+      .city-banner-wrap { height: 40px; }
+      .metrics-bar { padding: 4px 12px; }
+      .card-stage { padding: 6px 16px 4px; }
+      .news-ticker { min-height: 32px; padding: 4px 14px; }
+      .news-text { font-size: 11.5px; }
+      .decision-bar { padding: 4px 12px calc(6px + env(safe-area-inset-bottom, 0px)); }
+      .decision-btn { min-height: 52px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -3349,6 +3437,7 @@
       const ORDINANCE_SPECS = {
         '제2026-006호': {
           id: 'ord_poop_ins',
+          docNo: '제2026-심01호',
           name: '배설물 위로금 조례',
           author: 'mayor',
           duration: 6,
@@ -3357,6 +3446,7 @@
         },
         '제2026-014호': {
           id: 'ord_vending',
+          docNo: '제2026-심02호',
           name: '모이 자판기 후원 조례',
           author: 'mayor',
           duration: 6,
@@ -3365,6 +3455,7 @@
         },
         '제2026-016호': {
           id: 'ord_paparazzi',
+          docNo: '제2026-심03호',
           name: '구구파라치 포상 조례',
           author: 'park',
           duration: 7,
@@ -3373,6 +3464,7 @@
         },
         '제2026-023호': {
           id: 'ord_hawk',
+          docNo: '제2026-심04호',
           name: '맹금류 순찰 용역 조례',
           author: 'park',
           duration: 7,
@@ -3381,6 +3473,7 @@
         },
         '제2026-004호': {
           id: 'ord_tower',
+          docNo: '제2026-심05호',
           name: '구구 타워 운영 조례',
           author: 'choi',
           duration: 7,
@@ -3389,6 +3482,7 @@
         },
         '제2026-017호': {
           id: 'ord_contraceptive',
+          docNo: '제2026-심06호',
           name: '윤리 피임모이 조례',
           author: 'choi',
           duration: 8,
@@ -3397,6 +3491,7 @@
         },
         '제2026-005호': {
           id: 'ord_mint',
+          docNo: '제2026-심07호',
           name: '민트 안개 분사 조례',
           author: 'oh',
           duration: 6,
@@ -3405,6 +3500,7 @@
         },
         '제2026-009호': {
           id: 'ord_aiscream',
+          docNo: '제2026-심08호',
           name: 'AI 천적 음향 조례',
           author: 'oh',
           duration: 6,
@@ -4960,7 +5056,7 @@
 
       function buildOrdinanceReviewCard(ord) {
         return {
-          docNo: `조례심사-${ord.id.slice(4, 9).toUpperCase()}`,
+          docNo: `조례심사-${ord.docNo || '제2026-심00호'}`,
           category: 'review',
           author: ord.author,
           reviewOrdinance: ord,
@@ -5354,11 +5450,18 @@
       /* =========================================================================
          10. UI UPDATES & PREVIEW DOTS
       ========================================================================= */
+      function resetWindowScroll() {
+        window.scrollTo(0, 0);
+        document.body.scrollTop = 0;
+        document.documentElement.scrollTop = 0;
+      }
+
       function showScreen(name) {
         state.screen = name;
         Object.keys(els.screens).forEach(k => {
           els.screens[k].classList.toggle('active', k === name);
         });
+        resetWindowScroll();
         if (name === 'title') {
           updateTitleRecords();
         }
@@ -5430,8 +5533,11 @@
         }).filter(Boolean).join('');
 
         els.ordinanceDetail.style.display = 'flex';
+        const statusLine = selected.pendingReview
+          ? '재결정 심사 대기 (연장/폐지 가능)'
+          : `의무 잔여 ${selected.remaining}일 (중도 철회 불가)`;
         els.ordinanceDetail.innerHTML = `
-          <span><b>${selected.name}</b> · 의무 잔여 ${selected.remaining}일 (중도 철회 불가)</span>
+          <span><b>${selected.name}</b> · ${statusLine}</span>
           <span class="ordinance-detail-effects">${effHtml}</span>
         `;
       }
@@ -5609,9 +5715,12 @@
         const fDelta = computeOptionFactionDelta(state.currentCard, option);
         const fAnyChange = FACTION_KEYS.some(fk => fDelta[fk] !== 0);
 
+        // 지지율 예고점: factionDelta 선택지는 실제 반영되는 3계층 델타 평균으로 표시
+        const fAvg = Math.round((fDelta.merchant + fDelta.resident + fDelta.senior) / 3);
+        const previewPublic = option.factionDelta ? fAvg : (effects.public || (fAnyChange ? fAvg : 0));
         METRIC_KEYS.forEach(k => {
           const delta = k === 'public'
-            ? (effects.public || (fAnyChange ? Math.round((fDelta.merchant + fDelta.resident + fDelta.senior) / 3) : 0))
+            ? previewPublic
             : (effects[k] || 0);
           const dot = metricEls[k].dot;
           if (delta !== 0 || (k === 'public' && fAnyChange)) {
@@ -5622,6 +5731,13 @@
           }
         });
         if (state.isFactionDrawerOpen) renderFactionDrawer();
+      }
+
+      // 임기를 즉시 끝내는 선택지(히든 엔딩 등)에 붙이는 경고 문구
+      function endingWarningSuffix(option) {
+        if (!option || !option.specialEnding) return '';
+        if (option.label.includes('임기 종료')) return '';
+        return ' · ⚠ 임기 종료';
       }
 
       function renderCard(card, animateEnter) {
@@ -5736,8 +5852,8 @@
           els.btnReject.style.display = 'flex';
           els.btnApprove.style.display = 'flex';
           els.btnIntelKeep.style.display = 'none';
-          els.btnRejectSub.textContent = card.reject.label;
-          els.btnApproveSub.textContent = card.approve.label;
+          els.btnRejectSub.textContent = card.reject.label + endingWarningSuffix(card.reject);
+          els.btnApproveSub.textContent = card.approve.label + endingWarningSuffix(card.approve);
           els.btnApprove.disabled = false;
           els.btnReject.disabled = false;
           els.docFooterGuide.textContent = '좌측 스와이프: 반려 / 우측 스와이프: 승인 · 버튼에 올리면 변동 지표 예고';
@@ -5754,6 +5870,8 @@
         els.swipeHintBanner.textContent = '';
         els.stampOverlay.className = 'stamp-overlay';
 
+        // 낮은 데스크톱 화면의 내부 스크롤(게임 화면)도 새 카드마다 맨 위로
+        els.screens.game.scrollTop = 0;
         setPreviewSide(null);
       }
 
@@ -5795,6 +5913,7 @@
         state.isResolving = false;
 
         showScreen('game');
+        resetWindowScroll();
         renderMetrics(null);
         renderOrdinanceStrip();
         renderCard(state.currentCard, true);
@@ -5812,7 +5931,10 @@
         state.triggeredFactionEvents = {};
         state.lastSpecialDay = 30;
         if (state.randomPool.length < 18) {
-          state.randomPool = state.randomPool.concat(shuffleArray(RANDOM_EVENTS));
+          // 1기 잔여 카드와 중복되지 않게, 풀에 남은 카드(docNo)는 빼고 새로 채움
+          const remainingIds = new Set(state.randomPool.map(c => c.docNo));
+          const freshCards = RANDOM_EVENTS.filter(c => !remainingIds.has(c.docNo));
+          state.randomPool = state.randomPool.concat(shuffleArray(freshCards));
         }
 
         state.currentCard = pickNextCard();
