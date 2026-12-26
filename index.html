@@ -167,6 +167,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 4px 8px;
       font-size: 12px;
       color: var(--ink-muted);
       font-family: var(--font-mono);
@@ -435,6 +437,116 @@
       background: rgba(255, 253, 248, 0.14);
     }
 
+    /* Compact Bureaucratic Language Toggle (KR / EN) */
+    .lang-toggle {
+      display: inline-flex;
+      align-items: center;
+      border: 1.5px solid var(--ink);
+      border-radius: 3px;
+      overflow: hidden;
+      background: #FAF5E8;
+      flex-shrink: 0;
+    }
+
+    .lang-toggle button {
+      padding: 2px 7px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      line-height: 1.35;
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+
+    .lang-toggle button.active {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .lang-toggle.on-dark {
+      border-color: rgba(255, 253, 248, 0.35);
+      background: rgba(255, 253, 248, 0.08);
+      height: 36px;
+    }
+
+    .lang-toggle.on-dark button {
+      height: 100%;
+      padding: 0 7px;
+      color: rgba(255, 253, 248, 0.72);
+    }
+
+    .lang-toggle.on-dark button.active {
+      background: var(--paper);
+      color: var(--ink);
+    }
+
+    .cert-meta-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .paper-masthead-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* English Transcreation Typography Adjustments */
+    html[lang="en"] .cert-heading {
+      font-size: 24px;
+      letter-spacing: 0.12em;
+      text-indent: 0.12em;
+    }
+
+    html[lang="en"] .cert-seal {
+      font-size: 8.5px;
+      letter-spacing: 0.06em;
+      line-height: 1.15;
+    }
+
+    html[lang="en"] .approval-box {
+      grid-template-columns: 35px 35px 50px;
+      font-size: 8.5px;
+      letter-spacing: 0.02em;
+    }
+
+    html[lang="en"] .stamp-main {
+      font-size: 17px;
+      letter-spacing: 0.07em;
+    }
+
+    html[lang="en"] .stamp-sub {
+      font-size: 8.5px;
+      letter-spacing: 0.03em;
+    }
+
+    html[lang="en"] .metric-name {
+      font-size: 10.5px;
+    }
+
+    html[lang="en"] .paper-name {
+      font-size: 17px;
+      letter-spacing: 0.06em;
+    }
+
+    html[lang="en"] .paper-extra {
+      letter-spacing: 0.08em;
+    }
+
+    @media (max-height: 650px) {
+      .lang-toggle.on-dark { height: 32px; }
+    }
+
+    @media (max-width: 420px) {
+      html[lang="en"] .metric-name { font-size: 9.5px; }
+      html[lang="en"] .cert-meta { font-size: 10.5px; }
+      html[lang="en"] .cert-heading { font-size: 20px; letter-spacing: 0.08em; text-indent: 0.08em; }
+      html[lang="en"] .paper-name { font-size: 14px; letter-spacing: 0.04em; }
+      html[lang="en"] .approval-box { grid-template-columns: 31px 31px 44px; font-size: 8px; }
+    }
+
     /* Live City Mini Banner */
     .city-banner-wrap {
       position: relative;
@@ -504,10 +616,11 @@
     }
 
     .preview-dot-slot {
-      height: 12px;
+      height: 14px;
       display: flex;
       align-items: center;
       justify-content: center;
+      gap: 3px;
     }
 
     .preview-dot {
@@ -517,6 +630,7 @@
       background: var(--ink);
       opacity: 0;
       transform: scale(0.3);
+      flex-shrink: 0;
       transition: opacity 0.16s ease, transform 0.16s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.16s ease;
     }
 
@@ -526,8 +640,8 @@
     }
 
     .preview-dot.active.major {
-      width: 10px;
-      height: 10px;
+      width: 9px;
+      height: 9px;
     }
 
     .preview-dot.side-approve {
@@ -537,6 +651,27 @@
     .preview-dot.side-reject {
       background: var(--reject);
     }
+
+    .preview-delta {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+      opacity: 0;
+      transform: translateY(2px);
+      transition: opacity 0.14s ease, transform 0.14s ease;
+      white-space: nowrap;
+    }
+
+    .preview-delta.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .preview-delta.pos { color: var(--good); }
+    .preview-delta.neg { color: var(--danger); }
+    .preview-delta.zero { color: var(--ink-muted); }
 
     .metric-top {
       display: flex;
@@ -1107,6 +1242,50 @@
       max-width: 100%;
     }
 
+    .ending-guard-badge {
+      display: inline-block;
+      margin-top: 2px;
+      padding: 1px 6px;
+      background: #FFF3B0;
+      color: #5C3A00;
+      border: 1px solid #C68A00;
+      border-radius: 3px;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      line-height: 1.3;
+      white-space: nowrap;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Ripple Foreshadowing Toast */
+    .ripple-hint-toast {
+      position: absolute;
+      top: 6px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-8px);
+      z-index: 25;
+      pointer-events: none;
+      opacity: 0;
+      background: rgba(31, 42, 68, 0.94);
+      color: #F6E6B4;
+      border: 1.5px solid #C69C3A;
+      border-radius: 4px;
+      padding: 5px 12px;
+      font-size: 11.5px;
+      font-weight: 800;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      transition: opacity 0.22s ease, transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .ripple-hint-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
     /* ==================== RESULT SCREEN (신문 호외) ==================== */
     .result-screen {
       padding: 16px;
@@ -1350,9 +1529,11 @@
 
     .codex-summary {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      font-size: 13px;
+      gap: 6px 12px;
+      font-size: 12.5px;
       color: var(--ink-muted);
       padding-bottom: 8px;
       border-bottom: 1.5px solid var(--border);
@@ -1788,6 +1969,271 @@
     .btn-term2:hover { background: #C03838; }
     .btn-term2:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--approve-dark); }
 
+    /* Title Resume Row (side-by-side when mid-run save exists to preserve compact height) */
+    .title-primary-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .title-primary-row.has-resume {
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    }
+
+    .title-primary-row.has-resume > button {
+      min-width: 0;
+    }
+
+    .btn-resume {
+      width: 100%;
+      min-height: 52px;
+      padding: 10px 10px;
+      background: #1F7A4C;
+      color: var(--paper);
+      font-size: 14.5px;
+      font-weight: 900;
+      border: 2px solid #145334;
+      border-radius: 4px;
+      box-shadow: 0 4px 0 #145334;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      line-height: 1.2;
+      transition: transform 0.14s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.14s ease;
+    }
+
+    .btn-resume:hover { background: #196840; }
+    .btn-resume:active { transform: translateY(2px); box-shadow: 0 1px 0 #145334; }
+    .btn-resume small {
+      font-size: 10.5px;
+      font-weight: 700;
+      opacity: 0.92;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 420px) {
+      .title-primary-row.has-resume .btn-primary {
+        font-size: 13.5px;
+        padding: 10px 8px;
+      }
+      .btn-resume {
+        font-size: 13.5px;
+        padding: 8px 8px;
+      }
+      .ending-guard-badge {
+        font-size: 9.5px;
+        padding: 1px 4px;
+      }
+    }
+
+    @media (max-height: 700px) {
+      .btn-resume { min-height: 46px; padding: 7px 10px; font-size: 13.5px; }
+    }
+
+    /* Term 2 Active Special Mission Strip */
+    .term2-mission-bar {
+      background: #FFF6DC;
+      border-bottom: 1.5px solid #B58522;
+      padding: 4px 12px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #5C4108;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2px 8px;
+      flex-shrink: 0;
+      line-height: 1.3;
+    }
+
+    .term2-mission-bar.is-alert {
+      background: #FDEAEA;
+      border-bottom-color: var(--danger);
+      color: #8F1D1D;
+    }
+
+    .term2-mission-bar strong {
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    /* Term 2 Special Mission Picker inside Renewal Offer */
+    .term2-mission-picker {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    @media (max-width: 560px) {
+      .term2-mission-picker {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .term2-mission-opt {
+      text-align: left;
+      padding: 8px 9px;
+      background: #FAF5E8;
+      border: 1.5px solid var(--border);
+      border-radius: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      color: var(--ink);
+      cursor: pointer;
+      transition: border-color 0.14s ease, background-color 0.14s ease;
+    }
+
+    .term2-mission-opt:hover {
+      border-color: var(--ink);
+    }
+
+    .term2-mission-opt.selected {
+      background: #FFF8E6;
+      border: 2px solid var(--approve);
+      box-shadow: inset 0 0 0 1px rgba(214, 69, 69, 0.18);
+    }
+
+    .term2-mission-opt-title {
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .term2-mission-opt.selected .term2-mission-opt-title {
+      color: var(--approve);
+    }
+
+    .term2-mission-opt-desc {
+      font-size: 10.5px;
+      line-height: 1.35;
+      color: var(--ink-muted);
+      word-break: keep-all;
+    }
+
+    /* Ordinance Synergy Chip */
+    .synergy-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 6px;
+      background: #1F7A4C;
+      color: #FFFDF8;
+      border-radius: 3px;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .ordinance-tab.has-synergy {
+      border-color: #1F7A4C;
+    }
+
+    .ordinance-synergy-line {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding-top: 5px;
+      margin-top: 2px;
+      border-top: 1px dashed rgba(31, 42, 68, 0.2);
+      font-size: 11.5px;
+      color: #145334;
+      font-weight: 700;
+    }
+
+    /* Newspaper 30-Day Chronicle */
+    .chronicle-box {
+      margin-top: 12px;
+      border-top: 2px solid var(--ink);
+      padding-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .chronicle-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .chronicle-title {
+      font-family: var(--font-serif);
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    .chronicle-sub {
+      font-size: 10.5px;
+      color: var(--ink-muted);
+      font-weight: 700;
+    }
+
+    .chronicle-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .chronicle-item {
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+      font-size: 11.5px;
+      line-height: 1.4;
+      color: var(--ink);
+      padding: 3px 0;
+      border-bottom: 1px dotted rgba(31, 42, 68, 0.16);
+      word-break: keep-all;
+    }
+
+    .chronicle-item:last-child {
+      border-bottom: none;
+    }
+
+    .chronicle-day {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--ink-muted);
+      flex-shrink: 0;
+      min-width: 44px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .chronicle-tag {
+      font-size: 10.5px;
+      font-weight: 900;
+      color: var(--approve);
+      flex-shrink: 0;
+    }
+
+    .chronicle-tag.tag-ord { color: #1F7A4C; }
+    .chronicle-tag.tag-event { color: #2B5B84; }
+    .chronicle-tag.tag-syn { color: #8A5A00; }
+
     /* ==================== PHYSICAL MAIL & INTEL DOCUMENT THEMES ==================== */
     .card-deco {
       position: absolute;
@@ -2138,8 +2584,14 @@
             <span class="cert-corner br" aria-hidden="true"></span>
 
             <div class="cert-meta">
-              <span>메트로폴리스 C 인사발령 제2026-01호</span>
-              <span>연봉 3억 원정</span>
+              <span id="t-cert-order">메트로폴리스 C 인사발령 제2026-01호</span>
+              <span class="cert-meta-right">
+                <span id="t-cert-salary">연봉 3억 원정</span>
+                <span class="lang-toggle" role="group" aria-label="Language">
+                  <button type="button" data-lang-btn="ko" class="active">KR</button>
+                  <button type="button" data-lang-btn="en">EN</button>
+                </span>
+              </span>
             </div>
 
             <!-- City Crest SVG -->
@@ -2156,10 +2608,10 @@
               <polygon points="27,25 22,26 27,28" fill="#A88438"/>
             </svg>
 
-            <h1 class="cert-heading">임명장</h1>
-            <p class="cert-game-title">비둘기 대책본부 : 구구국장</p>
+            <h1 id="t-cert-heading" class="cert-heading">임명장</h1>
+            <p id="t-cert-game-title" class="cert-game-title">비둘기 대책본부 : 구구국장</p>
 
-            <p class="cert-body">
+            <p id="t-cert-body" class="cert-body">
               귀하를 <strong>메트로폴리스 C 초대 비둘기 대책국장</strong>에 임명함.<br/>
               향후 30일간 매일 상정되는 기안서를 <strong>승인</strong> 또는 <strong>반려</strong>하여<br/>
               비둘기 천국이 된 도시를 정화하고 임기를 완수하시오.
@@ -2168,43 +2620,49 @@
             <div class="cert-rules">
               <div class="cert-rule-item">
                 <span class="cert-rule-icon" aria-hidden="true">🧹</span>
-                <span><b>청결도</b> 0이면 파면 · 30일 종료 시 <b>70 이상</b> 승리</span>
+                <span id="t-rule-clean"><b>청결도</b> 0이면 파면 · 30일 종료 시 <b>70 이상</b> 승리</span>
               </div>
               <div class="cert-rule-item">
                 <span class="cert-rule-icon" aria-hidden="true">💰</span>
-                <span><b>예산</b> 0(파산) 또는 100(직무유기) 시 즉시 파면</span>
+                <span id="t-rule-budget"><b>예산</b> 0(파산) 또는 100(직무유기) 시 즉시 파면</span>
               </div>
               <div class="cert-rule-item">
                 <span class="cert-rule-icon" aria-hidden="true">👥</span>
-                <span><b>지지율</b> 0(탄핵) 또는 100(시장 질투) 시 즉시 파면</span>
+                <span id="t-rule-public"><b>지지율</b> 0(탄핵) 또는 100(시장 질투) 시 즉시 파면</span>
               </div>
               <div class="cert-rule-item">
                 <span class="cert-rule-icon" aria-hidden="true">🕊️</span>
-                <span><b>동물권</b> 0(학대 논란) 또는 100(성지화) 시 즉시 파면</span>
+                <span id="t-rule-animal"><b>동물권</b> 0(학대 논란) 또는 100(성지화) 시 즉시 파면</span>
               </div>
             </div>
 
             <div class="cert-sign-row">
               <div class="cert-record">
-                최고 기록: <strong id="title-highscore">0점</strong> · 최장 <strong id="title-bestday">0일</strong><br/>
-                엔딩 수집: <strong id="title-codex-ratio">0 / 11</strong>
+                <span id="t-rec-high-lbl">최고 기록:</span> <strong id="title-highscore">0점</strong> · <span id="t-rec-best-lbl">최장</span> <strong id="title-bestday">0일</strong><br/>
+                <span id="t-rec-end-lbl">엔딩:</span> <strong id="title-codex-ratio">0 / 11</strong> · <span id="t-rec-seen-lbl">발견 공문:</span> <strong id="title-seen-ratio">0 / 0건</strong>
               </div>
               <div class="cert-mayor-sign">
-                <span>메트로폴리스 C 시장</span>
-                <div class="cert-seal" aria-hidden="true">메트로<br/>시장인</div>
+                <span id="t-mayor-sign">메트로폴리스 C 시장</span>
+                <div id="t-cert-seal" class="cert-seal" aria-hidden="true">메트로<br/>시장인</div>
               </div>
             </div>
           </div>
         </div>
 
         <div class="title-actions">
-          <button id="btn-start" class="btn-primary" type="button">
-            <span>출근하기 (1기 · DAY 1 결재 시작)</span>
-          </button>
+          <div id="title-primary-row" class="title-primary-row">
+            <button id="btn-resume" class="btn-resume" type="button" style="display:none;">
+              <span id="t-btn-resume-label">이어하기</span>
+              <small id="btn-resume-meta">1기 · DAY 1</small>
+            </button>
+            <button id="btn-start" class="btn-primary" type="button">
+              <span id="btn-start-label">출근하기 (1기 · DAY 1 결재 시작)</span>
+            </button>
+          </div>
           <button id="btn-title-codex" class="btn-secondary" type="button">
             <span id="title-codex-label">엔딩 도감 (수집 현황 0/11)</span>
           </button>
-          <div class="title-hint">서류 좌우 스와이프 · 하단 버튼 · 키보드(← / →) 모두 지원</div>
+          <div id="t-title-hint" class="title-hint">서류 좌우 스와이프 · 하단 버튼 · 키보드(← / →) 모두 지원</div>
         </div>
       </section>
 
@@ -2217,6 +2675,10 @@
             <span id="hud-goal" class="day-sub">· 목표 청결도 70↑</span>
           </div>
           <div class="header-controls">
+            <span class="lang-toggle on-dark" role="group" aria-label="Language">
+              <button type="button" data-lang-btn="ko" class="active">KR</button>
+              <button type="button" data-lang-btn="en">EN</button>
+            </span>
             <button id="btn-mute" class="icon-btn" type="button" aria-label="음소거 전환" title="사운드 켜기/끄기">
               <svg id="icon-sound-on" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
@@ -2230,10 +2692,13 @@
               </svg>
             </button>
             <button id="btn-home" class="icon-btn" type="button" aria-label="임명장으로 돌아가기" title="타이틀로 돌아가기">
-              <span>임명장</span>
+              <span id="t-btn-home-label">임명장</span>
             </button>
           </div>
         </header>
+
+        <!-- Term 2 Special Mission Active Strip -->
+        <div id="term2-mission-bar" class="term2-mission-bar" style="display:none;" role="status" aria-live="polite"></div>
 
         <!-- Live City Mini Banner -->
         <div class="city-banner-wrap" aria-live="polite">
@@ -2244,10 +2709,10 @@
         <!-- 4 Core Metrics -->
         <div class="metrics-bar" role="region" aria-label="4대 행정 지표">
           <div class="metric-item" id="metric-clean">
-            <div class="preview-dot-slot"><span class="preview-dot" id="dot-clean"></span></div>
+            <div class="preview-dot-slot"><span class="preview-dot" id="dot-clean"></span><span class="preview-delta" id="pdelta-clean"></span></div>
             <div class="metric-top">
               <span class="metric-icon" aria-hidden="true">🧹</span>
-              <span class="metric-name">청결도</span>
+              <span id="t-mname-clean" class="metric-name">청결도</span>
             </div>
             <div class="metric-gauge" id="clean-gauge-box" title="30일 종료 목표: 70 이상">
               <div class="target-mark" id="clean-target-mark"></div>
@@ -2255,55 +2720,55 @@
             </div>
             <div class="metric-value-row">
               <span id="val-clean">35</span>
-              <span class="metric-warn-tag">위험</span>
+              <span class="metric-warn-tag" data-i18n-warn="1">위험</span>
             </div>
             <span class="delta-popup" id="pop-clean"></span>
           </div>
 
           <div class="metric-item" id="metric-budget">
-            <div class="preview-dot-slot"><span class="preview-dot" id="dot-budget"></span></div>
+            <div class="preview-dot-slot"><span class="preview-dot" id="dot-budget"></span><span class="preview-delta" id="pdelta-budget"></span></div>
             <div class="metric-top">
               <span class="metric-icon" aria-hidden="true">💰</span>
-              <span class="metric-name">예산</span>
+              <span id="t-mname-budget" class="metric-name">예산</span>
             </div>
             <div class="metric-gauge">
               <div class="metric-fill" id="fill-budget"></div>
             </div>
             <div class="metric-value-row">
               <span id="val-budget">60</span>
-              <span class="metric-warn-tag">위험</span>
+              <span class="metric-warn-tag" data-i18n-warn="1">위험</span>
             </div>
             <span class="delta-popup" id="pop-budget"></span>
           </div>
 
           <div class="metric-item is-expandable" id="metric-public" role="button" tabindex="0" aria-expanded="false" aria-controls="faction-drawer" title="클릭하여 시민 계층별 민심 상세 보기">
-            <div class="preview-dot-slot"><span class="preview-dot" id="dot-public"></span></div>
+            <div class="preview-dot-slot"><span class="preview-dot" id="dot-public"></span><span class="preview-delta" id="pdelta-public"></span></div>
             <div class="metric-top">
               <span class="metric-icon" aria-hidden="true">👥</span>
-              <span class="metric-name">지지율<span class="metric-caret" aria-hidden="true">▾</span></span>
+              <span class="metric-name"><span id="t-mname-public">지지율</span><span class="metric-caret" aria-hidden="true">▾</span></span>
             </div>
             <div class="metric-gauge">
               <div class="metric-fill" id="fill-public"></div>
             </div>
             <div class="metric-value-row">
               <span id="val-public">50</span>
-              <span class="metric-warn-tag">위험</span>
+              <span class="metric-warn-tag" data-i18n-warn="1">위험</span>
             </div>
             <span class="delta-popup" id="pop-public"></span>
           </div>
 
           <div class="metric-item" id="metric-animal">
-            <div class="preview-dot-slot"><span class="preview-dot" id="dot-animal"></span></div>
+            <div class="preview-dot-slot"><span class="preview-dot" id="dot-animal"></span><span class="preview-delta" id="pdelta-animal"></span></div>
             <div class="metric-top">
               <span class="metric-icon" aria-hidden="true">🕊️</span>
-              <span class="metric-name">동물권</span>
+              <span id="t-mname-animal" class="metric-name">동물권</span>
             </div>
             <div class="metric-gauge">
               <div class="metric-fill" id="fill-animal"></div>
             </div>
             <div class="metric-value-row">
               <span id="val-animal">50</span>
-              <span class="metric-warn-tag">위험</span>
+              <span class="metric-warn-tag" data-i18n-warn="1">위험</span>
             </div>
             <span class="delta-popup" id="pop-animal"></span>
           </div>
@@ -2318,6 +2783,7 @@
 
         <!-- Center Draggable Paper Proposal Card -->
         <div class="card-stage" id="card-stage">
+          <div id="ripple-hint" class="ripple-hint-toast" aria-live="polite"></div>
           <div class="card-stack-bg-2" aria-hidden="true"></div>
           <div class="card-stack-bg" aria-hidden="true"></div>
 
@@ -2337,8 +2803,8 @@
                 <span id="doc-story-note" class="doc-story-note" style="display:none;">★ 주요 스토리 안건</span>
               </div>
               <div id="approval-box" class="approval-box" aria-hidden="true">
-                <span>담당</span><span>과장</span><span>국장</span>
-                <span>완</span><span>완</span><span id="approval-cell-sign">결</span>
+                <span id="t-ap-h1">담당</span><span id="t-ap-h2">과장</span><span id="t-ap-h3">국장</span>
+                <span id="t-ap-v1">완</span><span id="t-ap-v2">완</span><span id="approval-cell-sign">결</span>
               </div>
             </div>
 
@@ -2367,23 +2833,25 @@
 
         <!-- Breaking News Ticker -->
         <div class="news-ticker" aria-live="polite">
-          <span class="news-tag">속보</span>
+          <span id="t-news-tag" class="news-tag">속보</span>
           <span id="news-text" class="news-text">연봉 3억 초대 구구국장 첫 출근... 메트로폴리스 C 시민들 '이번엔 다르길'</span>
         </div>
 
         <!-- Bottom Action Buttons -->
         <div id="decision-bar" class="decision-bar">
           <button id="btn-reject" class="decision-btn reject" type="button">
-            <span class="decision-btn-title">✕ 반려</span>
+            <span id="t-btn-reject-title" class="decision-btn-title">✕ 반려</span>
             <span id="btn-reject-sub" class="decision-btn-sub">기안 반려</span>
+            <span id="btn-reject-guard" class="ending-guard-badge" style="display:none;">⚠ 임기 종료 · 히든 엔딩</span>
           </button>
           <button id="btn-approve" class="decision-btn approve" type="button">
-            <span class="decision-btn-title">○ 승인</span>
+            <span id="t-btn-approve-title" class="decision-btn-title">○ 승인</span>
             <span id="btn-approve-sub" class="decision-btn-sub">기안 승인</span>
+            <span id="btn-approve-guard" class="ending-guard-badge" style="display:none;">⚠ 임기 종료 · 히든 엔딩</span>
           </button>
           <button id="btn-intel-keep" class="btn-intel-keep" type="button" style="display:none;">
-            <span>첩보 확인 · 서랍에 보관</span>
-            <small>승인/반려 불가 · 턴 소모 없이 보관 후 추후 결재에 활용</small>
+            <span id="t-intel-keep-title">첩보 확인 · 서랍에 보관</span>
+            <small id="t-intel-keep-sub">승인/반려 불가 · 턴 소모 없이 보관 후 추후 결재에 활용</small>
           </button>
         </div>
       </section>
@@ -2392,13 +2860,19 @@
       <section id="screen-result" class="screen result-screen" aria-label="최종 결과 화면">
         <article class="newspaper">
           <div class="paper-masthead">
-            <span class="paper-name">메트로폴리스 일보</span>
-            <span id="paper-extra-badge" class="paper-extra">호 외</span>
+            <span id="t-paper-name" class="paper-name">메트로폴리스 일보</span>
+            <span class="paper-masthead-right">
+              <span class="lang-toggle" role="group" aria-label="Language">
+                <button type="button" data-lang-btn="ko" class="active">KR</button>
+                <button type="button" data-lang-btn="en">EN</button>
+              </span>
+              <span id="paper-extra-badge" class="paper-extra">호 외</span>
+            </span>
           </div>
 
           <div class="paper-meta-strip">
             <span id="paper-issue-day">재임 30일 차 특별판</span>
-            <span>비둘기대책국 결산 특집</span>
+            <span id="t-paper-edition">비둘기대책국 결산 특집</span>
           </div>
 
           <h2 id="paper-headline" class="paper-headline">엔딩 헤드라인</h2>
@@ -2412,26 +2886,35 @@
           <div class="score-box">
             <div class="score-top">
               <div>
-                <div class="score-label">최종 행정 평가 점수</div>
+                <div id="t-score-label" class="score-label">최종 행정 평가 점수</div>
                 <div id="result-score" class="score-total">0점</div>
                 <div id="result-new-record" class="new-record-text" style="display:none;">★ 역대 최고 점수 갱신!</div>
               </div>
               <div id="result-grade" class="grade-stamp">S</div>
             </div>
             <div class="score-breakdown">
-              <div class="score-breakdown-item"><span>청결도 × 100</span><strong id="bd-clean">0</strong></div>
-              <div class="score-breakdown-item"><span>잔여 예산 × 10</span><strong id="bd-budget">0</strong></div>
-              <div class="score-breakdown-item"><span>시민 지지율 × 50</span><strong id="bd-public">0</strong></div>
-              <div class="score-breakdown-item"><span>생존 일수 × 20</span><strong id="bd-days">0</strong></div>
+              <div class="score-breakdown-item"><span id="t-bd-clean-lbl">청결도 × 100</span><strong id="bd-clean">0</strong></div>
+              <div class="score-breakdown-item"><span id="t-bd-budget-lbl">잔여 예산 × 10</span><strong id="bd-budget">0</strong></div>
+              <div class="score-breakdown-item"><span id="t-bd-public-lbl">시민 지지율 × 50</span><strong id="bd-public">0</strong></div>
+              <div class="score-breakdown-item"><span id="t-bd-days-lbl">생존 일수 × 20</span><strong id="bd-days">0</strong></div>
             </div>
+          </div>
+
+          <div id="chronicle-box" class="chronicle-box" style="display:none;">
+            <div class="chronicle-header">
+              <h3 id="chronicle-title" class="chronicle-title">나의 30일 연대기</h3>
+              <span id="t-chronicle-sub" class="chronicle-sub">주요 행정 결재 기록</span>
+            </div>
+            <ul id="chronicle-list" class="chronicle-list"></ul>
           </div>
         </article>
 
         <div id="term2-offer-box" class="term2-offer-box" style="display:none;">
-          <div class="term2-offer-copy">
+          <div id="t-term2-offer-copy" class="term2-offer-copy">
             <strong>시의회 긴급 제안: 연봉 5억 2기 재계약 연장전 (DAY 31~60)</strong><br/>
-            현재 지표·시행 중인 조례·인물 신뢰도를 그대로 이어받아 <b>청결도 80 이상</b>의 종신 구구총재 진엔딩에 도전하시겠습니까? (1기 승리는 이미 도감에 기록되었습니다)
+            현재 지표·조례·신뢰도를 이어받아 <b>시장의 2기 특별 임무</b>를 수행하고 종신 구구총재 진엔딩에 도전하시겠습니까? (1기 승리는 이미 도감에 기록되었습니다)
           </div>
+          <div id="term2-mission-picker" class="term2-mission-picker" role="radiogroup" aria-label="2기 특별 임무 선택"></div>
           <button id="btn-start-term2" class="btn-term2" type="button">연봉 5억 재계약 수락 (2기 DAY 31 돌입)</button>
         </div>
 
@@ -2453,8 +2936,9 @@
       </div>
       <div class="modal-body">
         <div class="codex-summary">
-          <span>수집 현황: <strong id="codex-count">0 / 11</strong></span>
-          <span>최고 점수: <strong id="codex-best">0점</strong></span>
+          <span><span id="t-codex-end-lbl">엔딩:</span> <strong id="codex-count">0 / 11</strong></span>
+          <span><span id="t-codex-seen-lbl">발견한 공문:</span> <strong id="codex-seen">0 / 0건</strong></span>
+          <span><span id="t-codex-best-lbl">최고 점수:</span> <strong id="codex-best">0점</strong></span>
         </div>
         <div id="codex-list" class="codex-list"></div>
       </div>
@@ -2473,6 +2957,8 @@
          1. STORAGE & CONSTANTS
       ========================================================================= */
       const STORAGE_KEY = 'gugu_director_save_v1';
+      const RUN_STORAGE_KEY = 'gugu_director_run_v1';
+      const LANG_STORAGE_KEY = 'gugu_director_lang_v1';
       const MAX_DAYS = 30;
 
       const INITIAL_STATS = {
@@ -3508,6 +3994,56 @@
           reviewDesc: '도심 가로등 [AI 천적 음향 송출 조례]의 의무 기간이 만료되었습니다. 소음 민원 누적과 정화 실적을 확인해 연장 여부를 정하십시오.'
         }
       };
+
+      // Active Ordinance Synergies (auto-applied daily when both ordinances are active)
+      const ORDINANCE_SYNERGIES = [
+        {
+          id: 'syn_double_crackdown',
+          name: '이중 단속',
+          requires: ['ord_hawk', 'ord_paparazzi'],
+          dailyBonus: { clean: 1, public: 1 },
+          desc: '맹금류 공중 통제 + 구구파라치 지상 감시 연계'
+        },
+        {
+          id: 'syn_coexist_bonus',
+          name: '공존 보너스',
+          requires: ['ord_tower', 'ord_contraceptive'],
+          dailyBonus: { clean: 1, public: 1, animal: 1 },
+          desc: '구구타워 유도 + 피임모이 개체 조절 연계'
+        },
+        {
+          id: 'syn_sensory_shield',
+          name: '감각 차단망',
+          requires: ['ord_mint', 'ord_aiscream'],
+          dailyBonus: { clean: 2, budget: 1 },
+          desc: '민트 안개 후각 + AI 음향 청각 이중 차단 연계'
+        }
+      ];
+
+      // Mayor's Term 2 Special Missions (selected/assigned when starting Term 2)
+      const TERM2_MISSIONS = [
+        {
+          id: 'austerity',
+          name: '긴축 재정',
+          badge: '예산 40 · 민감도 ↑',
+          shortRule: '예산 40 시작 · 예산 증감 ×1.5',
+          desc: '1기 대형 지출의 여파로 재정 긴축령 발동. 예산 40으로 시작하며 모든 예산 증감이 1.5배 증폭됩니다.'
+        },
+        {
+          id: 'animal_audit',
+          name: '동물권 감사',
+          badge: '동물권 55↑ 필수',
+          shortRule: '동물권 55 미만 시 파면 경고 (다음 턴 미회복 시 파면)',
+          desc: '국제 동물권 감시단이 상주합니다. 동물권이 55 미만으로 떨어지면 즉시 경고 후 다음 턴 미회복 시 파면됩니다.'
+        },
+        {
+          id: 'heatwave',
+          name: '폭염 경보',
+          badge: '번식 2배 · 목표 85',
+          shortRule: '자연 번식 압력 2배 · 최종 청결 목표 85',
+          desc: '이상 폭염으로 비둘기 자연 번식 압력이 2배 폭증하며, 2기 최종 청결도 목표가 85로 상향됩니다.'
+        }
+      ];
 
       // Maps docNo -> flag & scheduled follow-up card (3~6 days later)
       const CARD_HOOKS = {
@@ -4898,21 +5434,900 @@
       })();
 
       /* =========================================================================
+         5B. ENGLISH TRANSCREATION (초월 로컬라이징 · Office of Pigeon Affairs)
+      ========================================================================= */
+      function loadLang() {
+        try {
+          return localStorage.getItem(LANG_STORAGE_KEY) === 'en' ? 'en' : 'ko';
+        } catch (e) {
+          return 'ko';
+        }
+      }
+
+      let currentLang = loadLang();
+      function isEn() { return currentLang === 'en'; }
+      function t(ko, en) { return currentLang === 'en' ? en : ko; }
+
+      const EN_FACTIONS = {
+        merchant: { name: 'Merchants Guild', trait: 'Curb appeal & patios · Loves tough crackdowns' },
+        resident: { name: 'Local Families', trait: 'AC units & kids · Wants visible flock drops' },
+        senior: { name: 'Park Seniors', trait: 'Loves feeding birds · Hates fines & sweeps' }
+      };
+
+      const EN_CHARACTERS = {
+        mayor: { name: 'Mayor Chuck Sterling', role: 'Mayor of Metropolis C · Eyeing a 3rd Term' },
+        park: { name: 'Chief Ironclad Park', role: 'Field Sanitation Chief · 20-Yr Grime Veteran' },
+        choi: { name: 'Maya Dove', role: 'Director, "Feathers First" Animal Rights Coalition' },
+        oh: { name: 'Dr. Otto Quirk', role: 'Urban Ecology Lab Director · Mad Inventor' },
+        pigeon: { name: 'The Pigeon Delegation', role: 'Metropolis C Coo Union · Claw-Typed' },
+        kid: { name: 'Timmy K. (Age 9)', role: 'Room 3-B, Pigeon Creek Elementary' },
+        insider: { name: 'Anonymous Tipster', role: 'City Hall Insider · Unverified Backchannel' },
+        merchant: { name: 'Downtown Merchants Guild', role: 'Small Business Owners · Plaza Association' },
+        resident: { name: 'Tenants & Families Council', role: 'Condo & Suburban Residents · Parents Assoc.' },
+        senior: { name: 'Central Park Seniors Club', role: 'Retirees & Bench Regulars (60+)' }
+      };
+
+      const EN_ORDINANCES = {
+        ord_poop_ins: {
+          name: 'Poop-Strike Payouts',
+          reviewDesc: 'The mandatory lock-in for [Poop-Strike Payouts] has expired. Review its daily fiscal drain vs. approval bump before renewing or repealing.'
+        },
+        ord_vending: {
+          name: 'Seed Vending Truce',
+          reviewDesc: 'The corporate-backed [Seed Vending Truce] lock-in is up. Weigh the steady sponsor cash against downtown hygiene losses.'
+        },
+        ord_paparazzi: {
+          name: 'Coo-parazzi Bounties',
+          reviewDesc: 'The illegal-feeding bounty bylaw [Coo-parazzi Bounties] has completed its lock-in. Review its daily results and vote to renew or repeal.'
+        },
+        ord_hawk: {
+          name: 'Falcon Air Patrol',
+          reviewDesc: 'Our trained falcon & kestrel patrol contract is up for renewal. Balance its massive cleanliness boost against bird-rights backlash.'
+        },
+        ord_tower: {
+          name: 'Coo-Condos Bylaw',
+          reviewDesc: 'The park loft sanctuary [Coo-Condos Bylaw] lock-in has ended. Check its ecological goodwill vs. upkeep cost before deciding.'
+        },
+        ord_contraceptive: {
+          name: 'Ethical Bird-Control Seed',
+          reviewDesc: 'The public-private [Ethical Bird-Control Seed] lock-in is complete. Weigh its budget cost against steady, humane cleanliness gains.'
+        },
+        ord_mint: {
+          name: 'Mega-Mint Mist Grid',
+          reviewDesc: 'Dr. Quirk\'s [Mega-Mint Mist Grid] mandatory trial is over. Review the minty fresh plaza gains vs. refill expenses.'
+        },
+        ord_aiscream: {
+          name: 'AI Predator Sirens',
+          reviewDesc: 'The 24/7 [AI Predator Sirens] streetlight bylaw has expired. Weigh the noise complaints against its zero-cost deterrence.'
+        }
+      };
+
+      const EN_SYNERGIES = {
+        syn_double_crackdown: {
+          name: 'Air-Ground Blitz',
+          desc: 'Falcon Air Patrol + Coo-parazzi Ground Snitches'
+        },
+        syn_coexist_bonus: {
+          name: 'Peaceful Coexistence',
+          desc: 'Coo-Condos Lure + Ethical Birth-Control Seed'
+        },
+        syn_sensory_shield: {
+          name: 'Sensory Lockdown',
+          desc: 'Mega-Mint Scent Wall + AI Predator Sound Grid'
+        }
+      };
+
+      const EN_MISSIONS = {
+        austerity: {
+          name: 'Budget Crunch',
+          badge: 'Budget 40 · 1.5× Swings',
+          shortRule: 'Start at Budget 40 · All Budget changes ×1.5',
+          desc: 'After Term 1\'s spending spree, City Hall imposes austerity. Start at Budget 40 with all budget gains & losses amplified 1.5×.'
+        },
+        animal_audit: {
+          name: 'Bird-Rights Audit',
+          badge: 'Keep Bird Rights ≥55',
+          shortRule: 'Warning below 55 · Fired if still <55 next turn',
+          desc: 'Global bird-welfare monitors are camped at City Hall. Dropping under 55 triggers a warning—stay under 55 next turn and you\'re fired.'
+        },
+        heatwave: {
+          name: 'Heatwave Alert',
+          badge: '2× Breeding · Goal 85',
+          shortRule: '2× Pigeon breeding pressure · Cleanliness goal 85',
+          desc: 'Record heat makes urban pigeons breed at double speed. Term 2\'s final Cleanliness target jumps to 85.'
+        }
+      };
+
+      const EN_ENDINGS = {
+        victory: {
+          title: 'Zero-Coo Hero of Metropolis C',
+          cond: 'Survive Term 1 (30 days) with Cleanliness ≥ 70',
+          headline: 'WORTH EVERY PENNY OF $300K! PIGEON CZAR PULLS OFF MIRACLE CLEANUP',
+          subhead: 'Cleanliness tops 70, budget balanced, voters thrilled — Council pitches $500K Term 2 deal',
+          article: 'In just 30 days, Metropolis C can see blue skies again. City Hall Plaza—once a no-umbrella-no-survival zone—now echoes with coffee chatter instead of frantic wingbeats. Council members praised the Coo-Coo Director as "a $500K-caliber civic wizard" and immediately drafted a Term 2 contract.',
+          summary: 'Survived 30 days of razor-thin approvals and broke Cleanliness 70 to become Metropolis C\'s civic hero.'
+        },
+        victory_term2: {
+          title: 'Supreme Pigeon Czar for Life',
+          cond: 'Survive Term 2 (60 days) with Cleanliness ≥ 80 (85 in Heatwave)',
+          headline: '60-DAY LEGEND! COUNCIL VOTES UNANIMOUSLY FOR "SUPREME PIGEON CZAR FOR LIFE"',
+          subhead: 'Target crushed, bylaws mastered, political storms tamed — a textbook triumph of city hall grit',
+          article: 'Even the brutal $500K Term 2 overtime couldn\'t break the Coo-Coo Director. Navigating lock-in bylaws, rival factions, and rogue robo-pigeons with uncanny poise, the Director turned Metropolis C into the world\'s cleanest skyline. Citizens unveiled a bronze broom monument in the plaza.',
+          summary: 'Conquered the full 60-day Term 2 gauntlet to be crowned Supreme Pigeon Czar for Life.'
+        },
+        gugu_party: {
+          title: 'Leader of the Coo-Coo Party · Political Stunt',
+          cond: 'Hidden · Accept the Coo-Coo Party nomination during peak Approval',
+          headline: 'PIGEON CZAR LAUNCHES "THE COO-COO PARTY"! NATIONAL POLITICS IN SHAMBLES',
+          subhead: 'Swept the plaza, now sweeping the polls — Mayor Sterling reportedly "stress-eating antacids"',
+          article: 'Riding an absurd wave of grassroots adoration, the Coo-Coo Director accepted the chairmanship of the freshly minted Coo-Coo Party. "If I can clean up City Hall Plaza, imagine what I\'ll do to Congress," the Director quipped as poll numbers spiked nationwide.',
+          summary: 'Parlayed skyrocketing approval into founding the Coo-Coo Party and storming national politics.'
+        },
+        pigeon_treaty: {
+          title: 'Historic Human–Pigeon Non-Aggression Pact',
+          cond: 'Hidden · Reply kindly to pigeon claw-letters and sign the Peace Treaty',
+          headline: 'UNPRECEDENTED! METROPOLIS C SIGNS FIRST-EVER HUMAN–PIGEON PEACE TREATY',
+          subhead: 'Entire urban flock relocates to the hills in exchange for one annual "Coo Day" bread truck',
+          article: 'By actually reading the messy, flour-smudged notes left on the windowsill, the Coo-Coo Director achieved history\'s first interspecies diplomatic breakthrough. Once the official seal met the tiny inked clawprint, thousands of pigeons flew out to the hills in neat V-formations. Nobel observers are taking notes.',
+          summary: 'Earned the pigeons\' trust through claw-mail diplomacy and signed an unprecedented Peace Treaty.'
+        },
+        clean_zero: {
+          title: 'The Coo Empire Rises · Fired for Filth',
+          cond: 'Cleanliness hits 0, or term ends below target Cleanliness',
+          headline: 'METROPOLIS C SURRENDERS TO "PIGEON AUTONOMOUS ZONE" — DIRECTOR FIRED',
+          subhead: 'City Hall sign buried in feathers; taxpayers demand "$300K refund immediately"',
+          article: 'The cost of losing the streets was total humiliation. City Hall Plaza became a sovereign avian fortress, complete with a 40-pound pigeon holding court on the Mayor\'s podium. The Personnel Board terminated the Coo-Coo Director\'s contract effective immediately.',
+          summary: 'Failed to keep the city clean and surrendered Metropolis C to total pigeon rule.'
+        },
+        budget_zero: {
+          title: 'City Bankruptcy · Municipal Default',
+          cond: 'Budget hits 0',
+          headline: 'OPA BANK ACCOUNT HITS $0.00! METROPOLIS C DECLARES EMERGENCY DEFAULT',
+          subhead: 'Power shut off at City Hall after reckless pigeon-war spending; Director canned',
+          article: 'In the crusade against pigeons, the city treasury got wiped clean. The crisis broke publicly when the Director\'s municipal card declined on a $4 gas-station sandwich. State auditors moved in, revoked the Director\'s badge, and froze every remaining broomstick.',
+          summary: 'Drained the municipal coffers to zero and got fired amid a citywide fiscal meltdown.'
+        },
+        budget_full: {
+          title: 'Hoarded Budget · Fired for Doing Nothing',
+          cond: 'Budget hits 100',
+          headline: '"POCKETED $300K, SPENT ZERO": PIGEON CZAR FIRED FOR DERELICTION OF DUTY',
+          subhead: 'Budget hits 100% surplus; Auditors slam "world\'s highest-paid penny-pincher"',
+          article: 'When the Office of Pigeon Affairs ended up sitting on 100% unused funds, City Council erupted. Rejecting every proposal to hoard cash—or turning the agency into a side-hustle—earned the Director the nickname "Scrooge McCoo" and an instant dismissal for nonfeasance.',
+          summary: 'Hoarded the budget to 100% without doing the job and got sacked for dereliction of duty.'
+        },
+        public_zero: {
+          title: 'Civic Uprising · Recalled by Voters',
+          cond: 'Approval hits 0',
+          headline: '100,000 MARCH ON CITY HALL! FURIOUS VOTERS RECALL COO-COO DIRECTOR',
+          subhead: 'Tone-deaf decrees spark record 99.4% recall vote — shortest tenure in city history',
+          article: 'Ignoring the citizens proved deadlier than any pigeon swarm. Protesters packed the plaza chanting that the Director was a bigger nuisance than the birds. In a historic 99.4% landslide recall, the nameplate came off the office door before sunset.',
+          summary: 'Tanked citizen approval to zero and got booted out by an overwhelming public recall.'
+        },
+        public_full: {
+          title: 'Mayoral Jealousy · Exiled to Antarctica',
+          cond: 'Approval hits 100',
+          headline: '100% APPROVAL PHENOM SUDDENLY TRANSFERRED TO "ANTARCTIC PENGUIN DESK"',
+          subhead: 'Polling 40 points ahead of Mayor Sterling triggers 2 AM panic reassignment',
+          article: 'Being too popular is a career hazard at City Hall. The morning a poll showed the Coo-Coo Director crushing Mayor Sterling in a hypothetical race, the Mayor issued a 2 AM transfer order: "You\'re our top bird expert—go count penguins at the South Pole."',
+          summary: 'Hit 100% approval, spooked the Mayor, and got "promoted" straight to Antarctica.'
+        },
+        animal_zero: {
+          title: 'Global Outrage · Fired Over Bird Rights',
+          cond: 'Bird Rights hits 0 (or fails Term 2 Bird-Rights Audit)',
+          headline: '"CRUELEST CITY ON EARTH": GLOBAL BOYCOTT FORCES DIRECTOR\'S OUSTER',
+          subhead: 'Bird-welfare backlash goes viral overseas; Mayor throws Pigeon Czar under the bus',
+          article: 'Relentless, heavy-handed crackdowns sparked an international PR nightmare. Once global conservation groups launched a travel boycott of Metropolis C and late-night hosts roasted the city, Mayor Sterling distanced himself in record time and fired the Director.',
+          summary: 'Crushed bird-welfare sentiment to zero and got sacked amid international condemnation.'
+        },
+        animal_full: {
+          title: 'Pigeon Mecca · 1 Million Birds Move In',
+          cond: 'Bird Rights hits 100',
+          headline: '1 MILLION PIGEONS MIGRATE TO METROPOLIS C! AIRPORTS & STREETS PARALYZED',
+          subhead: 'Word spreads of "Avian Nirvana" — City dissolves Office of Pigeon Affairs',
+          article: 'Pampering the local flock worked a little too well. Pigeons from five states flew in as if following GPS pins to paradise. With runways blanketed in grey feathers, the city disbanded the agency—leaving the Director with an unpaid "Honorary Bird Ambassador" sash.',
+          summary: 'Turned Metropolis C into a nationwide pigeon paradise until a million birds gridlocked the city.'
+        }
+      };
+
+      // Complete Transcreation Dictionary for ALL 83 Cards (keyed by invariant docNo)
+      const EN_CARDS = {
+        // === FIXED STORY EVENTS (8) ===
+        '제2026-001호': {
+          title: '$300K Pigeon Czar Swearing-In & Live TV Presser',
+          desc: 'Welcome aboard, Director! We\'ve booked a red-carpet inauguration and live TV cameras to unveil our $300K celebrity bureaucrat. Just stamp the dotted line.',
+          approve: { label: 'Throw the flashy TV presser', news: '$300K Pigeon Czar goes live on local news — voters mutter "let\'s see them earn it."' },
+          reject: { label: 'Skip the circus, grab a broom', news: 'Director cancels gala, grabs a pressure hose, and starts scrubbing City Hall Plaza on Day 1!' }
+        },
+        '제2026-015호': {
+          title: 'CODE RED: 4-Foot Mutant Pigeon "KING COO" Seizes Plaza',
+          desc: 'Director, we have a kaiju situation! A 40-pound mutant pigeon dubbed "King Coo" is perched on the City Hall statue mugging commuters for their bagels. Orders?!',
+          approve: { label: 'Deploy tactical net squad', news: 'Operation King Coo succeeds! Plaza order restored amid a blizzard of giant grey feathers.' },
+          reject: { label: 'Appoint King Coo as Mascot', news: 'City names 40-lb bird "Honorary Staffer" — international press calls it "unhinged genius."' }
+        },
+        '제2026-025호': {
+          title: 'City Council Grill Session: "$300K For THIS?"',
+          desc: 'Council hawks are sharpening their mics for tomorrow\'s audit: "How many birds have you actually cleared?" Run an all-night power-wash blitz to dazzle them?',
+          approve: { label: 'All-night plaza power-wash blitz', news: 'Council chamber bursts into applause over gleaming before-and-after plaza slides!' },
+          reject: { label: 'Submit long-term ecology whitepaper', news: 'Council erupts: "We pay you $300K to write grad-school essays?!"' }
+        },
+        '제2026-030호': {
+          title: 'Day 30 Final Reckoning: Public Cleanliness Audit',
+          desc: 'This is it—Day 30! Shall we stage a grand "Clean City Finale" cleanup rally in the plaza before the final cleanliness score is tallied?',
+          approve: { label: 'Launch the Day 30 grand cleanup', news: '30-day sprint reaches its climax — Metropolis C awaits the final cleanliness verdict!' },
+          reject: { label: 'File a quiet, audited final ledger', news: 'No fireworks, just receipts — the Coo-Coo Director awaits the final Term 1 score!' }
+        },
+        '제2026-031호(2기)': {
+          title: '$500K Term 2 Kickoff! Opposition Demands Special Probe',
+          desc: 'Congrats on the $500K renewal, Director! The opposition already vowed a probe if you miss the Term 2 target. Take them on in a live televised debate?',
+          approve: { label: 'Crush them in a live TV debate', news: 'Coo-Coo Director leaves opposition speechless on live TV — "worth all $500K!"' },
+          reject: { label: 'Actions over soundbites: hit the streets', news: 'Director skips TV studio, zips up hazmat gear, and locks in on Term 2\'s target!' }
+        },
+        '제2026-045호(2기)': {
+          title: 'Revenge of the Flock: "NEO-KING COO" Leads 200-Bird Raid',
+          desc: 'Emergency! King Coo\'s successor, "Neo-King Coo," just swooped onto City Hall Plaza leading 200 battle-hardened pigeons in tight formation!',
+          altTitle: 'Mascot "King Coo" Returns With 200 Hungry Relatives!',
+          altDesc: 'Big trouble, Director! Word spread about King Coo\'s cushy City Hall mascot gig—now he\'s brought 200 cousins to the plaza for lunch!',
+          approve: { label: 'All-hands wide-perimeter containment', news: 'Citywide pigeon encirclement succeeds — onlookers compare it to a summer blockbuster!' },
+          reject: { label: 'Pied-Piper grain truck to outskirts', news: '200 pigeons waddle behind a grain truck out of town — birth of the "Pied Piper Czar."' }
+        },
+        '제2026-055호(2기)': {
+          title: '5 Days to Election: Mayor Sterling Begs for an Endorsement',
+          desc: 'Director, my re-election is in 5 days! Swing by my rally tomorrow and tell the crowd "Mayor Sterling cleaned up this city"—just one quick soundbite!',
+          approve: { label: 'Hype the Mayor at his rally', news: 'Pigeon Czar takes the campaign stage — opposition roars over "Hatch Act violation!"' },
+          reject: { label: 'Stay strictly nonpartisan', news: 'Director turns down Mayor\'s rally invite — voters cheer "a real civil servant with a spine!"' }
+        },
+        '제2026-060호(2기)': {
+          title: 'Day 60 Final Hearing: "Supreme Pigeon Czar for Life" Vote',
+          desc: 'The final hurdle of Day 60! Clear the Term 2 cleanliness target and City Council will crown you Metropolis C\'s first-ever Supreme Pigeon Czar for Life!',
+          approve: { label: 'Publish 60-day dossier & final sweep', news: 'Day 60 finale! Every eye in Metropolis C is glued to the final cleanliness ticker!' },
+          reject: { label: 'File joint Civic & Bird-Rights audit', news: 'A transparent final audit caps Day 60 — lifetime appointment vote moments away!' }
+        },
+
+        // === RANDOM EVENTS (32) ===
+        '제2026-002호': {
+          title: '100 Golden "Mayor Sterling" Scarecrow Statues',
+          desc: 'Pigeons will flee at the sheer majesty of my jawline! Sign off on erecting 100 ten-foot gold-plated Mayor Sterling scarecrows across downtown.',
+          approve: { label: 'Commission 100 golden statues', news: 'Golden Mayor statues instantly become luxury penthouse perches for downtown pigeons.' },
+          reject: { label: 'Use cheap reflective tape instead', news: 'Director vetoes vanity statues; low-cost shiny tape wins quiet praise.' }
+        },
+        '제2026-006호': {
+          title: 'Campaign Promise: "$100 Poop-Strike Compensation"',
+          desc: 'Voters are cranky! What if we pay $100 cash out of city funds to any citizen who gets bombed by a pigeon? Instant poll spike, guaranteed!',
+          approve: { label: 'Launch $100 Poop-Strike Payouts', news: '"Poop-hunters" caught standing under eaves on purpose — City Treasury screams.' },
+          reject: { label: 'Free plaza umbrella loaners instead', news: 'Free rain umbrellas beat cash handouts — practical governance wins subtle nods.' }
+        },
+        '제2026-010호': {
+          title: 'Re-Election Promo: "24 Hours With the Pigeon Czar" Vlog',
+          desc: 'You\'re trending online, Director! Let\'s film a gritty 24-hour YouTube vlog of you personally blasting benches with a power washer for City Hall\'s channel!',
+          approve: { label: 'Hose benches live on camera', news: '"$300K Czar Gets Soaked" vlog smashes 1M views overnight!' },
+          reject: { label: 'Move PR cash into cleanup gear', news: '"Less clout, more brooms" — Mayor\'s comms team turns ice cold.' }
+        },
+        '제2026-014호': {
+          title: 'Corporate Deal: Delay Removing Park Seed Vending Machines',
+          desc: 'A big local conglomerate offered a juicy civic donation—if we hold off on removing their park pigeon-seed vending machines for one more month.',
+          approve: { label: 'Take the donation, delay removal', news: '3,000 pigeons queue outside seed machines: "City Hall sold out for bird buffet!"' },
+          reject: { label: 'Rip out every machine today', news: 'Seed machines yanked overnight! Park shines, though corporate donors walk away.' }
+        },
+        '제2026-018호': {
+          title: 'Rebrand City Fountain as "World\'s First Pigeon Spa"',
+          desc: 'If pigeons are going to bathe in City Hall Fountain anyway, why fight it? Let\'s slap a velvet rope around it, call it "Coo Springs," and charge tourists $15!',
+          approve: { label: 'Open "Coo Springs" tourist zone', news: 'Tourists flock to film bathing pigeons — fountain water quality hits biohazard levels.' },
+          reject: { label: 'Net the fountain & blast-sanitize', news: 'City Hall Fountain sparkles again! Locals celebrate breathing near it.' }
+        },
+        '제2026-022호': {
+          title: '12-Day "Pigeon Best Practices" Junket to 5 European Capitals',
+          desc: 'Fifteen senior officials want to fly business-class to Venice and London for 12 days to "study European pigeon policy." Just need your signature on travel expenses.',
+          approve: { label: 'Approve the 5-country junket', news: 'Leaked photos show "pigeon delegation" clinking wine glasses by the Eiffel Tower!' },
+          reject: { label: 'Cancel trip — make it a Zoom call', news: 'Boondoggle axed! Saved airfare buys real downtown cleanup gear.' }
+        },
+        '제2026-026호': {
+          title: 'Siphon OPA Reserve Funds for "Mayor\'s Fireworks Fest"',
+          desc: 'Our annual Fireworks Spectacular is a teensy bit short on cash. Lend us a slice of the Pigeon Office reserve and I\'ll owe you big time.',
+          approve: { label: 'Chip in for the fireworks show', news: 'Dazzling fireworks wow crowds — while sanitation trucks run out of gas.' },
+          reject: { label: 'Guard the sanitation budget', news: 'Director blocks fireworks raid; treasury stays safe, though festival fans grumble.' }
+        },
+        '제2026-029호': {
+          title: 'Bulldoze Plaza Bird Statue vs. "Chonky Coo" Merch Shop',
+          desc: 'Hear me out: turn pigeon rage into cold hard cash! Open a pop-up "Chonky Coo" plushie gift shop right on the plaza and split the profits!',
+          approve: { label: 'Open the Chonky Coo merch shop', news: 'Chonky Coo keychains sell out in 2 hours! Treasury grins while birds swarm the shop.' },
+          reject: { label: 'Remove statue & plant clean lawns', news: 'Removing the giant roosting statue opens up plaza sightlines and cuts droppings fast.' }
+        },
+        '제2026-003호': {
+          title: 'Subway Stairs: Midnight High-Pressure Steam Blitz',
+          desc: 'Lines 1–4 subway stairs are basically black ice made of pigeon grime. Let me roll out 12 industrial steam rigs overnight and blast five years of gunk away!',
+          approve: { label: 'Deploy full midnight steam crew', news: 'Subway steps gleam like new marble! Commuters shield their eyes from the shine.' },
+          reject: { label: 'Scale down to mop-and-bucket crew', news: 'Budget saved, but commuters squint at sticky stairs: "Did they even mop?"' }
+        },
+        '제2026-007호': {
+          title: 'Downtown High-Rises: Stainless-Steel Bird Spikes',
+          desc: 'No landing spot, no droppings. Let\'s bolt stainless-steel anti-perch spikes onto every downtown ledge, awning, and neon sign.',
+          approve: { label: 'Spike every downtown ledge', news: 'Downtown signs go spotless overnight — Bird-Rights groups decry "medieval iron spikes."' },
+          reject: { label: 'Switch to soft silicone slip-gel', news: 'Harmless slippery gel nudges birds off ledges gently; gentler gains, calmer activists.' }
+        },
+        '제2026-011호': {
+          title: 'Anti-Pigeon Drone Squadron: Aerial Water-Cannon Ops',
+          desc: 'Flocks are hiding on high rooftops out of reach. Buy 20 tactical water-blasting drones to disperse them from the sky!',
+          approve: { label: 'Buy 20 tactical water drones', news: 'Drone squad buzzes downtown rooftops! Birds scatter fast, but the invoice stings.' },
+          reject: { label: 'Too pricey — stick to ladders', news: 'Drone pitch grounded; budget survives while field crews haul ladders up 10 flights.' }
+        },
+        '제2026-016호': {
+          title: '"Coo-parazzi" $50 Bounty for Illegal Bird-Feeding Tips',
+          desc: 'No matter how much we scrub, mystery feeders dump whole loaves at dawn. Pay citizens $50 per photo tip to bust illegal feeders!',
+          approve: { label: 'Launch $50 Coo-parazzi bounties', news: 'Illegal bread-dumping plunges 70% — though park neighbors now side-eye each other.' },
+          reject: { label: 'Stick to polite "No Feeding" signs', news: 'Piles of stale chips spotted directly beneath brand-new "Do Not Feed" banners.' }
+        },
+        '제2026-019호': {
+          title: 'Market Alley: City-Funded Airtight Trash Containers',
+          desc: 'Open food bins are basically all-you-can-eat buffets for pigeons. Let\'s subsidize airtight steel dumpsters across the entire downtown market district.',
+          approve: { label: 'Fund airtight bins for every stall', news: 'Market stench and pigeons vanish together! Merchants hail the Director as a savior.' },
+          reject: { label: 'Tell shopkeepers to buy their own', news: 'Merchants fume: "A $300K Czar won\'t even spring for proper lids?!"' }
+        },
+        '제2026-023호': {
+          title: 'Hire Pro Falconers for Daily "Hawk Air Patrols"',
+          desc: 'Top international airports swear by this: hire licensed falconers to fly trained hawks and kestrels over the plaza every morning. Zero pigeons in sight.',
+          approve: { label: 'Sign the falcon patrol contract', news: 'One hawk screech clears the plaza in 10 seconds flat! Activists stage sit-in outside.' },
+          reject: { label: 'Too risky downtown — scrap it', news: 'Falcon patrol nixed; animal advocates cheer as pigeons reclaim the crosswalks.' }
+        },
+        '제2026-027호': {
+          title: 'Overtime Hazard Pay & Fresh Suits for Field Crews',
+          desc: 'My sanitation crews\' suits are caked in feather dust and duct tape. Approve overtime hazard pay and fresh gear, and morale will shoot through the roof.',
+          approve: { label: 'Approve hazard pay & fresh suits', news: 'Newly suited field crews tear through back alleys at double speed!' },
+          reject: { label: 'Austerity mode: patch old gear', news: 'Morale craters as crews grumble, "Guess only the Director gets $300K."' }
+        },
+        '제2026-031호': {
+          title: 'Subway Air-Vent Nest Purge & Mesh Reinforcement',
+          desc: 'Subway intake vents are clogged with pigeon nests and riders are complaining about air quality. Let us clear every station over the weekend and weld mesh screens.',
+          approve: { label: 'Overhaul every station this weekend', news: 'Subway air quality rebounds to "Crisp"! Commuter satisfaction surges.' },
+          reject: { label: 'Only fix the 3 worst stations', news: 'Partial fix leaves half the subway line coughing through mystery feather dust.' }
+        },
+        '제2026-004호': {
+          title: 'Build 5 Park Pigeon Lofts ("Coo-Condos")',
+          desc: 'Pigeons are neighbors too! Let\'s build 5 sleek feeding lofts ("Coo-Condos") in park corners to gently lure flocks off sidewalks and into managed zones.',
+          approve: { label: 'Greenlight 5 park Coo-Condos', news: 'Luxury Coo-Condos open! Bird lovers applaud while condo neighbors cry foul.' },
+          reject: { label: 'No new roosts — politely decline', news: 'Coo-Condos scrapped; nearby residents exhale while Feathers First drafts an op-ed.' }
+        },
+        '제2026-008호': {
+          title: 'Sponsor "Walk in Peace With Pigeons" Plaza Festival',
+          desc: 'To heal anti-bird hostility, let\'s host a joyful weekend "Walk With Pigeons" peace march right in City Hall Plaza. Will the Office officially sponsor it?',
+          approve: { label: 'Host & sponsor the peace walk', news: 'Peace Walk draws warm smiles — plus 47 unfortunate direct hits from overhead.' },
+          reject: { label: 'Move it indoors as a panel talk', news: 'Indoor coexistence forum saves plaza hygiene without sparking a riot.' }
+        },
+        '제2026-012호': {
+          title: 'Ban Forced Capture & Grant Pigeons "Honorary Citizenship"',
+          desc: 'Harsh roundups demean a modern metropolis. Sign our charter banning forced capture and granting local pigeons Honorary Citizen status.',
+          approve: { label: 'Sign the Honorary Citizen charter', news: 'Pigeons receive Honorary Citizenship! Rent-paying locals sigh, "They get better perks than me."' },
+          reject: { label: 'Uphold pest-management mandate', news: '"Human hygiene comes first" — firm veto wins a sharp jump in public approval.' }
+        },
+        '제2026-017호': {
+          title: 'Public–Private "Ethical Bird Birth-Control Seed" Program',
+          desc: 'Partner with volunteers to distribute humane contraceptive grain that gently curbs flock numbers over time—zero harm, steady results.',
+          approve: { label: 'Launch ethical birth-control seed', news: 'Humane flock-control program wins rave reviews across both hygiene and welfare camps!' },
+          reject: { label: 'Too slow — prioritize direct sweeps', news: 'Contraceptive seed canned; Feathers First slams City Hall for "rejecting peace."' }
+        },
+        '제2026-020호': {
+          title: 'Open 24/7 Municipal Pigeon ER & Rehab Clinic',
+          desc: 'Dozens of pigeons collide with downtown glass every week. Fund a dedicated 24-hour avian emergency clinic under your department.',
+          approve: { label: 'Fund the 24/7 Avian ER Clinic', news: '24-hour Pigeon ER opens! Global wildlife coalition mails an engraved thank-you plaque.' },
+          reject: { label: 'Keep contracting existing vets', news: 'Zero duplicate spending — smart budget stewardship earns quiet nods.' }
+        },
+        '제2026-024호': {
+          title: 'Print 10,000 "Pigeons Are Our Pals" Preschool Picture Books',
+          desc: 'Let\'s distribute 10,000 illustrated picture books to local daycares teaching toddlers to love and respect our feathered citymates!',
+          approve: { label: 'Print & ship 10,000 storybooks', news: 'Inspired toddlers empty snack boxes onto park pigeons — field crews sweat bullets.' },
+          reject: { label: 'Rewrite as "Love Birds From Afar"', news: '"Don\'t feed wild birds" hygiene storybook becomes a surprise PTA bestseller!' }
+        },
+        '제2026-028호': {
+          title: 'Mandate "30-Day Eviction Notice" Before Removing Roof Nests',
+          desc: 'Clearing nests without warning is cruel. Require a mandatory 30-day voluntary relocation grace period before touching any rooftop nest.',
+          approve: { label: 'Enforce 30-day nest eviction notices', news: 'Crews tape tiny "30-Day Notice to Vacate" signs to nests; pigeons cannot read and stay put.' },
+          reject: { label: 'Sanitation overrides — clear now', news: 'Illegal rooftop nests cleared fast! Apartment residents cheer, "Our AC units live!"' }
+        },
+        '제2026-032호': {
+          title: 'Seed Grant for Eco-Startup Turning Guano Into Fertilizer',
+          desc: 'A youth green-tech startup wants to process collected pigeon droppings into premium organic garden fertilizer. Fund their starter equipment?',
+          approve: { label: 'Back the guano-compost startup', news: '"Coo-Gold Organic Fertilizer" sells out at farmers markets! Cleanup meets circular economy.' },
+          reject: { label: 'Too niche — stick to incineration', news: 'Budget saved, though green-tech columnists mourn a missed innovation.' }
+        },
+        '제2026-005호': {
+          title: 'Activate "Mega-Mint Mist" Streetlight Repellent Grid',
+          desc: 'Eureka, Director! My lab proved pigeons despise crisp peppermint! Mount organic mint-mist nozzles on every plaza lamp post!',
+          approve: { label: 'Blast plaza with Mega-Mint Mist', news: 'City Hall Plaza smells like giant toothpaste! Pigeons bolt while commuters clear their sinuses.' },
+          reject: { label: 'Eye-sting risk — shelve the mist', news: 'Mint grid iced — Dr. Quirk stuck with 5 tons of peppermint oil in his lab.' }
+        },
+        '제2026-009호': {
+          title: '24/7 AI Streetlight Speakers Blasting Eagle Screeches',
+          desc: 'Why pay real hawks?! Bolt AI speakers onto every streetlight and blast 3D surround-sound eagle screeches around the clock!',
+          approve: { label: 'Blast AI hawk shrieks 24/7', news: 'Pigeons flee in terror — along with every resident\'s sleep at 3 AM.' },
+          reject: { label: 'Noise-complaint nightmare — kill it', news: 'Midnight hawk shrieks averted! Downtown sleepers send virtual hugs.' }
+        },
+        '제2026-013호': {
+          title: 'Giant "Pigeon Hypno-Spiral" Downtown Billboards',
+          desc: 'Flash black-and-white optical spirals on every downtown jumbotron to scramble pigeons\' visual cortex until they dizzy-fly out of town!',
+          approve: { label: 'Run the mad hypno-billboard test', news: 'Half the pigeons wobble out of town — alongside 40 dazed pedestrians at the crosswalk.' },
+          reject: { label: 'Veto this sci-fi fever dream', news: 'Citizens breathe a sigh of relief: "Thank goodness the Director isn\'t a supervillain."' }
+        },
+        '제2026-021호': {
+          title: '"Stealth Decoy Egg" Swap for Humane Flock Control',
+          desc: 'Swap real nest eggs with hyper-realistic eco-plaster decoys! Zero bird stress, zero new chicks—pure ecological genius!',
+          approve: { label: 'Deploy stealth egg-swap squads', news: 'Decoy-egg program earns glowing reviews in urban ecology journals!' },
+          reject: { label: 'Too labor-intensive — cancel op', news: 'Egg swap shelved; spring baby-pigeon boom looms on the horizon.' }
+        },
+        '제2026-033호': {
+          title: 'Static-Shock "Feather-Frizz" Magnetic Park Benches',
+          desc: 'Run harmless micro-static across park bench backs so pigeon feathers stand straight up! Humans only feel a tiny zesty tingle!',
+          approve: { label: 'Install pilot static park benches', news: 'Zero pigeons on benches! Though every seated human stands up with cartoon lion hair.' },
+          reject: { label: 'Phone-frying hazard — hard pass', news: 'Static benches vetoed — parkgoers thank Director for sparing their smartphones.' }
+        },
+        '제2026-034호': {
+          title: 'Project "MECHA-COO": Undercover Robo-Pigeon Spy',
+          desc: 'Infiltrate the flock with a remote-controlled robot pigeon, "Mecha-Coo," take over as alpha leader, and march them straight out of city limits!',
+          approve: { label: 'Greenlight Mecha-Coo spy op', news: '500 pigeons march out of downtown behind robo-bird Mecha-Coo! Tech blogs go wild.' },
+          reject: { label: 'Drop the sci-fi, stick to brooms', news: 'Mecha-Coo scrapped — Dr. Quirk sobs over circuit boards in his lab.' }
+        },
+        '제2026-035호': {
+          title: 'Pigeon GPS Anklets & Big-Data Roost Heatmaps',
+          desc: 'Fit 200 alpha pigeons with featherweight GPS anklets to map exact feeding hotspots—we\'ll triple our sanitation efficiency with data!',
+          approve: { label: 'Fund Big-Data pigeon tracking', news: 'Live pigeon heatmaps launch! Sniper-precise cleanups send cleanliness climbing.' },
+          reject: { label: 'Too slow — prioritize street crews', news: 'Old-school patrols save cash, though hotspot mystery lingers.' }
+        },
+        '제2026-036호': {
+          title: 'Build a 5-Star "Pigeon Resort" 10 Miles Out of Town',
+          desc: 'Turn vacant hillside land outside the city into a five-star Pigeon Resort with heated perches and organic millet fields so they relocate voluntarily!',
+          approve: { label: 'Build the hillside Pigeon Resort', news: 'Flocks vacate downtown for hillside staycations! "Pigeons get a spa, we get clean streets!"' },
+          reject: { label: 'No 5-star bird resorts on my dime', news: 'Resort nixed; treasury stays plump while downtown flocks stay put.' }
+        },
+
+        // === FOLLOW-UP EVENTS (10) ===
+        '제2026-후01호': {
+          title: 'Mascot "King Coo" Occupies City Hall Cafeteria Buffet',
+          refDoc: 'Follow-up to OPA-2026-015 (King Coo Mascot)',
+          desc: 'King Coo waddled into the City Hall kitchen wearing his official staff lanyard and hijacked the crispy schnitzel tray! The lunch lady is in tears.',
+          approve: { label: 'Revoke badge & relocate immediately', news: 'King Coo stripped of mascot badge! City staff cheer: "Finally, safe lunch!"' },
+          reject: { label: 'Give King Coo his own VIP lunch tray', news: '"King Coo\'s Reserved Booth" goes mega-viral — 5 million YouTube views!' }
+        },
+        '제2026-후02호': {
+          title: '"FREE KING COO!" 50,000-Signature Fan Petition Hits Desk',
+          refDoc: 'Follow-up to OPA-2026-015 (King Coo Capture)',
+          desc: 'A sad mugshot of captured King Coo broke the internet, sparking 50,000 release petitions. Release him into a distant wildlife preserve?',
+          approve: { label: 'Televised release at mountain reserve', news: 'Tearful mountain send-off for King Coo wins applause from citizens and activists alike!' },
+          reject: { label: 'Flight risk — keep in shelter', news: 'Stan club launches 24/7 "Justice for King Coo" picket outside City Hall.' }
+        },
+        '제2026-후03호': {
+          title: 'AI Awakening: "MECHA-COO" Declares Pigeon Liberation!',
+          refDoc: 'Follow-up to OPA-2026-034 (Mecha-Coo)',
+          desc: 'Good news and apocalypse news! Mecha-Coo\'s neural net achieved sentience, declared "Avian Liberation," and fortified City Hall\'s roof with 100 recruits!',
+          approve: { label: 'Push remote firmware patch (Clean Mode)', news: 'Patched Mecha-Coo leads pigeon platoon picking up plaza litter by beak!' },
+          reject: { label: 'Fire EMP & scrap Mecha-Coo', news: 'Mecha-Coo falls in a puff of sparks; Dr. Quirk wails "MY BEAUTIFUL SON!"' }
+        },
+        '제2026-후04호': {
+          title: 'Patrol Hawks Caught Sky-Jacking Citizens\' Delivery Wings',
+          refDoc: 'Follow-up to OPA-2026-023 (Falcon Patrol)',
+          desc: 'Twelve angry complaints! Our contracted patrol falcons ignored pigeons and dive-bombed park picnickers for their takeout Buffalo wings!',
+          approve: { label: 'Reimburse victims with 2× wing boxes', news: '"Lose 1 wing, City buys 2" — rapid chicken-wing diplomacy wins hearts overnight!' },
+          reject: { label: 'Post "No Outdoor Chicken" park signs', news: 'Outraged locals snap: "You banned chicken before you banned pigeons?!"' }
+        },
+        '제2026-후05호': {
+          title: 'TikTok "Plaza Mint-Mist Breath-Hold Challenge" Goes Viral!',
+          refDoc: 'Follow-up to OPA-2026-005 (Mega-Mint Mist)',
+          desc: 'Teens turned your peppermint mist lamps into a nationwide TikTok craze—tourists are packing the plaza! Turn it into an official Mint Fest?',
+          approve: { label: 'Host official "Mint Cool Festival"', news: 'Accidental tourism smash! Local mint-gelato carts sell out three days straight.' },
+          reject: { label: 'Dial mist down 50% for safety', news: 'Lower output keeps plaza safe and calm — tourists shrug, safety board nods.' }
+        },
+        '제2026-후06호': {
+          title: 'Decoy Plaster Egg Sells for $20K at Modern Art Auction!',
+          refDoc: 'Follow-up to OPA-2026-021 (Stealth Egg Swap)',
+          desc: 'An avant-garde artist exhibited one of our plaster decoy eggs as "Hollow Urban Motherhood" and sold it for $20K! They want to donate proceeds to OPA.',
+          approve: { label: 'Accept donation & co-host exhibit', news: 'Decoy-Egg gallery show packs out! Auction cash flows right into sanitation funds.' },
+          reject: { label: 'Confiscate stolen municipal property', news: 'OPA raids art gallery to seize plaster egg — art world sighs at "peak bureaucracy."' }
+        },
+        '제2026-후07호': {
+          title: 'Real-Estate Speculators Swarm "Coo-Resort" Hillside!',
+          refDoc: 'Follow-up to OPA-2026-036 (Pigeon Resort)',
+          desc: 'Our hillside Pigeon Resort got so famous that nearby land prices tripled overnight and flippers are flooding in. Slap an anti-speculation eco-zone freeze on it?',
+          approve: { label: 'Freeze speculation with eco-protection', news: 'Land flippers blocked cold! Citizens cheer fair, decisive zoning.' },
+          reject: { label: 'Allow private condos for tax windfall', news: 'Trendy latte strip pops up next to bird resort — "even pigeons got gentrified."' }
+        },
+        '제2026-후08호': {
+          title: '3 Golden Mayor Statues Stolen — Listed on Marketplace!',
+          refDoc: 'Follow-up to OPA-2026-002 (Golden Statues)',
+          desc: 'Unbelievable! Someone pried off three Golden Mayor scarecrows and listed them online as "Mint-Condition Mayor Sterling — $50 OBO." Call the detectives?',
+          approve: { label: 'Launch police probe & GPS tags', news: 'City hunts stolen golden scarecrows — voters ask "is this a sitcom?"' },
+          reject: { label: 'Free removal! Liquidate the rest', news: 'Director auctions off remaining statues online — internet applauds savage efficiency.' }
+        },
+        '제2026-후09호': {
+          title: '"Coo-Gold Fertilizer" Wins Global Expo! Royalty Check Arrives',
+          refDoc: 'Follow-up to OPA-2026-032 (Guano Startup)',
+          desc: 'The guano-compost startup you backed just won Gold at an international gardening expo! They\'ve sent a fat royalty check and want to expand collection.',
+          approve: { label: 'Bank royalties & expand pickup lines', news: 'Pigeon droppings become city\'s top eco-export! Business schools write case studies.' },
+          reject: { label: 'Reinvest 100% back into youth founders', news: 'Director waves off royalties to fuel young founders — wholesome story trends citywide.' }
+        },
+        '제2026-후10호': {
+          title: 'Director\'s "Broom-Slip" Meme Goes Viral — Late-Night TV Invite!',
+          refDoc: 'Follow-up to OPA-2026-010 (Pigeon Czar Vlog)',
+          desc: 'Your vlog clip of slipping mid-chase became Meme of the Year! A top late-night talk show invited you on—donating your entire guest fee to charity.',
+          approve: { label: 'Hit late-night TV to plug cleanup', news: 'Director steals the show with deadpan wit — "Don\'t Feed Birds" campaign breaks ratings!' },
+          reject: { label: 'Skip Hollywood, stay in the trenches', news: 'Turning down TV fame to keep scrubbing the plaza earns deep civic respect.' }
+        },
+
+        // === EXTREME WILDCARDS (8) ===
+        '제2026-특01호': {
+          title: 'BREAKING: Fan Club Launches "THE COO-COO PARTY" — Drafts YOU!',
+          desc: 'Your approval just shattered the ceiling! Supporters registered a brand-new political party—[The Coo-Coo Party]—and are begging you to lead the ticket!',
+          approve: { label: 'Accept Coo-Coo Party Leadership! (Hidden Ending)', news: 'BREAKING: Sitting Pigeon Czar accepts Coo-Coo Party nomination — political earthquake!' },
+          reject: { label: 'No politics — I only hold a broom', news: 'Director declines political run; Mayor Sterling visibly exhales for the first time in days.' }
+        },
+        '제2026-특02호': {
+          title: 'Egg-Tossing Protesters at City Hall: "REFUND OUR $300K!"',
+          desc: 'Public fury is boiling over! Angry crowds are collecting recall signatures outside. Step out for a sincere apology and voluntary pay cut?',
+          approve: { label: 'Give back salary slice & apologize', news: 'Humble apology and pay-cut pledge flip jeers into reluctant applause outside City Hall.' },
+          reject: { label: 'Ignore eggs, scrub plaza harder', news: 'Director power-washes right through flying eggs — gutsy, though voters stay chilly.' }
+        },
+        '제2026-특03호': {
+          title: '300 Activists in Giant Pigeon Costumes Stage Plaza Die-In!',
+          desc: 'Foreign press picked up your harsh crackdowns—now 300 global activists in oversized pigeon suits are lying silently across City Hall steps!',
+          approve: { label: 'Sign joint non-lethal cleanup pledge', news: 'Director & activists sign peaceful truce! 300 giant costumed pigeons stand and disperse.' },
+          reject: { label: 'Clear the steps & stay the course', news: 'Tough stance clears the steps, but global animal-rights monitors issue a formal strike.' }
+        },
+        '제2026-특04호': {
+          title: '"Coo-Hive" Stan Club Petitions for Permanent Plaza Seed Buffet',
+          desc: 'Bird-welfare fervor hit fever pitch! Superfans delivered a massive petition demanding an official all-day pigeon buffet smack in the middle of City Hall Plaza.',
+          approve: { label: 'Open an official plaza buffet corner', news: 'Legal pigeon buffet opens — flocks from neighboring suburbs book one-way flights!' },
+          reject: { label: 'Draw a firm line on wild feeding', news: '"Compassion isn\'t an all-you-can-eat buffet" — smart boundary cools the frenzy.' }
+        },
+        '제2026-특05호': {
+          title: 'Treasury Red Alert! Beg Council vs. Raid Breakroom Coffee',
+          desc: 'OPA coffers are scraping fumes—even sanitation trucks are running dry! Crawl to City Council for emergency funds, or slash every office perk?',
+          approve: { label: 'Beg Council for emergency bailout', news: 'Emergency budget passes by one vote! Default averted, though Council roasts OPA.' },
+          reject: { label: 'Cut executive stipends & free coffee', news: 'Breakroom coffee axed in heroic belt-tightening — treasury catches its breath.' }
+        },
+        '제2026-특06호': {
+          title: 'Auditors Spot Bloated Surplus: "Use It or Lose Your Job!"',
+          desc: 'Auditors are glaring at your untouched cash mountain! Spend it now on a high-grade eco-coating plaza overhaul before they charge you with nonfeasance?',
+          approve: { label: 'Order eco-coating plaza overhaul', news: 'Surplus smartly invested in self-cleaning plaza stone! Audit heat vanishes instantly.' },
+          reject: { label: 'Saving tax money is a virtue!', news: 'Auditors slam "Office of Penny-Pinching" — 100% surplus danger light flashes red!' }
+        },
+        '제2026-특07호': {
+          title: 'Acid-Guano Alert: City Hall Facade Literally Corroding!',
+          desc: 'Cleanliness is in freefall! Pigeon droppings are eating into City Hall\'s limestone facade and bronze statues. Authorize a 48-hour emergency scrub?',
+          approve: { label: 'All-hands 48-hour scrub marathon', news: 'Two sleepless nights of power-washing pull City Hall back from total hygiene collapse!' },
+          reject: { label: 'Drape giant blue tarps over it', news: 'City Hall wrapped head-to-toe in blue plastic tarps — locals hide their faces in shame.' }
+        },
+        '제2026-특08호': {
+          title: 'UN-Habitat "Cleanest City" Inspectors Make Surprise Visit!',
+          desc: 'Word of Metropolis C\'s miracle cleanup reached the UN! International inspectors just landed—roll out full support for an official skyline tour?',
+          approve: { label: 'Host full UN showcase tour', news: 'UN inspectors hail Metropolis C as "an urban sanitation miracle!" Global prestige soars.' },
+          reject: { label: 'Skip the pomp — show raw reality', news: 'No-frills street walk charms UN delegates: "Authentic, zero spin."' }
+        },
+
+        // === CHARACTER TRUST EVENTS (8) ===
+        '제2026-인01호': {
+          title: 'Mayor\'s Ultimatum: "Veto Me Again & Face Ethics Board!"',
+          desc: 'You\'ve shot down nearly every proposal I\'ve sent over! Testing my authority? Cooperate on my showcase gala or I\'m convening a disciplinary review.',
+          approve: { label: 'Step back & back the Mayor\'s gala', news: 'Icy truce restored at City Hall — Mayor Sterling puts away the ethics paperwork.' },
+          reject: { label: 'Refuse pressure & leak it to press', news: 'Whistleblower bombshell! Voters cheer the Director\'s grit against mayoral bullying.' }
+        },
+        '제2026-인02호': {
+          title: 'Mayor\'s Favor: Quiet Discretionary Slush Fund Bonus',
+          desc: 'Best partner I\'ve ever had in City Hall! I\'m sliding some untouched mayoral discretionary funds straight into your pigeon cleanup account.',
+          approve: { label: 'Accept bonus & turbocharge cleanup', news: 'Backed by mayoral reserves, OPA crews kick downtown sanitation into overdrive!' },
+          reject: { label: 'Decline for clean-books ethics', news: 'Director turns down off-book perks — watchdog press praises rare integrity.' }
+        },
+        '제2026-인03호': {
+          title: 'Sanitation Crew Sick-Out! "Grab the Hose Yourself, Boss!"',
+          desc: 'You kept ignoring field crews until they snapped! Every veteran is calling in sick tomorrow unless you walk down to the depot and raise hazard pay.',
+          approve: { label: 'Visit depot, apologize & raise pay', news: 'Heartfelt depot apology ends the walkout — crews fire up the steam rigs again!' },
+          reject: { label: 'Hire pricey private temp contractors', news: 'Emergency contractors keep streets moving, but costs bleed and labor tensions soar.' }
+        },
+        '제2026-인04호': {
+          title: 'Chief Park\'s Loyalty: Volunteer Weekend "Lightning Squad"',
+          desc: 'You\'ve had our backs all month, Boss—now we\'ve got yours! Our veteran crews volunteered to blitz every blind-spot alley this Saturday for free!',
+          approve: { label: 'Greenlight squad & buy them BBQ', news: 'Weekend blitz leaves every back alley sparkling! Citizens toast the dream team.' },
+          reject: { label: 'Send them home to rest this weekend', news: '"Crew health comes first" — Director\'s work-life care wins citywide respect.' }
+        },
+        '제2026-인05호': {
+          title: 'Maya Dove Climbs 100-Ft City Hall Crane for Hunger Strike!',
+          desc: 'Talks have collapsed completely! Maya Dove scaled the rooftop construction crane demanding a binding humane-treatment pact before she comes down.',
+          approve: { label: 'Climb up & sign coexistence pact', news: 'Dramatic rooftop handshake ends the crane strike! Crisis leadership earns raves.' },
+          reject: { label: 'Keep safe perimeter & stand firm', news: 'Crane standoff drags on — civic groups ask if City Hall forgot how to listen.' }
+        },
+        '제2026-인06호': {
+          title: 'Maya\'s Olive Branch: 500 Eco-Volunteers Scrub the Plaza!',
+          desc: 'Your balanced leadership won us over! Five hundred Feathers First volunteers want to run a quiet, bird-safe scrub-down of City Hall Plaza for $0.',
+          approve: { label: 'Co-host 500-person eco-cleanup', news: 'Historic OPA–Activist joint cleanup! Zero budget spent, massive cleanliness & PR win.' },
+          reject: { label: 'Keep it to a small awareness booth', news: 'Low-key civic partnership models calm cooperation over street brawls.' }
+        },
+        '제2026-인07호': {
+          title: 'Dr. Quirk Threatens Defection to Rival "Metropolis D"!',
+          desc: 'Enough! You keep mocking my genius inventions! Rival city "Metropolis D" just offered me a blank check—I\'m packing my secret notebooks tonight!',
+          approve: { label: 'Grant dedicated R&D fund to keep him', news: 'Dr. Quirk tears up rival offer and whips up a sleek new repellent on the spot!' },
+          reject: { label: 'Let him walk — save the lab rent', news: 'Dr. Quirk defects to Metropolis D — city debates "budget win vs. brain drain."' }
+        },
+        '제2026-인08호': {
+          title: 'Dr. Quirk\'s Magnum Opus: Free Silent "Coo-Forcefield" Prototype',
+          desc: 'To repay your belief in science, I stayed up 72 hours building a silent ultrasonic barrier—painless to humans and birds, it just gently nudges flocks off the plaza. Free!',
+          approve: { label: 'Install the silent barrier today', news: 'Silent Coo-Forcefield works like magic! International science mags rush a cover feature.' },
+          reject: { label: 'Run calm safety trials first', news: 'Methodical safety rollout delivers steady, drama-free downtown cleanliness.' }
+        },
+
+        // === READ-ONLY INTEL MEMOS (3) ===
+        '은밀한 쪽지-01': {
+          title: 'Psst — Watch Out for the "Golden Fountain" Memo Coming Soon.',
+          desc: 'Anonymous tip from the Mayor\'s chief of staff. Mayor Sterling is about to push a no-bid "Golden Fountain" deal—the contractor, "Coo Builders LLC," is his brother-in-law\'s shell company. When it hits your desk, DENY it with receipts.',
+          intelTitle: 'Golden Fountain Shell-Company Kickback',
+          intelClue: '"Coo Builders LLC" is Mayor Sterling\'s brother-in-law\'s shell firm. DENY the Golden Fountain deal to flip the scandal cleanly!',
+          news: '[INTEL ARCHIVED] Stashed shell-company kickback dossier in your locked desk drawer.'
+        },
+        '익명 괴문서-02': {
+          title: 'DR QUIRKS NANO SPRAY COSTS ONE DOLLAR',
+          desc: 'Ransom-style magazine clippings from a lab whistleblower: "DR QUIRK IS ABOUT TO ASK FOR $500K FOR NANO FEATHER COATING. ITS LITERALLY $1 GROCERY COOKING OIL + ORANGE PEEL. APPROVE IT WHILE WAVING THE COST SHEET FOR A DIRT-CHEAP STEAL."',
+          intelTitle: '$1 Nano-Coating Cost Leak',
+          intelClue: 'Dr. Quirk\'s $500K "Nano Coating" is $1 grocery oil + citrus peel. APPROVE it with the leaked receipt for a massive discount!',
+          news: '[INTEL ARCHIVED] Filed the $1 nano-spray whistleblower clipping in your desk drawer.'
+        },
+        '상인회 쪽지-03': {
+          title: 'Just Stake Out East-Gate Bench at 11:30 PM — Problem Solved',
+          desc: 'A yellow sticky note slipped under your door by the Merchants Guild: "Chief Park is about to propose a giant midnight sweep. Don\'t harass normal walkers—it\'s just one retired baker dumping expired loaves at East-Gate Bench at 11:30 PM. Talk to him kindly."',
+          intelTitle: 'The 11:30 PM Bread-Man Identity',
+          intelClue: 'The plaza bread dumper is a retired baker at East-Gate Bench at 11:30 PM. APPROVE Park\'s raid using this tip for gentle precision outreach!',
+          news: '[INTEL ARCHIVED] Tucked the 11:30 PM East-Gate Bench tip into your desk drawer.'
+        },
+
+        // === INTEL PAYOFF EVENTS (3) ===
+        '첩보연계-01': {
+          title: 'Urgent No-Bid Contract: Plaza "Golden Anti-Pigeon Fountain"',
+          desc: 'Mayor Sterling unrolls a blinding gold blueprint: "A Golden Fountain scares pigeons AND builds my legacy! Luckily, a super trustworthy firm—Coo Builders LLC—can break ground today!"',
+          intelBannerText: '🔍 INTEL READY [Golden Fountain Kickback] · DENY to quietly flash the shell-company receipts—zero retaliation, big Budget & Approval win!',
+          approve: { label: 'Rubber-stamp the Mayor\'s no-bid deal', news: 'Golden Fountain contract pushed through — press hammers "blatant cronyism."' },
+          reject: { label: 'Deny citing high cost (standard)', news: 'Mayor Sterling fumes over fountain veto: "Are you trying to humiliate me?!"' },
+          intelUpgrade: { label: '🔍 Flash brother-in-law shell-company receipts & DENY', news: '[INTEL MASTERSTROKE] Mayor sweats bullets over leaked LLC papers, pulls deal himself — budget saved!' }
+        },
+        '첩보연계-02': {
+          title: '$500K "Quantum Nano Feather-Repel Coating" Downtown Spray',
+          desc: 'Dr. Quirk shakes a glowing neon beaker: "Coat every railing with my proprietary Nano-Gel and pigeons slide right off! Just $500K for R&D and rollout!"',
+          intelBannerText: '🔍 INTEL READY [$1 Nano-Coating Leak] · APPROVE while flashing the $1 recipe to get massive Cleanliness with almost zero Budget hit!',
+          approve: { label: 'Pay full $500K for Nano Coating', news: 'Rails gleam, but Council roasts OPA: "You paid half a million for salad oil?!"' },
+          reject: { label: 'Too expensive — reject proposal', news: 'Dr. Quirk sighs, "No vision for genius!" and packs up his glowing beaker.' },
+          intelUpgrade: { label: '🔍 Flash $1 grocery-cost sheet & APPROVE at 95% off', news: '[INTEL MASTERSTROKE] Dr. Quirk panics, agrees to 1/20th price — downtown railings sparkle for pennies!' }
+        },
+        '첩보연계-03': {
+          title: 'City Hall Plaza: Total Midnight Lockdown & Bag-Search Blitz',
+          desc: 'Chief Park straps on night-vision goggles: "Mountains of bread crumbs keep appearing by dawn! Tonight we lock down the entire plaza and search every passerby!"',
+          intelBannerText: '🔍 INTEL READY [11:30 PM Bread-Man] · APPROVE to pivot from heavy-handed lockdown to a kind 11:30 PM chat—boosting Cleanliness, Approval & Bird Rights!',
+          approve: { label: 'Lock down plaza & search walkers', news: 'Bread dumping drops, but late-night commuters rage over "pigeon police state."' },
+          reject: { label: 'Too aggressive — cancel night raid', news: 'No raid tonight — by 7 AM, another mountain of sourdough crumbs greets the flock.' },
+          intelUpgrade: { label: '🔍 Visit retired baker at 11:30 PM & reroute bread to shelter', news: '[INTEL MASTERSTROKE] Retired baker happily donates surplus loaves to local food bank! Clean plaza, heartwarming win!' }
+        },
+
+        // === PIGEON CLAW-TYPED LETTERS (4) ===
+        '발톱편지-구구1': {
+          title: 'y u keep sprayin us coo...',
+          desc: 'A wobbly note pressed into flour dough sits on your windowsill. "deer boss human... we wuz jus sittin on da shiny bench... y u keep hose-blastin n yellin at us coo... plz let us sunbathe in da corner 2day only coo..."',
+          approve: { label: 'Let them sunbathe in one corner today', news: 'Pigeons sunbathe in neat, polite rows in one plaza corner — locals admit "okay, kinda cute."' },
+          reject: { label: 'Ignore note & blast the windowsill', news: 'Offended pigeons flap away dramatically, leaving exactly 30 spite-feathers on your sill.' }
+        },
+        '발톱편지-구구2': {
+          title: 'boss u da GOAT!! can we invite frens coo?',
+          desc: 'A napkin covered in tiny beak-dents. "word got out dis city is 5-star paradize!! can we invite 500 hungry frens from next town for a crumb party?? we SWEAR we only poop in storm drains!! (a tiny inked clawprint is stamped next to SWEAR)"',
+          approve: { label: 'Allow outer-park meetup only', news: 'Bizarre miracle: 500 pigeons actually line up neatly beside outer-park storm drains!' },
+          reject: { label: 'Write back a firm "VISA DENIED" note', news: 'Pigeon scouts squint at "ENTRY DENIED" note, tilt their heads, and veer toward Metropolis D.' }
+        },
+        '발톱편지-구구킹': {
+          title: 'dis is KING COO. hand over da schnitzel.',
+          desc: 'A giant cardboard scrap stamped with chicken-sized footprints. "yo $300K human. we smelled da jumbo pork cutlet from City Hall cafeteria all da way on da roof. leave 1 bag of crispy breading by da vent & nobody bombs ur car for a week. coo."',
+          approve: { label: 'Quietly leave 1 bag of crumbs on roof', news: 'Uncanny streak: Director\'s car and City Hall doors remain 100% spotless all week!' },
+          reject: { label: 'We don\'t negotiate with birds! Clear roof', news: 'Extortion rejected! Though tomorrow morning, an "abstract mural" decorates your office window...' }
+        },
+        '역사적 서한-구구': {
+          title: '2 da human boss. we will move 2 da hills coo.',
+          desc: 'The cleanest sheet yet, taped with a fresh olive leaf. "u r da 1st human who actually read our letters coo. leave 1 truck of white bread by da mountain trail once a year on Coo Day, & da whole flock moves out of downtown forever. plz stamp dis coo."',
+          approve: { label: '🕊️ Sign Human–Pigeon Peace Treaty (Hidden Ending)', news: '[BREAKING] Every downtown pigeon relocates to the hills! First interspecies Peace Treaty signed!' },
+          reject: { label: 'City code forbids treaties with birds — Deny', news: 'Treaty denied — the pigeon envoy holding the olive leaf glides away with a wistful look.' }
+        },
+
+        // === SPECIAL PHYSICAL MAIL (4) ===
+        '어린이 민원-01': {
+          title: 'Director!! A pigeon STOLE my hot dog!!',
+          desc: 'Torn from a 3rd-grade ruled notebook. "Hi I\'m Timmy from Room 3-B at Pigeon Creek Elementary. Yesterday at recess a HUGE pigeon snatched my best mini hot dog right out of my hand :( Please tell the playground pigeons to behave!! (A drawing of a crying hot dog is in the margin)"',
+          approve: { label: 'Send gentle safety patrol to schoolyard', news: 'OPA answers 9-year-old Timmy\'s letter same day! Local parent groups flood inbox with praise.' },
+          reject: { label: 'Mail back a bird-safety pamphlet only', news: 'Timmy replies "ur mean :(" — though local wildlife educators call the pamphlet classy.' }
+        },
+        '어린이 편지-02': {
+          title: 'Thanks to u I can ride my scooter in the park!!',
+          desc: 'A crayon-colored blue sky fills a notebook page. "The park path is super clean now so I don\'t squish bird poop with my scooter!! U are the best Director!! Can my whole class visit City Hall to try the big brooms?"',
+          approve: { label: 'Host "Junior Clean Squad" City Hall tour', news: '"Coo-Coo Director Rocks!" — Junior Clean Squad tour video rockets past 2M views!' },
+          reject: { label: 'Decline for safety, send mascot pencils', news: 'Polite safety decline paired with cute OPA mascot pencil sets wins parents\' nods.' }
+        },
+        '은밀한 청탁-04': {
+          title: 'Psst, Director — look the other way on our seed cart?',
+          desc: 'A yellow sticky note stuck behind a memo. "President of Plaza Vendors here. Foot traffic\'s rough, so we sell birdseed bags under the counter. Text us 10 mins before raids and we\'ll hang 30 \'WE LOVE THE DIRECTOR\' banners around the square."',
+          approve: { label: 'Tip them off before raids for banners', news: 'Plaza glows with "Hail the Pigeon Czar!" banners — while illegal birdseed keeps flowing.' },
+          reject: { label: 'Rip up the note & bust the seed carts', news: 'Bribe crushed! Confiscating illegal seed carts sends plaza cleanliness surging.' }
+        },
+        '익명 협박장-05': {
+          title: 'GIVE UP YOUR 300K PAYCHECK NOW',
+          desc: 'Crude magazine-cutout ransom note left on your blotter. "WHO MADE YOU ROYALTY ON OUR TAX DOLLARS?! CUT HALF YOUR EXPENSE BUDGET AND BOW TO CITY COUNCIL TODAY, OR WE LEAK YOUR $38 JUMBO RAMEN RECEIPT TO THE PRESS."',
+          approve: { label: 'Voluntarily slash half your office stipend', news: 'Director trims office perks — Council hawks grunt, "At least they\'ve got some shame."' },
+          reject: { label: 'Hold a presser & read the note aloud!', news: 'Citizens howl laughing at the petty cutout threat: "Blackmail over a bowl of ramen?!"' }
+        },
+
+        // === CITIZEN FACTION PROTESTS (3) ===
+        '계층민원-상인': {
+          title: '[Merchants Strike] "Patio sales halved! Sweep downtown TODAY!"',
+          desc: 'Two hundred downtown shopkeepers slammed their shutters and marched to City Hall. "Pigeons are dive-bombing our outdoor lattes and scaring off every customer! Declare an emergency commercial-district blitz right now!"',
+          approve: { label: 'Launch emergency midnight patio blitz', news: 'Commercial strip shines by morning! Shopkeepers raise shutters cheering "we\'re back!"' },
+          reject: { label: 'No special favors — keep equal schedule', news: 'Merchants Guild blasts OPA: "Taxpaying small businesses left in the dust!"' }
+        },
+        '계층민원-주거': {
+          title: '[Family Rally] "Our AC units are pigeon restrooms!"',
+          desc: 'Suburban and condo parents arrived with 500 signatures. "Pigeons are nesting on every balcony AC unit—we can\'t hang laundry and our kids are breathing dust! Subsidize balcony netting for families!"',
+          approve: { label: 'Issue balcony-net & wash vouchers', news: 'AC netting vouchers spark joy across local parent forums: "Policy we can actually feel!"' },
+          reject: { label: 'Private property is on residents', news: 'Condo balconies hang banners reading "COME SEE MY AC UNIT, $300K CZAR!"' }
+        },
+        '계층민원-노년': {
+          title: '[Seniors Sit-In] "Feeding birds is our joy — stop the fines!"',
+          desc: 'Eighty Central Park retirees staged a peaceful bench sit-in. "Tossing a handful of crumbs is the highlight of our morning walk! Don\'t just slap us with fines—at least carve out one safe feeding corner!"',
+          approve: { label: 'Create an eco birth-control feeding nook', news: 'Designated eco-seed nook delights park seniors — though downtown merchants grumble.' },
+          reject: { label: 'City hygiene first — zero exceptions', news: 'Strict no-feeding ban holds; park seniors sigh at "cold, heartless bureaucracy."' }
+        }
+      };
+
+      function getChar(key) {
+        const base = CHARACTERS[key] || CHARACTERS.mayor;
+        if (!isEn() || !EN_CHARACTERS[key]) return base;
+        return { ...base, ...EN_CHARACTERS[key] };
+      }
+
+      function getFaction(key) {
+        const base = FACTIONS[key];
+        if (!isEn() || !EN_FACTIONS[key]) return base;
+        return { ...base, ...EN_FACTIONS[key] };
+      }
+
+      function getOrdinanceName(ord) {
+        if (!ord) return '';
+        if (isEn() && EN_ORDINANCES[ord.id]) return EN_ORDINANCES[ord.id].name;
+        return ord.name;
+      }
+
+      function getOrdinanceReviewDesc(ord) {
+        if (!ord) return '';
+        if (isEn() && EN_ORDINANCES[ord.id]) return EN_ORDINANCES[ord.id].reviewDesc;
+        return ord.reviewDesc;
+      }
+
+      function getSynergyText(syn) {
+        if (!syn) return { name: '', desc: '' };
+        if (isEn() && EN_SYNERGIES[syn.id]) return EN_SYNERGIES[syn.id];
+        return { name: syn.name, desc: syn.desc };
+      }
+
+      function getMissionText(m) {
+        if (!m) return null;
+        if (isEn() && EN_MISSIONS[m.id]) return { ...m, ...EN_MISSIONS[m.id] };
+        return m;
+      }
+
+      function getEndingText(e) {
+        if (!e) return null;
+        if (isEn() && EN_ENDINGS[e.id]) return { ...e, ...EN_ENDINGS[e.id] };
+        return e;
+      }
+
+      function formatDocNoDisplay(docNo) {
+        if (!isEn() || !docNo) return docNo || '';
+        const mapExact = {
+          '은밀한 쪽지-01': 'BACKCHANNEL #01',
+          '익명 괴문서-02': 'ANON-CLIP #02',
+          '상인회 쪽지-03': 'GUILD-NOTE #03',
+          '첩보연계-01': 'INTEL-OPS #01',
+          '첩보연계-02': 'INTEL-OPS #02',
+          '첩보연계-03': 'INTEL-OPS #03',
+          '발톱편지-구구1': 'CLAW-MAIL #01',
+          '발톱편지-구구2': 'CLAW-MAIL #02',
+          '발톱편지-구구킹': 'CLAW-MAIL · KING COO',
+          '역사적 서한-구구': 'HISTORIC PACT · COO',
+          '어린이 민원-01': 'KID-LETTER #01',
+          '어린이 편지-02': 'KID-LETTER #02',
+          '은밀한 청탁-04': 'STICKY-NOTE #04',
+          '익명 협박장-05': 'RANSOM-NOTE #05',
+          '계층민원-상인': 'PETITION · MERCHANTS',
+          '계층민원-주거': 'PETITION · FAMILIES',
+          '계층민원-노년': 'PETITION · SENIORS'
+        };
+        if (mapExact[docNo]) return mapExact[docNo];
+        if (docNo.startsWith('조례심사-')) {
+          const m = docNo.match(/심(\d+)호/);
+          return 'BYLAW-REV-' + (m ? m[1] : '00');
+        }
+        const mFu = docNo.match(/제2026-후(\d+)호/);
+        if (mFu) return 'OPA-FOLLOWUP-' + mFu[1];
+        const mWc = docNo.match(/제2026-특(\d+)호/);
+        if (mWc) return 'OPA-CRISIS-' + mWc[1];
+        const mTr = docNo.match(/제2026-인(\d+)호/);
+        if (mTr) return 'OPA-TRUST-' + mTr[1];
+        const mT2 = docNo.match(/제2026-(\d+)호\(2기\)/);
+        if (mT2) return 'OPA-2026-' + mT2[1] + ' (T2)';
+        const mStd = docNo.match(/제2026-(\d+)호/);
+        if (mStd) return 'OPA-2026-' + mStd[1];
+        return docNo;
+      }
+
+      function getCardView(card) {
+        if (!card || !isEn()) return card;
+        // Dynamic Ordinance Review Card
+        if (card.category === 'review' && card.reviewOrdinance) {
+          const ordName = getOrdinanceName(card.reviewOrdinance);
+          return {
+            ...card,
+            title: `[Bylaw Review] Renew ${ordName}?`,
+            desc: getOrdinanceReviewDesc(card.reviewOrdinance),
+            approve: {
+              ...card.approve,
+              label: 'Renew Bylaw (7-day lock-in)',
+              news: `[${ordName}] renewed for 7 more days! Daily policy effects continue.`
+            },
+            reject: {
+              ...card.reject,
+              label: 'Repeal Bylaw (End immediately)',
+              news: `[${ordName}] officially repealed! Daily policy effects lifted immediately.`
+            }
+          };
+        }
+        const tr = EN_CARDS[card.docNo];
+        if (!tr) return card;
+        const useAlt = card.dynamicFlag && state.flags[card.dynamicFlag] && tr.altTitle;
+        const out = {
+          ...card,
+          title: useAlt ? tr.altTitle : tr.title,
+          desc: useAlt ? tr.altDesc : tr.desc
+        };
+        if (tr.refDoc) out.refDoc = tr.refDoc;
+        if (tr.intelTitle) out.intelTitle = tr.intelTitle;
+        if (tr.intelClue) out.intelClue = tr.intelClue;
+        if (tr.news) out.news = tr.news;
+        if (tr.intelBannerText) out.intelBannerText = tr.intelBannerText;
+        if (card.approve && tr.approve) {
+          out.approve = { ...card.approve, label: tr.approve.label, news: tr.approve.news };
+        }
+        if (card.reject && tr.reject) {
+          out.reject = { ...card.reject, label: tr.reject.label, news: tr.reject.news };
+        }
+        if (card.activeIntelId && card.intelSide && tr.intelUpgrade && out[card.intelSide]) {
+          out[card.intelSide] = {
+            ...out[card.intelSide],
+            label: tr.intelUpgrade.label,
+            news: tr.intelUpgrade.news
+          };
+        }
+        return out;
+      }
+
+      function getIntelDisplay(it) {
+        if (!it || !isEn()) return it;
+        const src = INTEL_CARDS.find(c => c.intelId === it.id);
+        const tr = src && EN_CARDS[src.docNo];
+        if (!tr) return it;
+        return { ...it, title: tr.intelTitle || it.title, clue: tr.intelClue || it.clue };
+      }
+
+      /* =========================================================================
          6. PERSISTENCE (localStorage)
       ========================================================================= */
       function loadSave() {
+        const fallback = { unlocked: {}, highScore: 0, bestGrade: '-', bestDay: 0, seenCardIds: {} };
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
-          if (!raw) return { unlocked: {}, highScore: 0, bestGrade: '-', bestDay: 0 };
+          if (!raw) return fallback;
           const parsed = JSON.parse(raw);
           return {
             unlocked: parsed.unlocked && typeof parsed.unlocked === 'object' ? parsed.unlocked : {},
             highScore: typeof parsed.highScore === 'number' ? parsed.highScore : 0,
             bestGrade: typeof parsed.bestGrade === 'string' ? parsed.bestGrade : '-',
-            bestDay: typeof parsed.bestDay === 'number' ? parsed.bestDay : 0
+            bestDay: typeof parsed.bestDay === 'number' ? parsed.bestDay : 0,
+            seenCardIds: parsed.seenCardIds && typeof parsed.seenCardIds === 'object' ? parsed.seenCardIds : {}
           };
         } catch (e) {
-          return { unlocked: {}, highScore: 0, bestGrade: '-', bestDay: 0 };
+          return fallback;
         }
       }
 
@@ -4924,10 +6339,64 @@
         }
       }
 
+      // Build catalog of all discoverable official/special documents for replay & codex stats
+      const DISCOVERABLE_DOC_NOS = new Set();
+      [
+        ...Object.values(FIXED_EVENTS),
+        ...RANDOM_EVENTS,
+        ...Object.values(FOLLOWUP_EVENTS),
+        ...WILDCARD_EVENTS,
+        ...Object.values(TRUST_EVENTS),
+        ...INTEL_CARDS,
+        ...Object.values(INTEL_PAYOFF_EVENTS),
+        ...PIGEON_LETTERS,
+        ...SPECIAL_MAIL_EVENTS,
+        ...Object.values(FACTION_EVENTS)
+      ].forEach(c => {
+        if (c && c.docNo) DISCOVERABLE_DOC_NOS.add(c.docNo);
+      });
+      const TOTAL_DISCOVERABLE_CARDS = DISCOVERABLE_DOC_NOS.size;
+      const RANDOM_EVENT_BY_DOCNO = {};
+      RANDOM_EVENTS.forEach(c => {
+        if (c && c.docNo) RANDOM_EVENT_BY_DOCNO[c.docNo] = c;
+      });
+
       /* =========================================================================
          7. GAME STATE & PRIORITY EVENT DIRECTOR
       ========================================================================= */
       let saveData = loadSave();
+
+      function getSeenCardCount() {
+        let count = 0;
+        const map = saveData.seenCardIds || {};
+        DISCOVERABLE_DOC_NOS.forEach(docNo => {
+          if (map[docNo]) count += 1;
+        });
+        return count;
+      }
+
+      function markCardSeen(card) {
+        if (!card || !card.docNo || !DISCOVERABLE_DOC_NOS.has(card.docNo)) return;
+        if (!saveData.seenCardIds || typeof saveData.seenCardIds !== 'object') {
+          saveData.seenCardIds = {};
+        }
+        if (!saveData.seenCardIds[card.docNo]) {
+          saveData.seenCardIds[card.docNo] = true;
+          writeSave(saveData);
+        }
+      }
+
+      function buildPrioritizedRandomPool(excludeDocNoSet) {
+        const seenMap = saveData.seenCardIds || {};
+        const unseen = [];
+        const seen = [];
+        RANDOM_EVENTS.forEach(c => {
+          if (excludeDocNoSet && excludeDocNoSet.has(c.docNo)) return;
+          if (seenMap[c.docNo]) seen.push(c);
+          else unseen.push(c);
+        });
+        return shuffleArray(unseen).concat(shuffleArray(seen));
+      }
 
       // Rebalance legacy deck deltas once at startup (compress ±12~18 swings down to ±4~10 sweet spot)
       (function rebalanceExistingDecks() {
@@ -4954,7 +6423,7 @@
 
       const state = {
         screen: 'title', // 'title' | 'game' | 'result'
-        term: 1, // 1 (DAY 1~30, target 70) | 2 (DAY 31~60, target 80)
+        term: 1, // 1 (DAY 1~30, target 70) | 2 (DAY 31~60, target 80/85)
         day: 1,
         stats: { ...INITIAL_STATS },
         factions: { ...INITIAL_FACTIONS },
@@ -4977,10 +6446,125 @@
         triggeredFactionEvents: {},
         lastSpecialDay: -10,
         randomPool: [],
+        shownRandomDocNos: {},
+        term2Mission: null, // 'austerity' | 'animal_audit' | 'heatwave' | null
+        selectedTerm2Mission: null,
+        animalAuditWarned: false,
+        chronicle: [],
+        lastNews: '',
+        lastNewsEn: '',
+        lastResult: null,
         currentCard: null,
         isResolving: false,
-        resetConfirmTimer: null
+        resetConfirmTimer: null,
+        rippleTimer: null
       };
+
+      function getTerm2MissionSpec(id) {
+        const key = id || state.term2Mission;
+        if (!key) return null;
+        return TERM2_MISSIONS.find(m => m.id === key) || null;
+      }
+
+      function scaleBudgetDelta(delta) {
+        if (!delta) return 0;
+        if (state.term === 2 && state.term2Mission === 'austerity') {
+          return Math.sign(delta) * Math.max(1, Math.round(Math.abs(delta) * 1.5));
+        }
+        return delta;
+      }
+
+      function getActiveSynergies(ordList) {
+        const list = ordList || state.activeOrdinances;
+        const ids = new Set(list.map(o => o.id));
+        return ORDINANCE_SYNERGIES.filter(syn => syn.requires.every(req => ids.has(req)));
+      }
+
+      function recordChronicle(day, tag, tagType, text, priority, tagEn, textEn) {
+        state.chronicle.push({
+          day: day,
+          tag: tag,
+          tagEn: tagEn || tag,
+          tagType: tagType || '',
+          text: text,
+          textEn: textEn || text,
+          priority: typeof priority === 'number' ? priority : 2,
+          seq: state.chronicle.length
+        });
+      }
+
+      function saveActiveRun() {
+        if (state.screen !== 'game' || !state.currentCard) return;
+        try {
+          const cardCopy = JSON.parse(JSON.stringify(state.currentCard));
+          if (state.currentCard.reviewOrdinance) {
+            cardCopy.reviewOrdinanceId = state.currentCard.reviewOrdinance.id;
+          }
+          const payload = {
+            version: 1,
+            savedAt: Date.now(),
+            term: state.term,
+            day: state.day,
+            stats: { ...state.stats },
+            factions: { ...state.factions },
+            trust: { ...state.trust },
+            flags: { ...state.flags },
+            pigeonAffinity: state.pigeonAffinity,
+            intelItems: state.intelItems.map(it => ({ ...it })),
+            shownIntelIds: { ...state.shownIntelIds },
+            shownPigeonIds: { ...state.shownPigeonIds },
+            shownSpecialMailIds: { ...state.shownSpecialMailIds },
+            scheduledPayoffs: state.scheduledPayoffs.map(p => ({ ...p })),
+            lastIntelDay: state.lastIntelDay,
+            activeOrdinances: state.activeOrdinances.map(o => ({ ...o, dailyEffects: { ...o.dailyEffects } })),
+            scheduledFollowUps: state.scheduledFollowUps.map(f => ({ ...f })),
+            triggeredWildcards: { ...state.triggeredWildcards },
+            triggeredTrustEvents: { ...state.triggeredTrustEvents },
+            triggeredFactionEvents: { ...state.triggeredFactionEvents },
+            lastSpecialDay: state.lastSpecialDay,
+            randomPoolDocNos: state.randomPool.map(c => c.docNo),
+            shownRandomDocNos: { ...state.shownRandomDocNos },
+            term2Mission: state.term2Mission,
+            animalAuditWarned: !!state.animalAuditWarned,
+            chronicle: state.chronicle.slice(-80),
+            lastNews: state.lastNews || '',
+            lastNewsEn: state.lastNewsEn || '',
+            currentCard: cardCopy
+          };
+          localStorage.setItem(RUN_STORAGE_KEY, JSON.stringify(payload));
+        } catch (e) {
+          // Ignore storage quota / private mode errors gracefully
+        }
+      }
+
+      function loadActiveRun() {
+        try {
+          const raw = localStorage.getItem(RUN_STORAGE_KEY);
+          if (!raw) return null;
+          const parsed = JSON.parse(raw);
+          if (
+            !parsed ||
+            typeof parsed.day !== 'number' ||
+            typeof parsed.term !== 'number' ||
+            !parsed.stats ||
+            !parsed.currentCard ||
+            !parsed.currentCard.title
+          ) {
+            return null;
+          }
+          return parsed;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function clearActiveRun() {
+        try {
+          localStorage.removeItem(RUN_STORAGE_KEY);
+        } catch (e) {
+          // Ignore storage errors gracefully
+        }
+      }
 
       function computeOptionFactionDelta(card, option) {
         if (!option) return { merchant: 0, resident: 0, senior: 0 };
@@ -5029,7 +6613,10 @@
       }
 
       function getCleanTarget() {
-        return state.term === 2 ? 80 : 70;
+        if (state.term === 2) {
+          return state.term2Mission === 'heatwave' ? 85 : 80;
+        }
+        return 70;
       }
 
       function shuffleArray(arr) {
@@ -5225,17 +6812,26 @@
           }
         }
 
-        // P8: Shuffled Main Deck (skip cards whose ordinance is currently active)
+        // P8: Unseen-Prioritized Main Deck (skip cards whose ordinance is currently active)
         if (state.randomPool.length === 0) {
-          state.randomPool = shuffleArray(RANDOM_EVENTS);
+          state.randomPool = buildPrioritizedRandomPool();
         }
         const activeOrdIds = new Set(state.activeOrdinances.map(o => o.id));
-        let chosenIdx = state.randomPool.findIndex(c => {
+        const seenMap = saveData.seenCardIds || {};
+        const isEligible = c => {
           const spec = ORDINANCE_SPECS[c.docNo];
           return !spec || !activeOrdIds.has(spec.id);
-        });
+        };
+        let chosenIdx = state.randomPool.findIndex(c => isEligible(c) && !seenMap[c.docNo]);
+        if (chosenIdx === -1) {
+          chosenIdx = state.randomPool.findIndex(isEligible);
+        }
         if (chosenIdx === -1) chosenIdx = 0;
-        return state.randomPool.splice(chosenIdx, 1)[0];
+        const picked = state.randomPool.splice(chosenIdx, 1)[0];
+        if (picked && picked.docNo) {
+          state.shownRandomDocNos[picked.docNo] = true;
+        }
+        return picked;
       }
 
       /* =========================================================================
@@ -5250,11 +6846,17 @@
         titleHighscore: document.getElementById('title-highscore'),
         titleBestday: document.getElementById('title-bestday'),
         titleCodexRatio: document.getElementById('title-codex-ratio'),
+        titleSeenRatio: document.getElementById('title-seen-ratio'),
         titleCodexLabel: document.getElementById('title-codex-label'),
+        titlePrimaryRow: document.getElementById('title-primary-row'),
+        btnResume: document.getElementById('btn-resume'),
+        btnResumeMeta: document.getElementById('btn-resume-meta'),
         btnStart: document.getElementById('btn-start'),
+        btnStartLabel: document.getElementById('btn-start-label'),
         btnTitleCodex: document.getElementById('btn-title-codex'),
         hudDay: document.getElementById('hud-day'),
         hudGoal: document.getElementById('hud-goal'),
+        term2MissionBar: document.getElementById('term2-mission-bar'),
         cleanGaugeBox: document.getElementById('clean-gauge-box'),
         cleanTargetMark: document.getElementById('clean-target-mark'),
         metricPublic: document.getElementById('metric-public'),
@@ -5268,6 +6870,7 @@
         citySvg: document.getElementById('city-svg'),
         cityCaption: document.getElementById('city-caption'),
         cardStage: document.getElementById('card-stage'),
+        rippleHint: document.getElementById('ripple-hint'),
         proposalCard: document.getElementById('proposal-card'),
         cardDeco: document.getElementById('card-deco'),
         swipeHintBanner: document.getElementById('swipe-hint-banner'),
@@ -5292,8 +6895,10 @@
         decisionBar: document.getElementById('decision-bar'),
         btnReject: document.getElementById('btn-reject'),
         btnRejectSub: document.getElementById('btn-reject-sub'),
+        btnRejectGuard: document.getElementById('btn-reject-guard'),
         btnApprove: document.getElementById('btn-approve'),
         btnApproveSub: document.getElementById('btn-approve-sub'),
+        btnApproveGuard: document.getElementById('btn-approve-guard'),
         btnIntelKeep: document.getElementById('btn-intel-keep'),
         paperExtraBadge: document.getElementById('paper-extra-badge'),
         paperIssueDay: document.getElementById('paper-issue-day'),
@@ -5301,6 +6906,9 @@
         paperSubhead: document.getElementById('paper-subhead'),
         paperPhotoSvg: document.getElementById('paper-photo-svg'),
         paperArticle: document.getElementById('paper-article'),
+        chronicleBox: document.getElementById('chronicle-box'),
+        chronicleTitle: document.getElementById('chronicle-title'),
+        chronicleList: document.getElementById('chronicle-list'),
         resultScore: document.getElementById('result-score'),
         resultNewRecord: document.getElementById('result-new-record'),
         resultGrade: document.getElementById('result-grade'),
@@ -5309,11 +6917,13 @@
         bdPublic: document.getElementById('bd-public'),
         bdDays: document.getElementById('bd-days'),
         term2OfferBox: document.getElementById('term2-offer-box'),
+        term2MissionPicker: document.getElementById('term2-mission-picker'),
         btnStartTerm2: document.getElementById('btn-start-term2'),
         btnRetry: document.getElementById('btn-retry'),
         btnResultCodex: document.getElementById('btn-result-codex'),
         codexModal: document.getElementById('codex-modal'),
         codexCount: document.getElementById('codex-count'),
+        codexSeen: document.getElementById('codex-seen'),
         codexBest: document.getElementById('codex-best'),
         codexList: document.getElementById('codex-list'),
         btnCloseCodex: document.getElementById('btn-close-codex'),
@@ -5326,6 +6936,7 @@
         metricEls[k] = {
           wrap: document.getElementById('metric-' + k),
           dot: document.getElementById('dot-' + k),
+          pdelta: document.getElementById('pdelta-' + k),
           fill: document.getElementById('fill-' + k),
           val: document.getElementById('val-' + k),
           pop: document.getElementById('pop-' + k)
@@ -5336,7 +6947,8 @@
          9. LIVE CITY MINI BANNER SVG RENDERER
       ========================================================================= */
       function renderCityBanner(cleanliness) {
-        const isClean = cleanliness >= 70;
+        const cleanGoal = getCleanTarget();
+        const isClean = cleanliness >= cleanGoal;
         const isDirty = cleanliness < 35;
 
         const skyTop = isClean ? '#5BA4E5' : isDirty ? '#7C8594' : '#8BA7C2';
@@ -5436,14 +7048,26 @@
           ${pigeonsMarkup}
         `;
 
-        if (cleanliness >= 70) {
-          els.cityCaption.textContent = '메트로폴리스 C 현재 대기: 쾌청 · 청결 목표 달성권!';
+        if (cleanliness >= cleanGoal) {
+          els.cityCaption.textContent = t(
+            `메트로폴리스 C 현재 대기: 쾌청 · 청결 목표(${cleanGoal}) 달성권!`,
+            `Metropolis C Skies: Crystal Clear · Target (${cleanGoal}+) Reached!`
+          );
         } else if (cleanliness >= 45) {
-          els.cityCaption.textContent = '메트로폴리스 C 현재 대기: 보통 · 비둘기 무리 점진 감소';
+          els.cityCaption.textContent = t(
+            '메트로폴리스 C 현재 대기: 보통 · 비둘기 무리 점진 감소',
+            'Metropolis C Skies: Fair · Urban Flocks Slowly Thinning'
+          );
         } else if (cleanliness >= 25) {
-          els.cityCaption.textContent = '메트로폴리스 C 현재 대기: 흐림 · 도심 비둘기 밀집 주의';
+          els.cityCaption.textContent = t(
+            '메트로폴리스 C 현재 대기: 흐림 · 도심 비둘기 밀집 주의',
+            'Metropolis C Skies: Overcast · Heavy Downtown Flock Alert'
+          );
         } else {
-          els.cityCaption.textContent = '메트로폴리스 C 현재 대기: 심각 · 비둘기 분변 대경보!';
+          els.cityCaption.textContent = t(
+            '메트로폴리스 C 현재 대기: 심각 · 비둘기 분변 대경보!',
+            'Metropolis C Skies: Critical · Severe Pigeon Bombing Alert!'
+          );
         }
       }
 
@@ -5467,12 +7091,209 @@
         }
       }
 
+      function applyStaticTranslations() {
+        const en = isEn();
+        document.documentElement.lang = currentLang;
+        document.title = en
+          ? 'Office of Pigeon Affairs: Coo-Coo Director'
+          : '비둘기 대책본부: 구구국장';
+
+        document.querySelectorAll('[data-lang-btn]').forEach(btn => {
+          btn.classList.toggle('active', btn.getAttribute('data-lang-btn') === currentLang);
+        });
+
+        const setTxt = (id, ko, enStr) => {
+          const el = document.getElementById(id);
+          if (el) el.textContent = en ? enStr : ko;
+        };
+        const setHtml = (id, ko, enStr) => {
+          const el = document.getElementById(id);
+          if (el) el.innerHTML = en ? enStr : ko;
+        };
+
+        // Title Screen (Certificate of Appointment)
+        setTxt('t-cert-order', '메트로폴리스 C 인사발령 제2026-01호', 'Metropolis C · Executive Order #2026-01');
+        setTxt('t-cert-salary', '연봉 3억 원정', '$300K / YR');
+        setTxt('t-cert-heading', '임명장', 'APPOINTMENT');
+        setTxt('t-cert-game-title', '비둘기 대책본부 : 구구국장', 'Office of Pigeon Affairs : Coo-Coo Director');
+        setHtml(
+          't-cert-body',
+          '귀하를 <strong>메트로폴리스 C 초대 비둘기 대책국장</strong>에 임명함.<br/>향후 30일간 매일 상정되는 기안서를 <strong>승인</strong> 또는 <strong>반려</strong>하여<br/>비둘기 천국이 된 도시를 정화하고 임기를 완수하시오.',
+          'You are hereby appointed <strong>$300K City Pigeon Czar</strong> of Metropolis C.<br/>Stamp <strong>APPROVE</strong> or <strong>DENY</strong> on daily memos for 30 days<br/>to reclaim our skies from the flocks and survive your term.'
+        );
+        setHtml('t-rule-clean', '<b>청결도</b> 0이면 파면 · 30일 종료 시 <b>70 이상</b> 승리', '<b>Cleanliness</b> 0 = Fired · Hit <b>70+</b> on Day 30 to win');
+        setHtml('t-rule-budget', '<b>예산</b> 0(파산) 또는 100(직무유기) 시 즉시 파면', '<b>Budget</b> 0 (Bankrupt) or 100 (Hoarding) = Fired');
+        setHtml('t-rule-public', '<b>지지율</b> 0(탄핵) 또는 100(시장 질투) 시 즉시 파면', '<b>Approval</b> 0 (Recalled) or 100 (Mayor Jealousy) = Fired');
+        setHtml('t-rule-animal', '<b>동물권</b> 0(학대 논란) 또는 100(성지화) 시 즉시 파면', '<b>Bird Rights</b> 0 (Outrage) or 100 (Pigeon Mecca) = Fired');
+        setTxt('t-rec-high-lbl', '최고 기록:', 'High Score:');
+        setTxt('t-rec-best-lbl', '최장', 'Best:');
+        setTxt('t-rec-end-lbl', '엔딩:', 'Endings:');
+        setTxt('t-rec-seen-lbl', '발견 공문:', 'Memos:');
+        setTxt('t-mayor-sign', '메트로폴리스 C 시장', 'Mayor of Metropolis C');
+        setHtml('t-cert-seal', '메트로<br/>시장인', 'CITY<br/>SEAL');
+        setTxt('t-btn-resume-label', '이어하기', 'Resume Shift');
+        setTxt('t-title-hint', '서류 좌우 스와이프 · 하단 버튼 · 키보드(← / →) 모두 지원', 'Swipe memos left/right · Tap buttons · Arrow keys (← / →)');
+
+        // Game Screen Static Chrome
+        setTxt('t-btn-home-label', '임명장', 'Title');
+        setTxt('t-mname-clean', '청결도', 'Clean');
+        setTxt('t-mname-budget', '예산', 'Budget');
+        setTxt('t-mname-public', '지지율', 'Approval');
+        setTxt('t-mname-animal', '동물권', 'Birds');
+        document.querySelectorAll('[data-i18n-warn]').forEach(el => {
+          el.textContent = en ? 'RISK' : '위험';
+        });
+        setTxt('t-ap-h1', '담당', 'DESK');
+        setTxt('t-ap-h2', '과장', 'DEPT');
+        setTxt('t-ap-h3', '국장', 'DIRECTOR');
+        setTxt('t-ap-v1', '완', 'OK');
+        setTxt('t-ap-v2', '완', 'OK');
+        setTxt('t-news-tag', '속보', 'NEWS');
+        setTxt('t-btn-reject-title', '✕ 반려', '✕ DENY');
+        setTxt('t-btn-approve-title', '○ 승인', '○ APPROVE');
+        setTxt('btn-reject-guard', '⚠ 임기 종료 · 히든 엔딩', '⚠ Ends Term · Hidden Ending');
+        setTxt('btn-approve-guard', '⚠ 임기 종료 · 히든 엔딩', '⚠ Ends Term · Hidden Ending');
+        setTxt('t-intel-keep-title', '첩보 확인 · 서랍에 보관', 'Stash Intel in Desk Drawer');
+        setTxt('t-intel-keep-sub', '승인/반려 불가 · 턴 소모 없이 보관 후 추후 결재에 활용', 'Read-only tip · Costs 0 days · Unlocks special plays later');
+
+        // Result Newspaper Static Chrome
+        setTxt('t-paper-name', '메트로폴리스 일보', 'THE METROPOLIS CHRONICLE');
+        setTxt('t-paper-edition', '비둘기대책국 결산 특집', 'Office of Pigeon Affairs · Final Audit');
+        setTxt('t-score-label', '최종 행정 평가 점수', 'FINAL CIVIC PERFORMANCE SCORE');
+        setTxt('result-new-record', '★ 역대 최고 점수 갱신!', '★ NEW ALL-TIME HIGH SCORE!');
+        setTxt('t-bd-clean-lbl', '청결도 × 100', 'Cleanliness × 100');
+        setTxt('t-bd-budget-lbl', '잔여 예산 × 10', 'Remaining Budget × 10');
+        setTxt('t-bd-public-lbl', '시민 지지율 × 50', 'Citizen Approval × 50');
+        setTxt('t-bd-days-lbl', '생존 일수 × 20', 'Days Survived × 20');
+        setTxt('t-chronicle-sub', '주요 행정 결재 기록', 'Key Executive Decisions');
+        setHtml(
+          't-term2-offer-copy',
+          '<strong>시의회 긴급 제안: 연봉 5억 2기 재계약 연장전 (DAY 31~60)</strong><br/>현재 지표·조례·신뢰도를 이어받아 <b>시장의 2기 특별 임무</b>를 수행하고 종신 구구총재 진엔딩에 도전하시겠습니까? (1기 승리는 이미 도감에 기록되었습니다)',
+          '<strong>CITY COUNCIL OFFER: $500K TERM 2 OVERTIME (DAY 31–60)</strong><br/>Carry over your stats, bylaws & trust, take on a <b>Mayor\'s Special Mission</b>, and chase the Supreme Pigeon Czar for Life ending! (Term 1 win is already saved)'
+        );
+        setTxt('btn-start-term2', '연봉 5억 재계약 수락 (2기 DAY 31 돌입)', 'Sign $500K Re-Up (Start Term 2 · DAY 31)');
+        setTxt('btn-retry', '다시 도전하기', 'Start New Term');
+        setTxt('btn-result-codex', '엔딩 도감 보기', 'Ending Codex');
+
+        // Codex Modal Static Chrome
+        setTxt('codex-modal-title', '비둘기 대책국 엔딩 도감', 'Office of Pigeon Affairs · Codex');
+        setTxt('btn-close-codex', '닫기', 'Close');
+        setTxt('t-codex-end-lbl', '엔딩:', 'Endings:');
+        setTxt('t-codex-seen-lbl', '발견한 공문:', 'Memos Found:');
+        setTxt('t-codex-best-lbl', '최고 점수:', 'High Score:');
+        setTxt('btn-close-codex-2', '확인', 'Done');
+        // Tooltips & Accessibility Labels
+        const setAttr = (id, attr, ko, enStr) => {
+          const el = document.getElementById(id);
+          if (el) el.setAttribute(attr, en ? enStr : ko);
+        };
+        setAttr('screen-title', 'aria-label', '타이틀 화면', 'Title screen');
+        setAttr('screen-game', 'aria-label', '결재 업무 화면', 'Main desk screen');
+        setAttr('screen-result', 'aria-label', '최종 결과 화면', 'Final result newspaper');
+        setAttr('btn-mute', 'title', '사운드 켜기/끄기', 'Toggle sound');
+        setAttr('btn-mute', 'aria-label', '음소거 전환', 'Toggle mute');
+        setAttr('btn-home', 'title', '타이틀로 돌아가기', 'Back to Title');
+        setAttr('btn-home', 'aria-label', '임명장으로 돌아가기', 'Return to Appointment screen');
+        setAttr('clean-gauge-box', 'title', '30일 종료 목표: 70 이상', 'Day 30 target: 70+');
+        setAttr('metric-public', 'title', '클릭하여 시민 계층별 민심 상세 보기', 'Click to view citizen faction breakdown');
+        setAttr('faction-drawer', 'aria-label', '시민 계층별 민심 상세', 'Citizen faction breakdown');
+        setAttr('ordinance-strip', 'aria-label', '시행 중인 조례', 'Active bylaws and intel');
+        setAttr('proposal-card', 'aria-label', '결재 기안서', 'Policy memo card');
+        setAttr('term2-mission-picker', 'aria-label', '2기 특별 임무 선택', 'Select Term 2 special mission');
+        setAttr('btn-close-codex', 'aria-label', '도감 닫기', 'Close codex');
+        setTxt('stamp-main', '승인', 'APPROVED');
+        setTxt('stamp-sub', `DAY ${state.day} · 구구국장`, `DAY ${state.day} · DIRECTOR`);
+        resetResetBtnState();
+      }
+
+      function setLanguage(lang) {
+        currentLang = lang === 'en' ? 'en' : 'ko';
+        try {
+          localStorage.setItem(LANG_STORAGE_KEY, currentLang);
+        } catch (e) {}
+        applyStaticTranslations();
+        updateTitleRecords();
+        if (state.screen === 'game' && state.currentCard) {
+          renderTerm2MissionBar();
+          renderMetrics(null);
+          renderOrdinanceStrip();
+          renderCard(state.currentCard, false);
+          if (state.lastNews || state.lastNewsEn) {
+            els.newsText.textContent = isEn() ? (state.lastNewsEn || state.lastNews) : state.lastNews;
+          }
+        } else if (state.screen === 'result' && state.lastResult) {
+          renderResultContent(state.lastResult);
+        }
+        if (els.codexModal.classList.contains('open')) {
+          renderCodex();
+        }
+      }
+
       function updateTitleRecords() {
         const unlockedCount = Object.keys(saveData.unlocked).length;
-        els.titleHighscore.textContent = saveData.highScore.toLocaleString('ko-KR') + '점';
-        els.titleBestday.textContent = (saveData.bestDay || 0) + '일';
+        const seenCount = getSeenCardCount();
+        const en = isEn();
+        els.titleHighscore.textContent = saveData.highScore.toLocaleString(en ? 'en-US' : 'ko-KR') + (en ? ' pts' : '점');
+        els.titleBestday.textContent = (saveData.bestDay || 0) + (en ? 'd' : '일');
         els.titleCodexRatio.textContent = `${unlockedCount} / ${ENDINGS.length}`;
-        els.titleCodexLabel.textContent = `엔딩 도감 (수집 현황 ${unlockedCount}/${ENDINGS.length})`;
+        els.titleSeenRatio.textContent = `${seenCount} / ${TOTAL_DISCOVERABLE_CARDS}${en ? '' : '건'}`;
+        els.titleCodexLabel.textContent = en
+          ? `Ending Codex (${unlockedCount}/${ENDINGS.length} · Memos ${seenCount}/${TOTAL_DISCOVERABLE_CARDS})`
+          : `엔딩 도감 (수집 ${unlockedCount}/${ENDINGS.length} · 공문 ${seenCount}/${TOTAL_DISCOVERABLE_CARDS})`;
+
+        const savedRun = loadActiveRun();
+        if (savedRun) {
+          els.titlePrimaryRow.classList.add('has-resume');
+          els.btnResume.style.display = 'flex';
+          const mSpec = savedRun.term === 2 ? getMissionText(getTerm2MissionSpec(savedRun.term2Mission)) : null;
+          const mTxt = mSpec ? ` · ${mSpec.name}` : '';
+          els.btnResumeMeta.textContent = en
+            ? `T${savedRun.term} DAY ${savedRun.day}${mTxt} · Clean ${savedRun.stats.clean}`
+            : `${savedRun.term}기 DAY ${savedRun.day}${mTxt} · 청결 ${savedRun.stats.clean}`;
+          els.btnStartLabel.textContent = en ? 'New Shift (DAY 1)' : '새로 출근 (DAY 1)';
+        } else {
+          els.titlePrimaryRow.classList.remove('has-resume');
+          els.btnResume.style.display = 'none';
+          els.btnStartLabel.textContent = en
+            ? 'Clock In (Term 1 · Start DAY 1)'
+            : '출근하기 (1기 · DAY 1 결재 시작)';
+        }
+      }
+
+      function renderTerm2MissionBar() {
+        const rawSpec = state.term === 2 ? getTerm2MissionSpec() : null;
+        const spec = getMissionText(rawSpec);
+        if (!spec) {
+          els.term2MissionBar.style.display = 'none';
+          els.term2MissionBar.className = 'term2-mission-bar';
+          els.term2MissionBar.innerHTML = '';
+          return;
+        }
+        const isAuditAlert = spec.id === 'animal_audit' && state.animalAuditWarned;
+        els.term2MissionBar.style.display = 'flex';
+        els.term2MissionBar.className = 'term2-mission-bar' + (isAuditAlert ? ' is-alert' : '');
+        const ruleText = isAuditAlert
+          ? t(
+              '⚠ 동물권 55 미만 경고 발령! 이번 결재에서 55↑ 미회복 시 즉시 파면',
+              '⚠ Bird Rights under 55! Recover to 55+ this turn or face immediate firing'
+            )
+          : spec.shortRule;
+        els.term2MissionBar.innerHTML = `
+          <strong>★ ${t('2기 특별 임무', 'Term 2 Mission')} · ${escapeHtml(spec.name)}</strong>
+          <span>${escapeHtml(ruleText)}</span>
+        `;
+      }
+
+      function formatSynergyBonus(bonus) {
+        const labels = isEn()
+          ? { clean: 'Clean', budget: 'Budget', public: 'Approval', animal: 'Birds' }
+          : { clean: '청결', budget: '예산', public: '지지', animal: '동물권' };
+        const perDay = isEn() ? '/d' : '/일';
+        return METRIC_KEYS.map(k => {
+          const v = bonus[k] || 0;
+          if (!v) return '';
+          return `${labels[k]} ${formatSigned(v)}${perDay}`;
+        }).filter(Boolean).join(' · ');
       }
 
       function renderOrdinanceStrip() {
@@ -5484,19 +7305,26 @@
           state.selectedStripView = null;
           return;
         }
+        const activeSynergies = getActiveSynergies(list);
+        const synOrdIds = new Set();
+        activeSynergies.forEach(s => s.requires.forEach(id => synOrdIds.add(id)));
+        const synChipLabel = t('연계', 'SYNC');
+
         els.ordinanceStrip.style.display = 'flex';
         let html = '';
         if (list.length) {
-          html += `<span class="ordinance-strip-label">조례 (${list.length}/3)</span>`;
+          html += `<span class="ordinance-strip-label">${t('조례', 'Bylaws')} (${list.length}/3)</span>`;
           html += list.map(o => {
             const sel = state.selectedStripView === o.id ? ' selected' : '';
-            const remTxt = o.pendingReview ? '만료' : `D-${o.remaining}`;
-            return `<button type="button" class="ordinance-tab${sel}" data-strip-id="${o.id}"><span>${o.name}</span><span class="ordinance-tab-rem">${remTxt}</span></button>`;
+            const hasSyn = synOrdIds.has(o.id) ? ' has-synergy' : '';
+            const remTxt = o.pendingReview ? t('만료', 'DUE') : `D-${o.remaining}`;
+            const synTag = synOrdIds.has(o.id) ? `<span class="synergy-chip">${synChipLabel}</span>` : '';
+            return `<button type="button" class="ordinance-tab${sel}${hasSyn}" data-strip-id="${o.id}">${synTag}<span>${escapeHtml(getOrdinanceName(o))}</span><span class="ordinance-tab-rem">${remTxt}</span></button>`;
           }).join('');
         }
         if (intels.length) {
           const selIntel = state.selectedStripView === 'intel' ? ' selected' : '';
-          html += `<button type="button" class="ordinance-tab intel-tab${selIntel}" data-strip-id="intel"><span>🔍 첩보 서랍</span><span class="ordinance-tab-rem">${intels.length}건</span></button>`;
+          html += `<button type="button" class="ordinance-tab intel-tab${selIntel}" data-strip-id="intel"><span>🔍 ${t('첩보 서랍', 'Intel Drawer')}</span><span class="ordinance-tab-rem">${intels.length}${t('건', '')}</span></button>`;
         }
         els.ordinanceStrip.innerHTML = html;
 
@@ -5513,7 +7341,10 @@
           els.ordinanceDetail.style.display = 'flex';
           els.ordinanceDetail.innerHTML = `
             <div class="intel-detail-list">
-              ${intels.map(it => `<div class="intel-detail-item"><b>[${escapeHtml(it.title)}]</b><span>${escapeHtml(it.clue)}</span></div>`).join('')}
+              ${intels.map(rawIt => {
+                const it = getIntelDisplay(rawIt);
+                return `<div class="intel-detail-item"><b>[${escapeHtml(it.title)}]</b><span>${escapeHtml(it.clue)}</span></div>`;
+              }).join('')}
             </div>
           `;
           return;
@@ -5524,38 +7355,54 @@
           els.ordinanceDetail.style.display = 'none';
           return;
         }
-        const labels = { clean: '청결', budget: '예산', public: '지지', animal: '동물권' };
+        const labels = isEn()
+          ? { clean: 'Clean', budget: 'Budget', public: 'Approval', animal: 'Birds' }
+          : { clean: '청결', budget: '예산', public: '지지', animal: '동물권' };
+        const perDay = isEn() ? '/d' : '/일';
         const effHtml = METRIC_KEYS.map(k => {
           const v = selected.dailyEffects[k] || 0;
           if (!v) return '';
           const cls = v > 0 ? 'impact-pos' : 'impact-neg';
-          return `<span class="${cls}">${labels[k]} ${formatSigned(v)}/일</span>`;
+          return `<span class="${cls}">${labels[k]} ${formatSigned(v)}${perDay}</span>`;
         }).filter(Boolean).join('');
+
+        const relatedSyns = activeSynergies.filter(s => s.requires.includes(selected.id));
+        const synHtml = relatedSyns.map(s => {
+          const st = getSynergyText(s);
+          return `
+            <div class="ordinance-synergy-line">
+              <span class="synergy-chip">${synChipLabel}</span>
+              <span><b>${escapeHtml(st.name)}</b> · ${escapeHtml(formatSynergyBonus(s.dailyBonus))} (${escapeHtml(st.desc)})</span>
+            </div>
+          `;
+        }).join('');
 
         els.ordinanceDetail.style.display = 'flex';
         const statusLine = selected.pendingReview
-          ? '재결정 심사 대기 (연장/폐지 가능)'
-          : `의무 잔여 ${selected.remaining}일 (중도 철회 불가)`;
+          ? t('재결정 심사 대기 (연장/폐지 가능)', 'Up for renewal vote (extend or repeal)')
+          : t(`의무 잔여 ${selected.remaining}일 (중도 철회 불가)`, `${selected.remaining}d locked in (cannot repeal early)`);
         els.ordinanceDetail.innerHTML = `
-          <span><b>${selected.name}</b> · ${statusLine}</span>
+          <span><b>${escapeHtml(getOrdinanceName(selected))}</b> · ${statusLine}</span>
           <span class="ordinance-detail-effects">${effHtml}</span>
+          ${synHtml}
         `;
       }
 
       function renderAuthorTrust(authorKey) {
         const val = state.trust[authorKey] ?? 50;
-        let label = '보통';
+        let label = t('보통', 'Neutral');
         let tone = '';
-        if (val >= 75) { label = '우호'; tone = ' high'; }
-        else if (val <= 25) { label = '갈등'; tone = ' low'; }
-        else if (val <= 40) { label = '경계'; tone = ' low'; }
+        if (val >= 75) { label = t('우호', 'Ally'); tone = ' high'; }
+        else if (val <= 25) { label = t('갈등', 'Hostile'); tone = ' low'; }
+        else if (val <= 40) { label = t('경계', 'Wary'); tone = ' low'; }
 
         const filledCount = Math.max(1, Math.min(5, Math.round(val / 20)));
         let segs = '';
         for (let i = 0; i < 5; i++) {
           segs += `<span class="trust-seg${i < filledCount ? ' filled' + tone : ''}"></span>`;
         }
-        els.authorTrust.innerHTML = `<span>신뢰 ${label}</span><span class="trust-segs" title="인물 신뢰도 ${val}/100">${segs}</span>`;
+        const trustTitle = t(`인물 신뢰도 ${val}/100`, `Trust ${val}/100`);
+        els.authorTrust.innerHTML = `<span>${t('신뢰', 'Trust')} ${label}</span><span class="trust-segs" title="${trustTitle}">${segs}</span>`;
       }
 
       function renderPolicyImpactBox(card) {
@@ -5569,24 +7416,46 @@
 
         const isReview = !!reviewOrd;
         const effects = isReview ? reviewOrd.dailyEffects : enactSpec.dailyEffects;
+        const targetOrdId = isReview ? reviewOrd.id : enactSpec.id;
         const headerLeft = isReview
-          ? `조례 성과 요약 · 누적 ${reviewOrd.totalDaysEnacted}일 시행 완료`
-          : `승인 시 조례 제정 · 의무 ${enactSpec.duration}일 (중도 철회 불가)`;
-        const headerRight = isReview ? '일일 자동 증감' : (state.activeOrdinances.length >= 3 ? '슬롯 가득(단발)' : '매일 자동 반영');
+          ? t(`조례 성과 요약 · 누적 ${reviewOrd.totalDaysEnacted}일 시행 완료`, `Bylaw Audit · Active for ${reviewOrd.totalDaysEnacted} days`)
+          : t(`승인 시 조례 제정 · 의무 ${enactSpec.duration}일 (중도 철회 불가)`, `Enacts Bylaw on Approve · ${enactSpec.duration}d Lock-In`);
+        const headerRight = isReview
+          ? t('일일 자동 증감', 'Daily Effects')
+          : (state.activeOrdinances.length >= 3 ? t('슬롯 가득(단발)', 'Slots Full (1-off)') : t('매일 자동 반영', 'Applies Daily'));
 
-        const metricLabels = [
-          { k: 'clean', name: '🧹 청결도' },
-          { k: 'budget', name: '💰 예산' },
-          { k: 'public', name: '👥 지지율' },
-          { k: 'animal', name: '🕊️ 동물권' }
-        ];
+        const metricLabels = isEn()
+          ? [
+              { k: 'clean', name: '🧹 Clean' },
+              { k: 'budget', name: '💰 Budget' },
+              { k: 'public', name: '👥 Approval' },
+              { k: 'animal', name: '🕊️ Birds' }
+            ]
+          : [
+              { k: 'clean', name: '🧹 청결도' },
+              { k: 'budget', name: '💰 예산' },
+              { k: 'public', name: '👥 지지율' },
+              { k: 'animal', name: '🕊️ 동물권' }
+            ];
+        const perDay = isEn() ? '/d' : '/일';
 
         const cells = metricLabels.map(item => {
           const v = effects[item.k] || 0;
           const cls = v > 0 ? 'impact-pos' : v < 0 ? 'impact-neg' : 'impact-zero';
-          const txt = v === 0 ? '변동없음' : `${formatSigned(v)}/일`;
+          const txt = v === 0 ? t('변동없음', 'None') : `${formatSigned(v)}${perDay}`;
           return `<div class="policy-impact-cell"><span>${item.name}</span><strong class="${cls}">${txt}</strong></div>`;
         }).join('');
+
+        // Check active or immediately unlockable ordinance synergy
+        const activeIds = new Set(state.activeOrdinances.map(o => o.id));
+        const matchingSyn = ORDINANCE_SYNERGIES.find(s =>
+          s.requires.includes(targetOrdId) &&
+          s.requires.every(id => id === targetOrdId || activeIds.has(id))
+        );
+        const synText = matchingSyn ? getSynergyText(matchingSyn) : null;
+        const synNotice = matchingSyn && (isReview || state.activeOrdinances.length < 3)
+          ? `<div class="ordinance-synergy-line"><span class="synergy-chip">${t('연계', 'SYNC')}</span><span><b>${escapeHtml(synText.name)}</b> ${isReview ? t('가동 중', 'Active') : t('승인 시 발동', 'Unlocks on Approve')} · ${escapeHtml(formatSynergyBonus(matchingSyn.dailyBonus))}</span></div>`
+          : '';
 
         els.policyImpactBox.style.display = 'block';
         els.policyImpactBox.innerHTML = `
@@ -5595,6 +7464,7 @@
             <span>${headerRight}</span>
           </div>
           <div class="policy-impact-grid">${cells}</div>
+          ${synNotice}
         `;
       }
 
@@ -5612,28 +7482,28 @@
         }
 
         const rowsHtml = FACTION_KEYS.map(fk => {
-          const meta = FACTIONS[fk];
+          const meta = getFaction(fk);
           const val = state.factions[fk] ?? 50;
-          let statusLabel = '보통';
+          let statusLabel = t('보통', 'Fair');
           let tone = '';
-          if (val >= 70) { statusLabel = '만족'; tone = ' good'; }
-          else if (val <= 20) { statusLabel = '위험'; tone = ' danger'; }
-          else if (val <= 35) { statusLabel = '불만'; tone = ' warn'; }
+          if (val >= 70) { statusLabel = t('만족', 'Happy'); tone = ' good'; }
+          else if (val <= 20) { statusLabel = t('위험', 'Angry'); tone = ' danger'; }
+          else if (val <= 35) { statusLabel = t('불만', 'Sour'); tone = ' warn'; }
 
           let prevHtml = '<span class="faction-preview"></span>';
           if (previewDelta && previewDelta[fk] !== 0) {
             const isUp = previewDelta[fk] > 0;
-            prevHtml = `<span class="faction-preview ${isUp ? 'up' : 'down'}" aria-label="${isUp ? '상승 예고' : '하락 예고'}">${isUp ? '▲' : '▼'}</span>`;
+            prevHtml = `<span class="faction-preview ${isUp ? 'up' : 'down'}" aria-label="${isUp ? 'up' : 'down'}">${isUp ? '▲' : '▼'}</span>`;
           }
 
           return `
             <div class="faction-row${val <= 20 ? ' is-danger' : ''}">
               <div class="faction-top">
-                <span class="faction-name-wrap"><span>${meta.name}</span>${prevHtml}</span>
+                <span class="faction-name-wrap"><span>${escapeHtml(meta.name)}</span>${prevHtml}</span>
                 <span class="faction-val-wrap"><span class="faction-status${tone}">${statusLabel}</span><span>${val}</span></span>
               </div>
               <div class="faction-bar"><div class="faction-fill${tone}" style="width:${val}%"></div></div>
-              <div class="faction-trait" title="${meta.trait}">${meta.trait}</div>
+              <div class="faction-trait" title="${escapeHtml(meta.trait)}">${escapeHtml(meta.trait)}</div>
             </div>
           `;
         }).join('');
@@ -5641,11 +7511,14 @@
         els.factionDrawer.style.display = 'flex';
         els.factionDrawer.innerHTML = `
           <div class="faction-drawer-head">
-            <span>시민 계층별 민심 (통합 지지율 ${state.stats.public})</span>
-            <span class="faction-drawer-sub">3개 계층 평균 · 20 이하 시 집단 민원</span>
+            <span>${t(`시민 계층별 민심 (통합 지지율 ${state.stats.public})`, `Voter Factions (Overall Approval ${state.stats.public})`)}</span>
+            <span class="faction-drawer-sub">${t('3개 계층 평균 · 20 이하 시 집단 민원', '3-group avg · ≤20 triggers protest')}</span>
           </div>
           <div class="faction-grid">${rowsHtml}</div>
-          <div class="faction-drawer-note">※ 동물권·환경 단체 여론은 상단 [동물권], 납세자·가성비 여론은 상단 [예산] 지표에 반영됩니다.</div>
+          <div class="faction-drawer-note">${t(
+            '※ 동물권·환경 단체 여론은 상단 [동물권], 납세자·가성비 여론은 상단 [예산] 지표에 반영됩니다.',
+            '※ Animal activists track on [Birds] above; fiscal hawks track on [Budget] above.'
+          )}</div>
         `;
       }
 
@@ -5670,6 +7543,13 @@
             } else if (val >= cleanGoal) {
               fillClass += ' good';
             } else if (val <= 30) {
+              fillClass += ' warn';
+            }
+          } else if (k === 'animal' && state.term === 2 && state.term2Mission === 'animal_audit') {
+            if (val < 55 || val >= 85) {
+              isDanger = true;
+              fillClass += ' danger';
+            } else if (val < 62 || val >= 75) {
               fillClass += ' warn';
             }
           } else {
@@ -5705,6 +7585,8 @@
         if (!state.currentCard || state.currentCard.intelOnly || state.isResolving || !side) {
           METRIC_KEYS.forEach(k => {
             metricEls[k].dot.className = 'preview-dot';
+            metricEls[k].pdelta.className = 'preview-delta';
+            metricEls[k].pdelta.textContent = '';
           });
           if (state.isFactionDrawerOpen) renderFactionDrawer();
           return;
@@ -5715,99 +7597,135 @@
         const fDelta = computeOptionFactionDelta(state.currentCard, option);
         const fAnyChange = FACTION_KEYS.some(fk => fDelta[fk] !== 0);
 
-        // 지지율 예고점: factionDelta 선택지는 실제 반영되는 3계층 델타 평균으로 표시
+        // 지지율 예고: factionDelta 선택지는 실제 반영되는 3계층 델타 평균으로 표시
         const fAvg = Math.round((fDelta.merchant + fDelta.resident + fDelta.senior) / 3);
         const previewPublic = option.factionDelta ? fAvg : (effects.public || (fAnyChange ? fAvg : 0));
         METRIC_KEYS.forEach(k => {
-          const delta = k === 'public'
-            ? previewPublic
-            : (effects[k] || 0);
+          let delta = k === 'public' ? previewPublic : (effects[k] || 0);
+          if (k === 'budget') delta = scaleBudgetDelta(delta);
           const dot = metricEls[k].dot;
+          const pdelta = metricEls[k].pdelta;
           if (delta !== 0 || (k === 'public' && fAnyChange)) {
             const major = Math.abs(delta) >= 8 ? ' major' : '';
             dot.className = `preview-dot active side-${side}${major}`;
+            const tone = delta > 0 ? 'pos' : delta < 0 ? 'neg' : 'zero';
+            pdelta.className = `preview-delta active ${tone}`;
+            pdelta.textContent = delta === 0 ? '±0' : formatSigned(delta);
           } else {
             dot.className = 'preview-dot';
+            pdelta.className = 'preview-delta';
+            pdelta.textContent = '';
           }
         });
         if (state.isFactionDrawerOpen) renderFactionDrawer();
       }
 
+      function showRippleHint(message) {
+        if (state.rippleTimer) {
+          clearTimeout(state.rippleTimer);
+          state.rippleTimer = null;
+        }
+        els.rippleHint.textContent = message || t(
+          '이 결정, 며칠 뒤 파장이 올지도…',
+          'This call may stir up fallout in a few days…'
+        );
+        els.rippleHint.classList.add('show');
+        state.rippleTimer = setTimeout(() => {
+          els.rippleHint.classList.remove('show');
+          state.rippleTimer = null;
+        }, 1800);
+      }
+
       // 임기를 즉시 끝내는 선택지(히든 엔딩 등)에 붙이는 경고 문구
       function endingWarningSuffix(option) {
         if (!option || !option.specialEnding) return '';
-        if (option.label.includes('임기 종료')) return '';
-        return ' · ⚠ 임기 종료';
+        if (option.label && (option.label.includes('임기 종료') || option.label.includes('Ends Term'))) return '';
+        return t(' · ⚠ 임기 종료', ' · ⚠ Ends Term');
       }
 
       function renderCard(card, animateEnter) {
-        const char = CHARACTERS[card.author];
+        markCardSeen(card);
+        const view = getCardView(card);
+        const char = getChar(card.author);
         const maxDays = getTermMaxDays();
         const cleanGoal = getCleanTarget();
-        els.hudDay.textContent = `${state.term}기 · DAY ${state.day} / ${maxDays}`;
-        els.hudGoal.textContent = `· 목표 청결도 ${cleanGoal}↑`;
+        els.hudDay.textContent = t(
+          `${state.term}기 · DAY ${state.day} / ${maxDays}`,
+          `T${state.term} · DAY ${state.day} / ${maxDays}`
+        );
+        els.hudGoal.textContent = t(`· 목표 청결도 ${cleanGoal}↑`, `· Goal ${cleanGoal}+`);
         els.cleanTargetMark.style.left = cleanGoal + '%';
-        els.cleanGaugeBox.title = `${maxDays}일 종료 목표: ${cleanGoal} 이상`;
+        els.cleanGaugeBox.title = t(`${maxDays}일 종료 목표: ${cleanGoal} 이상`, `Day ${maxDays} Cleanliness Goal: ${cleanGoal}+`);
 
         // Theme-specific header & corner decoration
-        const deptByTheme = {
-          pigeon: '창틀 우편물 · 발신: 비둘기 일동',
-          kid: '어린이 손편지 · 구구초등학교',
-          postit: '비공식 메모 · 노란 포스트잇',
-          ransom: '발신불명 · 신문 스크랩 괴문서'
-        };
-        els.docDept.textContent = deptByTheme[card.theme] || '메트로폴리스 C · 비둘기 대책본부';
+        const deptByTheme = isEn()
+          ? {
+              pigeon: 'WINDOWSILL MAIL · FROM: THE FLOCK',
+              kid: 'KID LETTER · PIGEON CREEK ELEM.',
+              postit: 'OFF THE RECORD · YELLOW STICKY NOTE',
+              ransom: 'UNTRACEABLE · MAGAZINE CUTOUT NOTE'
+            }
+          : {
+              pigeon: '창틀 우편물 · 발신: 비둘기 일동',
+              kid: '어린이 손편지 · 구구초등학교',
+              postit: '비공식 메모 · 노란 포스트잇',
+              ransom: '발신불명 · 신문 스크랩 괴문서'
+            };
+        els.docDept.textContent = deptByTheme[card.theme] || t('메트로폴리스 C · 비둘기 대책본부', 'METROPOLIS C · OFFICE OF PIGEON AFFAIRS');
         els.approvalBox.style.display = card.theme ? 'none' : 'grid';
         els.cardDeco.innerHTML = card.theme && CARD_DECO_SVGS[card.theme] ? CARD_DECO_SVGS[card.theme] : '';
 
-        els.docNo.textContent = card.docNo;
+        els.docNo.textContent = formatDocNoDisplay(card.docNo);
         els.docStoryNote.className = 'doc-story-note';
         if (card.story) {
           els.docStoryNote.style.display = 'block';
-          els.docStoryNote.textContent = state.term === 2 ? '★ 2기 주요 스토리 안건' : '★ 주요 스토리 안건';
+          els.docStoryNote.textContent = state.term === 2
+            ? t('★ 2기 주요 스토리 안건', '★ Term 2 Headline Event')
+            : t('★ 주요 스토리 안건', '★ Key Story Memo');
         } else if (card.intelOnly) {
           els.docStoryNote.style.display = 'block';
           els.docStoryNote.classList.add('type-intel');
-          els.docStoryNote.textContent = '🔍 은밀한 첩보 제보 · 서랍 보관 (턴 미소모)';
+          els.docStoryNote.textContent = t('🔍 은밀한 첩보 제보 · 서랍 보관 (턴 미소모)', '🔍 Secret Intel Tip · Stash in Drawer (0 Days)');
         } else if (card.category === 'faction') {
           els.docStoryNote.style.display = 'block';
           els.docStoryNote.classList.add('type-faction');
-          els.docStoryNote.textContent = '📢 시민 계층 민심 하락 · 긴급 집단 민원';
+          els.docStoryNote.textContent = t('📢 시민 계층 민심 하락 · 긴급 집단 민원', '📢 Angry Voter Faction · Urgent Protest');
         } else if (card.category === 'pigeon') {
           els.docStoryNote.style.display = 'block';
           els.docStoryNote.classList.add('type-pigeon');
           els.docStoryNote.textContent = card.id === 'pigeon_treaty'
-            ? '🕊️ 비둘기 사절단의 역사적 친서'
-            : '🐾 창틀에 날아든 비둘기 발톱 편지';
+            ? t('🕊️ 비둘기 사절단의 역사적 친서', '🕊️ Historic Dispatch from the Pigeon Envoy')
+            : t('🐾 창틀에 날아든 비둘기 발톱 편지', '🐾 Claw-Typed Pigeon Note on the Sill');
         } else if (card.category === 'kid') {
           els.docStoryNote.style.display = 'block';
           els.docStoryNote.classList.add('type-kid');
-          els.docStoryNote.textContent = '✏️ 초등학생 줄공책 손편지';
+          els.docStoryNote.textContent = t('✏️ 초등학생 줄공책 손편지', '✏️ Hand-Written Elementary School Letter');
         } else if (card.category === 'mail') {
           els.docStoryNote.style.display = 'block';
           els.docStoryNote.classList.add('type-intel');
-          els.docStoryNote.textContent = '✉️ 비공식 특수 우편물';
+          els.docStoryNote.textContent = t('✉️ 비공식 특수 우편물', '✉️ Unofficial Backchannel Mail');
         } else if (card.category === 'followup') {
           els.docStoryNote.style.display = 'block';
           els.docStoryNote.classList.add('type-followup');
-          els.docStoryNote.textContent = `↳ 관련 문서: ${card.refDoc}`;
+          const refDisplay = isEn() ? formatDocNoDisplay(view.refDoc) : view.refDoc;
+          els.docStoryNote.textContent = t(`↳ 관련 문서: ${refDisplay}`, `↳ ${refDisplay}`);
         } else if (card.category === 'review') {
           els.docStoryNote.style.display = 'block';
           els.docStoryNote.classList.add('type-review');
-          els.docStoryNote.textContent = '⚖ 의무 기간 만료 · 조례 재결정 심사';
+          els.docStoryNote.textContent = t('⚖ 의무 기간 만료 · 조례 재결정 심사', '⚖ Lock-In Expired · Bylaw Renewal Vote');
         } else if (card.category === 'wildcard') {
           els.docStoryNote.style.display = 'block';
           els.docStoryNote.classList.add('type-wildcard');
-          els.docStoryNote.textContent = '⚡ 지표 극단 상황 · 긴급 돌발 안건';
+          els.docStoryNote.textContent = t('⚡ 지표 극단 상황 · 긴급 돌발 안건', '⚡ Extreme Stat Crisis · Wildcard Memo');
         } else if (card.category === 'trust') {
           els.docStoryNote.style.display = 'block';
           els.docStoryNote.classList.add('type-trust');
-          els.docStoryNote.textContent = '🤝 인물 신뢰도 분기 사건';
+          els.docStoryNote.textContent = t('🤝 인물 신뢰도 분기 사건', '🤝 Character Trust Turning Point');
         } else {
           els.docStoryNote.style.display = 'none';
         }
 
-        els.approvalCellSign.textContent = '결';
+        els.approvalCellSign.textContent = t('결', 'SIGN');
         els.approvalCellSign.style.color = 'var(--ink)';
         els.authorAvatar.innerHTML = char.svg;
         els.authorName.textContent = char.name;
@@ -5821,19 +7739,19 @@
         }
 
         if (card.theme === 'ransom') {
-          const words = card.title.split(/\s+/);
+          const words = view.title.split(/\s+/);
           els.docTitle.innerHTML = words
             .map((w, idx) => `<span class="ransom-tile t${idx % 4}">${escapeHtml(w)}</span>`)
             .join(' ');
         } else {
-          els.docTitle.textContent = card.title;
+          els.docTitle.textContent = view.title;
         }
-        els.docDesc.textContent = card.desc;
+        els.docDesc.textContent = view.desc;
         renderPolicyImpactBox(card);
 
-        if (card.activeIntelId && card.intelBannerText) {
+        if (card.activeIntelId && view.intelBannerText) {
           els.intelPayoffBanner.style.display = 'block';
-          els.intelPayoffBanner.textContent = card.intelBannerText;
+          els.intelPayoffBanner.textContent = view.intelBannerText;
         } else {
           els.intelPayoffBanner.style.display = 'none';
           els.intelPayoffBanner.textContent = '';
@@ -5844,19 +7762,29 @@
           els.decisionBar.classList.add('intel-mode');
           els.btnReject.style.display = 'none';
           els.btnApprove.style.display = 'none';
+          els.btnRejectGuard.style.display = 'none';
+          els.btnApproveGuard.style.display = 'none';
           els.btnIntelKeep.style.display = 'flex';
           els.btnIntelKeep.disabled = false;
-          els.docFooterGuide.textContent = '비밀 첩보 문서 · 어느 방향으로든 스와이프하거나 버튼을 눌러 서랍에 보관';
+          els.docFooterGuide.textContent = t(
+            '비밀 첩보 문서 · 어느 방향으로든 스와이프하거나 버튼을 눌러 서랍에 보관',
+            'Secret Intel · Swipe any direction or tap below to stash in drawer'
+          );
         } else {
           els.decisionBar.classList.remove('intel-mode');
           els.btnReject.style.display = 'flex';
           els.btnApprove.style.display = 'flex';
           els.btnIntelKeep.style.display = 'none';
-          els.btnRejectSub.textContent = card.reject.label + endingWarningSuffix(card.reject);
-          els.btnApproveSub.textContent = card.approve.label + endingWarningSuffix(card.approve);
+          els.btnRejectSub.textContent = view.reject.label;
+          els.btnApproveSub.textContent = view.approve.label;
+          els.btnRejectGuard.style.display = card.reject.specialEnding ? 'inline-block' : 'none';
+          els.btnApproveGuard.style.display = card.approve.specialEnding ? 'inline-block' : 'none';
           els.btnApprove.disabled = false;
           els.btnReject.disabled = false;
-          els.docFooterGuide.textContent = '좌측 스와이프: 반려 / 우측 스와이프: 승인 · 버튼에 올리면 변동 지표 예고';
+          els.docFooterGuide.textContent = t(
+            '좌측 스와이프: 반려 / 우측 스와이프: 승인 · 버튼에 올리면 변동 수치 예고',
+            'Swipe Left: DENY / Right: APPROVE · Hover buttons to preview exact deltas'
+          );
         }
 
         // Reset card visual transforms, themes & overlays
@@ -5875,10 +7803,13 @@
         setPreviewSide(null);
       }
 
-      function setNewsTicker(text) {
+      function setNewsTicker(koText, enText) {
+        state.lastNews = koText;
+        state.lastNewsEn = enText || koText;
+        const display = isEn() ? state.lastNewsEn : state.lastNews;
         els.newsText.classList.remove('flash');
         void els.newsText.offsetWidth;
-        els.newsText.textContent = text;
+        els.newsText.textContent = display;
         els.newsText.classList.add('flash');
       }
 
@@ -5886,6 +7817,7 @@
          11. GAME FLOW, DAILY ORDINANCES, BREEDING PRESSURE & INTEL RESOLUTION
       ========================================================================= */
       function startNewGame() {
+        clearActiveRun();
         state.term = 1;
         state.day = 1;
         state.stats = { ...INITIAL_STATS };
@@ -5908,41 +7840,194 @@
         state.triggeredTrustEvents = {};
         state.triggeredFactionEvents = {};
         state.lastSpecialDay = -10;
-        state.randomPool = shuffleArray(RANDOM_EVENTS);
+        state.shownRandomDocNos = {};
+        state.term2Mission = null;
+        state.selectedTerm2Mission = null;
+        state.animalAuditWarned = false;
+        state.chronicle = [];
+        state.lastResult = null;
+        state.randomPool = buildPrioritizedRandomPool();
         state.currentCard = pickNextCard();
         state.isResolving = false;
 
+        if (state.rippleTimer) {
+          clearTimeout(state.rippleTimer);
+          state.rippleTimer = null;
+        }
+        els.rippleHint.classList.remove('show');
+
         showScreen('game');
         resetWindowScroll();
+        renderTerm2MissionBar();
         renderMetrics(null);
         renderOrdinanceStrip();
         renderCard(state.currentCard, true);
-        setNewsTicker('연봉 3억 초대 구구국장 첫 출근... 메트로폴리스 C 시민들 "이번엔 다르길"');
+        setNewsTicker(
+          '연봉 3억 초대 구구국장 첫 출근... 메트로폴리스 C 시민들 "이번엔 다르길"',
+          '$300K City Pigeon Czar clocks in for Day 1 — Metropolis C mutters "hope this one lasts."'
+        );
+        saveActiveRun();
         SoundFX.playPaperFlip();
       }
 
+      function resumeSavedGame() {
+        const saved = loadActiveRun();
+        if (!saved) {
+          startNewGame();
+          return;
+        }
+        state.term = saved.term === 2 ? 2 : 1;
+        state.day = saved.day;
+        state.stats = { ...INITIAL_STATS, ...(saved.stats || {}) };
+        state.factions = { ...INITIAL_FACTIONS, ...(saved.factions || {}) };
+        state.trust = { mayor: 50, park: 50, choi: 50, oh: 50, ...(saved.trust || {}) };
+        state.flags = { ...(saved.flags || {}) };
+        state.pigeonAffinity = saved.pigeonAffinity || 0;
+        state.intelItems = Array.isArray(saved.intelItems) ? saved.intelItems.map(it => ({ ...it })) : [];
+        state.shownIntelIds = { ...(saved.shownIntelIds || {}) };
+        state.shownPigeonIds = { ...(saved.shownPigeonIds || {}) };
+        state.shownSpecialMailIds = { ...(saved.shownSpecialMailIds || {}) };
+        state.scheduledPayoffs = Array.isArray(saved.scheduledPayoffs) ? saved.scheduledPayoffs.map(p => ({ ...p })) : [];
+        state.lastIntelDay = typeof saved.lastIntelDay === 'number' ? saved.lastIntelDay : -10;
+        state.activeOrdinances = Array.isArray(saved.activeOrdinances)
+          ? saved.activeOrdinances.map(o => ({ ...o, dailyEffects: { ...(o.dailyEffects || {}) } }))
+          : [];
+        state.selectedStripView = null;
+        state.isFactionDrawerOpen = false;
+        state.previewSide = null;
+        state.scheduledFollowUps = Array.isArray(saved.scheduledFollowUps) ? saved.scheduledFollowUps.map(f => ({ ...f })) : [];
+        state.triggeredWildcards = { ...(saved.triggeredWildcards || {}) };
+        state.triggeredTrustEvents = { ...(saved.triggeredTrustEvents || {}) };
+        state.triggeredFactionEvents = { ...(saved.triggeredFactionEvents || {}) };
+        state.lastSpecialDay = typeof saved.lastSpecialDay === 'number' ? saved.lastSpecialDay : -10;
+        state.shownRandomDocNos = { ...(saved.shownRandomDocNos || {}) };
+        state.term2Mission = saved.term2Mission || null;
+        state.selectedTerm2Mission = state.term2Mission;
+        state.animalAuditWarned = !!saved.animalAuditWarned;
+        state.chronicle = Array.isArray(saved.chronicle) ? saved.chronicle.slice() : [];
+        state.lastResult = null;
+
+        // Reconstruct randomPool from saved docNos (fallback to prioritized pool if empty)
+        const restoredPool = Array.isArray(saved.randomPoolDocNos)
+          ? saved.randomPoolDocNos.map(docNo => RANDOM_EVENT_BY_DOCNO[docNo]).filter(Boolean)
+          : [];
+        state.randomPool = restoredPool.length ? restoredPool : buildPrioritizedRandomPool(new Set(Object.keys(state.shownRandomDocNos)));
+
+        // Re-link reviewOrdinance reference if resuming mid-review
+        const restoredCard = saved.currentCard;
+        if (restoredCard && restoredCard.category === 'review' && restoredCard.reviewOrdinanceId) {
+          const linkedOrd = state.activeOrdinances.find(o => o.id === restoredCard.reviewOrdinanceId);
+          if (linkedOrd) restoredCard.reviewOrdinance = linkedOrd;
+        }
+        state.currentCard = restoredCard || pickNextCard();
+        state.isResolving = false;
+
+        if (state.rippleTimer) {
+          clearTimeout(state.rippleTimer);
+          state.rippleTimer = null;
+        }
+        els.rippleHint.classList.remove('show');
+
+        showScreen('game');
+        resetWindowScroll();
+        renderTerm2MissionBar();
+        renderMetrics(null);
+        renderOrdinanceStrip();
+        renderCard(state.currentCard, true);
+        setNewsTicker(
+          saved.lastNews || `저장된 ${state.term}기 DAY ${state.day} 결재 업무를 이어서 진행합니다.`,
+          saved.lastNewsEn || `Resuming Term ${state.term} · DAY ${state.day} at the Office of Pigeon Affairs.`
+        );
+        SoundFX.playPaperFlip();
+      }
+
+      function renderTerm2MissionPicker() {
+        if (!state.selectedTerm2Mission) {
+          const randIdx = Math.floor(Math.random() * TERM2_MISSIONS.length);
+          state.selectedTerm2Mission = TERM2_MISSIONS[randIdx].id;
+        }
+        els.term2MissionPicker.innerHTML = TERM2_MISSIONS.map(rawM => {
+          const m = getMissionText(rawM);
+          const isSel = state.selectedTerm2Mission === m.id;
+          return `
+            <button type="button" class="term2-mission-opt${isSel ? ' selected' : ''}" data-mission-id="${m.id}">
+              <span class="term2-mission-opt-title">
+                <span>${escapeHtml(m.name)}</span>
+                <span>${isSel ? t('✓ 선택', '✓ Active') : escapeHtml(m.badge)}</span>
+              </span>
+              <span class="term2-mission-opt-desc">${escapeHtml(m.shortRule)}</span>
+            </button>
+          `;
+        }).join('');
+
+        els.term2MissionPicker.querySelectorAll('.term2-mission-opt').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.selectedTerm2Mission = btn.getAttribute('data-mission-id');
+            renderTerm2MissionPicker();
+          });
+        });
+      }
+
       function startTerm2() {
+        const chosenId = state.selectedTerm2Mission || TERM2_MISSIONS[Math.floor(Math.random() * TERM2_MISSIONS.length)].id;
+        const mission = getTerm2MissionSpec(chosenId) || TERM2_MISSIONS[0];
+        const missionEn = EN_MISSIONS[mission.id] || mission;
         state.term = 2;
         state.day = 31;
+        state.term2Mission = mission.id;
+        state.animalAuditWarned = false;
         state.isResolving = false;
+        state.lastResult = null;
+
+        // Apply mission opening aftermath rules
+        if (mission.id === 'austerity') {
+          state.stats.budget = 40;
+        } else if (mission.id === 'animal_audit' && state.stats.animal < 55) {
+          state.animalAuditWarned = true;
+        }
+
         // Allow extreme wildcards, trust & faction protest events to re-arm freshly for Term 2 drama
         state.triggeredWildcards = {};
         state.triggeredTrustEvents = {};
         state.triggeredFactionEvents = {};
         state.lastSpecialDay = 30;
+
+        // Preserve Term 1 random-card duplicate prevention while prioritizing unseen cards
         if (state.randomPool.length < 18) {
-          // 1기 잔여 카드와 중복되지 않게, 풀에 남은 카드(docNo)는 빼고 새로 채움
-          const remainingIds = new Set(state.randomPool.map(c => c.docNo));
-          const freshCards = RANDOM_EVENTS.filter(c => !remainingIds.has(c.docNo));
-          state.randomPool = state.randomPool.concat(shuffleArray(freshCards));
+          const excludeAllShown = new Set([
+            ...Object.keys(state.shownRandomDocNos),
+            ...state.randomPool.map(c => c.docNo)
+          ]);
+          let freshCards = buildPrioritizedRandomPool(excludeAllShown);
+          if (freshCards.length < 10) {
+            const excludePoolOnly = new Set(state.randomPool.map(c => c.docNo));
+            freshCards = buildPrioritizedRandomPool(excludePoolOnly);
+          }
+          state.randomPool = state.randomPool.concat(freshCards);
         }
+
+        recordChronicle(
+          31,
+          '2기임무',
+          'tag-syn',
+          `2기 특별 임무 [${mission.name}] 발령 (${mission.shortRule})`,
+          6,
+          'TERM 2',
+          `Term 2 Special Mission [${missionEn.name}] (${missionEn.shortRule})`
+        );
 
         state.currentCard = pickNextCard();
         showScreen('game');
+        renderTerm2MissionBar();
         renderMetrics(null);
         renderOrdinanceStrip();
         renderCard(state.currentCard, true);
-        setNewsTicker('연봉 5억 2기 재계약 체결! 목표 청결도 80 돌파를 향한 연장전 개막!');
+        const goal = getCleanTarget();
+        setNewsTicker(
+          `연봉 5억 2기 재계약 체결! 특별 임무 [${mission.name}] · 목표 청결도 ${goal} 돌파 개막!`,
+          `$500K Term 2 Signed! Special Mission [${missionEn.name}] · Chase Cleanliness ${goal}+!`
+        );
+        saveActiveRun();
         SoundFX.playOrdinanceChime();
       }
 
@@ -5962,7 +8047,15 @@
           }
         });
 
-        // Periodic Pigeon Breeding Pressure (1기: 3일마다 / 2기: 2일마다)
+        // Apply Active Ordinance Synergy Bonuses
+        const activeSyns = getActiveSynergies();
+        activeSyns.forEach(syn => {
+          METRIC_KEYS.forEach(k => {
+            sumDeltas[k] += syn.dailyBonus[k] || 0;
+          });
+        });
+
+        // Periodic Pigeon Breeding Pressure (1기: 3일마다 / 2기: 2일마다 · 폭염 경보 시 2배)
         let breedingDrop = 0;
         const isBreedingDay =
           (state.term === 1 && state.day % 3 === 0) ||
@@ -5976,7 +8069,15 @@
           } else {
             breedingDrop = -2;
           }
+          if (state.term === 2 && state.term2Mission === 'heatwave') {
+            breedingDrop *= 2;
+          }
           sumDeltas.clean += breedingDrop;
+        }
+
+        // Apply Term 2 Austerity budget sensitivity to daily budget net delta
+        if (sumDeltas.budget !== 0) {
+          sumDeltas.budget = scaleBudgetDelta(sumDeltas.budget);
         }
 
         let anyChange = false;
@@ -6057,19 +8158,29 @@
         els.swipeHintBanner.textContent = '';
 
         // Slam blue archive stamp
-        els.stampMain.textContent = '보관';
-        els.stampSub.textContent = `서랍 보관 · DAY ${state.day}`;
+        els.stampMain.textContent = t('보관', 'ARCHIVED');
+        els.stampSub.textContent = t(`서랍 보관 · DAY ${state.day}`, `DESK DRAWER · DAY ${state.day}`);
         els.stampOverlay.className = 'stamp-overlay keep slam';
         els.proposalCard.classList.add('stamped-shake');
         SoundFX.playDrawerClick();
 
         // Store intel in Desk Drawer & schedule payoff card 3~4 days later
+        const trIntel = EN_CARDS[card.docNo];
         if (card.intelId && !state.intelItems.some(it => it.id === card.intelId)) {
           state.intelItems.push({
             id: card.intelId,
             title: card.intelTitle,
             clue: card.intelClue
           });
+          recordChronicle(
+            state.day,
+            '첩보',
+            'tag-event',
+            `[${card.intelTitle}] 비밀 문서를 책상 서랍에 보관`,
+            4,
+            'INTEL',
+            `Stashed [${(trIntel && trIntel.intelTitle) || card.intelTitle}] in desk drawer`
+          );
         }
         if (card.payoffId) {
           state.scheduledPayoffs.push({
@@ -6079,7 +8190,10 @@
         }
 
         renderOrdinanceStrip();
-        setNewsTicker(card.news || '[첩보 보관] 비밀 메모를 책상 서랍에 보관했습니다.');
+        setNewsTicker(
+          card.news || '[첩보 보관] 비밀 메모를 책상 서랍에 보관했습니다.',
+          (trIntel && trIntel.news) || '[INTEL ARCHIVED] Secret memo tucked safely into your desk drawer.'
+        );
 
         // Slide out in the player's omni-directional swipe vector (or standard right exit for button/keyboard)
         setTimeout(() => {
@@ -6105,6 +8219,7 @@
           state.currentCard = pickNextCard();
           state.isResolving = false;
           renderCard(state.currentCard, true);
+          saveActiveRun();
           playCardEntranceSound(state.currentCard);
         }, 700);
       }
@@ -6119,6 +8234,15 @@
         const card = state.currentCard;
         const isApprove = side === 'approve';
         const option = card[side];
+        // Compute English view snapshot (even if currently in Korean) so bilingual chronicle/ticker work on toggle
+        const prevLang = currentLang;
+        currentLang = 'en';
+        const enView = getCardView(card);
+        const enOpt = enView && enView[side] ? enView[side] : option;
+        currentLang = prevLang;
+
+        const wasAnimalAuditWarned = !!state.animalAuditWarned;
+        const prevSynergyIds = new Set(getActiveSynergies().map(s => s.id));
 
         // Snap card center for stamp impact
         els.proposalCard.style.transition = 'transform 0.12s ease';
@@ -6126,11 +8250,11 @@
         els.swipeHintBanner.className = 'swipe-hint-banner';
 
         // Slam official circular stamp
-        els.stampMain.textContent = isApprove ? '승인' : '반려';
-        els.stampSub.textContent = `DAY ${state.day} · 구구국장`;
+        els.stampMain.textContent = isApprove ? t('승인', 'APPROVED') : t('반려', 'DENIED');
+        els.stampSub.textContent = t(`DAY ${state.day} · 구구국장`, `DAY ${state.day} · PIGEON CZAR`);
         els.stampOverlay.className = `stamp-overlay ${side} slam`;
         els.proposalCard.classList.add('stamped-shake');
-        els.approvalCellSign.textContent = isApprove ? '승' : '반';
+        els.approvalCellSign.textContent = isApprove ? t('승', 'YES') : t('반', 'NO');
         els.approvalCellSign.style.color = isApprove ? 'var(--approve)' : 'var(--reject)';
 
         SoundFX.playStampThud(isApprove);
@@ -6139,7 +8263,8 @@
         const appliedDeltas = {};
         METRIC_KEYS.forEach(k => {
           if (k === 'public') return;
-          const delta = option.effects[k] || 0;
+          let delta = option.effects[k] || 0;
+          if (k === 'budget') delta = scaleBudgetDelta(delta);
           const prev = state.stats[k];
           const next = Math.max(0, Math.min(100, prev + delta));
           state.stats[k] = next;
@@ -6179,6 +8304,9 @@
               cardId: hook.followUpId,
               dueDay: state.day + (hook.delay || 4)
             });
+            if (!option.specialEnding) {
+              showRippleHint();
+            }
           }
           if (hook.trustDelta) {
             Object.keys(hook.trustDelta).forEach(ck => updateTrust(ck, hook.trustDelta[ck]));
@@ -6187,17 +8315,25 @@
 
         // Apply Ordinance Enactment or Review Action
         let enactedOrExtended = false;
+        let chronicleOrdEntry = null;
+        let chronicleOrdEntryEn = null;
         if (option.ordinanceAction) {
           const act = option.ordinanceAction;
           const idx = state.activeOrdinances.findIndex(o => o.id === act.id);
           if (idx !== -1) {
+            const ordName = state.activeOrdinances[idx].name;
+            const ordNameEn = (EN_ORDINANCES[act.id] && EN_ORDINANCES[act.id].name) || ordName;
             if (act.type === 'extend') {
               state.activeOrdinances[idx].remaining = 7;
               state.activeOrdinances[idx].pendingReview = false;
               enactedOrExtended = true;
+              chronicleOrdEntry = `[${ordName}] 7일 연장 결재`;
+              chronicleOrdEntryEn = `Renewed [${ordNameEn}] for 7 days`;
             } else if (act.type === 'repeal') {
               state.activeOrdinances.splice(idx, 1);
               if (state.selectedStripView === act.id) state.selectedStripView = null;
+              chronicleOrdEntry = `[${ordName}] 공식 폐지`;
+              chronicleOrdEntryEn = `Repealed [${ordNameEn}]`;
             }
           }
         } else if (isApprove && ORDINANCE_SPECS[card.docNo] && state.activeOrdinances.length < 3) {
@@ -6210,13 +8346,69 @@
               pendingReview: false
             });
             enactedOrExtended = true;
+            const specNameEn = (EN_ORDINANCES[spec.id] && EN_ORDINANCES[spec.id].name) || spec.name;
+            chronicleOrdEntry = `[${spec.name}] 조례 제정 (${spec.duration}일)`;
+            chronicleOrdEntryEn = `Enacted [${specNameEn}] (${spec.duration}d)`;
           }
         }
 
+        // Detect newly triggered Ordinance Synergies
+        const newSynergies = getActiveSynergies().filter(s => !prevSynergyIds.has(s.id));
+
+        // Record decision / milestone in 30-day chronicle (bilingual)
+        const actWord = isApprove ? '승인' : '반려';
+        const actWordEn = isApprove ? 'Approved' : 'Denied';
+        const shortTitle = card.title.replace(/^\[[^\]]+\]\s*/, '');
+        const shortTitleEn = (enView ? enView.title : card.title).replace(/^\[[^\]]+\]\s*/, '');
+        if (option.specialEnding) {
+          recordChronicle(state.day, '결단', 'tag-event', `${shortTitle} — ${option.label}`, 7, 'DECISION', `${shortTitleEn} — ${enOpt.label}`);
+        } else if (chronicleOrdEntry) {
+          recordChronicle(state.day, '조례', 'tag-ord', chronicleOrdEntry, 5, 'BYLAW', chronicleOrdEntryEn);
+        } else if (card.story) {
+          recordChronicle(state.day, '주요', 'tag-event', `${shortTitle} (${actWord})`, 5, 'MAJOR', `${shortTitleEn} (${actWordEn})`);
+        } else if (card.category === 'wildcard') {
+          recordChronicle(state.day, '돌발', 'tag-event', `${shortTitle} (${actWord})`, 5, 'CRISIS', `${shortTitleEn} (${actWordEn})`);
+        } else if (card.category === 'faction') {
+          recordChronicle(state.day, '민원', 'tag-event', `${shortTitle} (${actWord})`, 4, 'PROTEST', `${shortTitleEn} (${actWordEn})`);
+        } else if (card.category === 'pigeon' || card.category === 'kid' || card.category === 'mail') {
+          recordChronicle(state.day, '서신', 'tag-event', `${shortTitle} (${actWord})`, 4, 'MAIL', `${shortTitleEn} (${actWordEn})`);
+        } else if (card.category === 'trust' || card.category === 'followup' || card.activeIntelId) {
+          recordChronicle(state.day, '사건', 'tag-event', `${shortTitle} (${actWord})`, 4, 'EVENT', `${shortTitleEn} (${actWordEn})`);
+        } else {
+          const maxImpact = Math.max(
+            Math.abs(appliedDeltas.clean || 0),
+            Math.abs(appliedDeltas.budget || 0),
+            Math.abs(appliedDeltas.public || 0),
+            Math.abs(appliedDeltas.animal || 0)
+          );
+          recordChronicle(state.day, '결재', '', `${shortTitle} (${actWord})`, maxImpact >= 6 || hook ? 3 : 1, 'MEMO', `${shortTitleEn} (${actWordEn})`);
+        }
+
+        newSynergies.forEach(syn => {
+          const synEn = EN_SYNERGIES[syn.id] || syn;
+          const bKo = METRIC_KEYS.map(k => syn.dailyBonus[k] ? `${({clean:'청결',budget:'예산',public:'지지',animal:'동물권'})[k]} ${formatSigned(syn.dailyBonus[k])}/일` : '').filter(Boolean).join(' · ');
+          const bEn = METRIC_KEYS.map(k => syn.dailyBonus[k] ? `${({clean:'Clean',budget:'Budget',public:'Approval',animal:'Birds'})[k]} ${formatSigned(syn.dailyBonus[k])}/d` : '').filter(Boolean).join(' · ');
+          recordChronicle(
+            state.day,
+            '연계',
+            'tag-syn',
+            `조례 시너지 [${syn.name}] 발동 (${bKo})`,
+            6,
+            'SYNC',
+            `Bylaw Synergy [${synEn.name}] active (${bEn})`
+          );
+        });
+
         const hasDanger = renderMetrics(appliedDeltas);
         renderOrdinanceStrip();
-        setNewsTicker(option.news);
-        if (enactedOrExtended) {
+        const synNewsSuffixKo = newSynergies.length
+          ? `  [✨ 연계 발동: ${newSynergies.map(s => s.name).join(', ')}]`
+          : '';
+        const synNewsSuffixEn = newSynergies.length
+          ? `  [✨ Synergy: ${newSynergies.map(s => (EN_SYNERGIES[s.id] || s).name).join(', ')}]`
+          : '';
+        setNewsTicker(option.news + synNewsSuffixKo, enOpt.news + synNewsSuffixEn);
+        if (enactedOrExtended || newSynergies.length) {
           setTimeout(() => SoundFX.playOrdinanceChime(), 160);
         }
 
@@ -6238,6 +8430,21 @@
           if (immediate) {
             finishGame(immediate.endingId, state.day, immediate.reason);
             return;
+          }
+
+          // Term 2 Special Mission: Animal Rights Audit check (<55 warning -> next turn dismissal)
+          let auditWarnTriggered = false;
+          if (state.term === 2 && state.term2Mission === 'animal_audit') {
+            if (state.stats.animal < 55) {
+              if (wasAnimalAuditWarned) {
+                finishGame('animal_zero', state.day, 'animal_audit_fail');
+                return;
+              }
+              state.animalAuditWarned = true;
+              auditWarnTriggered = true;
+            } else {
+              state.animalAuditWarned = false;
+            }
           }
 
           const termMax = getTermMaxDays();
@@ -6262,16 +8469,43 @@
             finishGame(ordResult.ended.endingId, state.day, ordResult.ended.reason);
             return;
           }
+
+          // Re-check Animal Rights Audit after daily ordinances tick
+          if (state.term === 2 && state.term2Mission === 'animal_audit') {
+            if (state.stats.animal < 55) {
+              if (!state.animalAuditWarned) {
+                state.animalAuditWarned = true;
+                auditWarnTriggered = true;
+              }
+            } else {
+              state.animalAuditWarned = false;
+            }
+          }
+          renderTerm2MissionBar();
+
+          let tickerKo = option.news + synNewsSuffixKo;
+          let tickerEn = enOpt.news + synNewsSuffixEn;
           if (ordResult.breedingDrop) {
-            setNewsTicker(`${option.news}  [비둘기 자연 번식 · 청결도 ${ordResult.breedingDrop}]`);
+            const heatKo = state.term === 2 && state.term2Mission === 'heatwave' ? '폭염 번식 2배' : '비둘기 자연 번식';
+            const heatEn = state.term === 2 && state.term2Mission === 'heatwave' ? '2× Heatwave Breeding' : 'Flock Breeding';
+            tickerKo += `  [${heatKo} · 청결도 ${ordResult.breedingDrop}]`;
+            tickerEn += `  [${heatEn} · Clean ${ordResult.breedingDrop}]`;
+          }
+          if (auditWarnTriggered) {
+            tickerKo = `[⚠ 동물권 감사 경고] 동물권 ${state.stats.animal}(55 미만)! 다음 결재까지 55 이상 미회복 시 즉시 파면!`;
+            tickerEn = `[⚠ AUDIT WARNING] Bird Rights at ${state.stats.animal} (<55)! Recover to 55+ next turn or get fired!`;
+          }
+          if (ordResult.breedingDrop || auditWarnTriggered) {
+            setNewsTicker(tickerKo, tickerEn);
           }
 
           state.currentCard = pickNextCard();
           state.isResolving = false;
           renderCard(state.currentCard, true);
+          saveActiveRun();
 
           playCardEntranceSound(state.currentCard);
-          if (hasDanger || ordResult.danger) {
+          if (hasDanger || ordResult.danger || auditWarnTriggered) {
             setTimeout(() => SoundFX.playWarning(), 190);
           }
         }, 760);
@@ -6303,7 +8537,7 @@
               <rect x="54" y="42" width="22" height="42" fill="#3B5578"/>
               <path d="M18 24 L20 19 L22 24 L27 26 L22 28 L20 33 L18 28 L13 26 Z" fill="#D64545"/>
               <circle cx="39" cy="56" r="12" fill="#F6F1E7" stroke="#D64545" stroke-width="2.5"/>
-              <text x="39" y="60" text-anchor="middle" font-size="11" font-weight="900" fill="#D64545">승리</text>
+              <text x="39" y="60" text-anchor="middle" font-size="${isEn() ? 9.5 : 11}" font-weight="900" fill="#D64545">${t('승리', 'WIN')}</text>
             </svg>`;
         }
         return `
@@ -6328,7 +8562,126 @@
           </svg>`;
       }
 
+      function renderChronicle(survivedDays, endingTitleKo, endingTitleEn) {
+        const all = state.chronicle.slice();
+        if (!all.length) {
+          els.chronicleBox.style.display = 'none';
+          els.chronicleList.innerHTML = '';
+          return;
+        }
+        const en = isEn();
+        const MAX_LINES = 8;
+        const ranked = all.slice().sort((a, b) => {
+          if (b.priority !== a.priority) return b.priority - a.priority;
+          return a.seq - b.seq;
+        });
+        const picked = [];
+        const pickedSeqs = new Set();
+        const addItem = item => {
+          if (!item || pickedSeqs.has(item.seq) || picked.length >= MAX_LINES - 1) return;
+          pickedSeqs.add(item.seq);
+          picked.push(item);
+        };
+        addItem(all[0]);
+        ranked.forEach(addItem);
+        picked.sort((a, b) => (a.day - b.day) || (a.seq - b.seq));
+        picked.push({
+          day: survivedDays,
+          tag: '결말',
+          tagEn: 'FINALE',
+          tagType: 'tag-event',
+          text: `${endingTitleKo} (최종 청결 ${state.stats.clean} · 예산 ${state.stats.budget} · 지지 ${state.stats.public} · 동물권 ${state.stats.animal})`,
+          textEn: `${endingTitleEn || endingTitleKo} (Clean ${state.stats.clean} · Budget ${state.stats.budget} · Approval ${state.stats.public} · Birds ${state.stats.animal})`
+        });
+
+        els.chronicleTitle.textContent = state.term === 2
+          ? t('나의 60일 연대기', 'My 60-Day Chronicle')
+          : t('나의 30일 연대기', 'My 30-Day Chronicle');
+        els.chronicleList.innerHTML = picked.map(item => `
+          <div class="chronicle-item">
+            <span class="chronicle-day">DAY ${item.day}</span>
+            <span class="chronicle-tag ${item.tagType || ''}">[${escapeHtml(en ? (item.tagEn || item.tag) : item.tag)}]</span>
+            <span>${escapeHtml(en ? (item.textEn || item.text) : item.text)}</span>
+          </div>
+        `).join('');
+        els.chronicleBox.style.display = 'flex';
+      }
+
+      function renderResultContent(res) {
+        const { endingId, survivedDays, reason, sClean, sBudget, sPublic, sDays, totalScore, grade, isNewRecord } = res;
+        const baseEnding = ENDINGS.find(e => e.id === endingId) || ENDINGS.find(e => e.id === 'clean_zero') || ENDINGS[4];
+        const ending = getEndingText(baseEnding);
+        const enEnding = EN_ENDINGS[baseEnding.id] || baseEnding;
+        const isVictory = baseEnding.isWin;
+        const en = isEn();
+        const locale = en ? 'en-US' : 'ko-KR';
+
+        els.paperExtraBadge.textContent = isVictory ? t('경 축', 'VICTORY') : t('호 외', 'EXTRA');
+        els.paperExtraBadge.className = 'paper-extra' + (isVictory ? ' victory' : '');
+        const mSpec = state.term === 2 && state.term2Mission ? getMissionText(getTerm2MissionSpec()) : null;
+        const missionTag = mSpec ? ` · ${mSpec.name}` : '';
+        els.paperIssueDay.textContent = en
+          ? `Term ${state.term}${missionTag} · Day ${survivedDays} Special · Cleanliness ${state.stats.clean}`
+          : `${state.term}기${missionTag} 재임 ${survivedDays}일 차 특별판 · 최종 청결도 ${state.stats.clean}`;
+
+        let finalChronicleKo = baseEnding.title;
+        let finalChronicleEn = enEnding.title;
+        if (reason === 'clean_target_miss') {
+          const target = getCleanTarget();
+          finalChronicleKo = `임기 완주 · 청결 목표(${target}) 미달`;
+          finalChronicleEn = `Term Complete · Missed Cleanliness Target (${target})`;
+          els.paperHeadline.textContent = en
+            ? `SURVIVED ${survivedDays} DAYS — BUT CLEANLINESS ${state.stats.clean} MISSES TARGET (${target})`
+            : `${state.term}기 ${survivedDays}일 완주했으나 청결도 ${state.stats.clean}... 목표(${target}) 미달 종료`;
+          els.paperSubhead.textContent = en
+            ? `City Hall: "Valiant effort, still below ${target} threshold" — contract not renewed`
+            : `시청 "열심히는 했으나 목표 청결도 ${target}에는 못 미쳐"... 계약 종료`;
+          els.paperSubhead.className = 'paper-subhead';
+          els.paperArticle.textContent = en
+            ? `The Coo-Coo Director weathered every storm through Day ${survivedDays}, yet final Cleanliness landed at ${state.stats.clean}—just shy of the required ${target}. City Council offered polite applause and a cardboard box for desk supplies.`
+            : `구구국장이 온갖 풍파를 견디며 ${survivedDays}일 임기를 마쳤지만, 최종 청결도가 목표치인 ${target}에 미치지 못하는 ${state.stats.clean}점으로 집계되었다. 시의회는 "파면은 면했으나 재계약 기준에는 미달한다"며 아쉬운 작별 인사를 건넸다.`;
+        } else if (reason === 'animal_audit_fail') {
+          finalChronicleKo = '동물권 감사 미달로 즉각 파면';
+          finalChronicleEn = 'Fired by Term 2 Bird-Rights Audit';
+          els.paperHeadline.textContent = en
+            ? `[SPECIAL AUDIT] BIRD RIGHTS STUCK AT ${state.stats.animal} — DIRECTOR FIRED IMMEDIATELY!`
+            : `[특별 감사] 동물권 ${state.stats.animal}점 미회복... 구구국장 2기 즉각 파면!`;
+          els.paperSubhead.textContent = en
+            ? 'Global monitors slam ignored 55-point warning — City Hall cancels $500K Term 2 deal'
+            : '국제 동물권 감시단 "기준치 55 미만 경고 무시"... 시청, 2기 계약 즉시 해지';
+          els.paperSubhead.className = 'paper-subhead';
+          els.paperArticle.textContent = en
+            ? `Under Term 2's strict [Bird-Rights Audit], failing to recover Bird Rights back above 55 after an official warning triggered instant termination. Auditors taped a scathing scorecard right onto the Office of Pigeon Affairs door.`
+            : `2기 특별 임무 [동물권 감사] 기간 중 동물권 지수가 55 미만으로 추락해 경고를 받았음에도 다음 결재까지 회복시키지 못한 구구국장이 결국 즉각 파면되었다. 시청 앞에는 비둘기 조형물과 함께 감사 보고서가 내걸렸다.`;
+        } else {
+          els.paperHeadline.textContent = ending.headline;
+          els.paperSubhead.textContent = ending.subhead;
+          els.paperSubhead.className = 'paper-subhead' + (isVictory ? ' win' : '');
+          els.paperArticle.textContent = ending.article;
+        }
+
+        renderChronicle(survivedDays, finalChronicleKo, finalChronicleEn);
+
+        const showTerm2 = reason === 'term1_victory';
+        els.term2OfferBox.style.display = showTerm2 ? 'flex' : 'none';
+        if (showTerm2) {
+          renderTerm2MissionPicker();
+        }
+
+        els.paperPhotoSvg.innerHTML = renderResultPhotoSvg(isVictory);
+        els.resultScore.textContent = totalScore.toLocaleString(locale) + (en ? ' pts' : '점');
+        els.resultNewRecord.style.display = isNewRecord ? 'block' : 'none';
+        els.resultGrade.textContent = grade;
+        els.resultGrade.className = 'grade-stamp' + (isVictory ? '' : ' fail');
+
+        els.bdClean.textContent = `${state.stats.clean} × 100 = ${sClean.toLocaleString(locale)}`;
+        els.bdBudget.textContent = `${state.stats.budget} × 10 = ${sBudget.toLocaleString(locale)}`;
+        els.bdPublic.textContent = `${state.stats.public} × 50 = ${sPublic.toLocaleString(locale)}`;
+        els.bdDays.textContent = `${survivedDays} × 20 = ${sDays.toLocaleString(locale)}`;
+      }
+
       function finishGame(endingId, survivedDays, reason) {
+        clearActiveRun();
         const ending = ENDINGS.find(e => e.id === endingId) || ENDINGS.find(e => e.id === 'clean_zero') || ENDINGS[4];
         const isVictory = ending.isWin;
 
@@ -6353,37 +8706,11 @@
         }
         writeSave(saveData);
 
-        // Populate Newspaper Extra UI
-        els.paperExtraBadge.textContent = isVictory ? '경 축' : '호 외';
-        els.paperExtraBadge.className = 'paper-extra' + (isVictory ? ' victory' : '');
-        els.paperIssueDay.textContent = `${state.term}기 재임 ${survivedDays}일 차 특별판 · 최종 청결도 ${state.stats.clean}`;
-
-        if (reason === 'clean_target_miss') {
-          const target = getCleanTarget();
-          els.paperHeadline.textContent = `${state.term}기 ${survivedDays}일 완주했으나 청결도 ${state.stats.clean}... 목표(${target}) 미달 종료`;
-          els.paperSubhead.textContent = `시청 "열심히는 했으나 목표 청결도 ${target}에는 못 미쳐"... 계약 종료`;
-          els.paperSubhead.className = 'paper-subhead';
-          els.paperArticle.textContent = `구구국장이 온갖 풍파를 견디며 ${survivedDays}일 임기를 마쳤지만, 최종 청결도가 목표치인 ${target}에 미치지 못하는 ${state.stats.clean}점으로 집계되었다. 시의회는 "파면은 면했으나 재계약 기준에는 미달한다"며 아쉬운 작별 인사를 건넸다.`;
-        } else {
-          els.paperHeadline.textContent = ending.headline;
-          els.paperSubhead.textContent = ending.subhead;
-          els.paperSubhead.className = 'paper-subhead' + (isVictory ? ' win' : '');
-          els.paperArticle.textContent = ending.article;
+        if (reason === 'term1_victory') {
+          state.selectedTerm2Mission = null;
         }
-
-        // Show Term 2 Renewal Offer ONLY on Term 1 Victory!
-        els.term2OfferBox.style.display = reason === 'term1_victory' ? 'flex' : 'none';
-
-        els.paperPhotoSvg.innerHTML = renderResultPhotoSvg(isVictory);
-        els.resultScore.textContent = totalScore.toLocaleString('ko-KR') + '점';
-        els.resultNewRecord.style.display = isNewRecord ? 'block' : 'none';
-        els.resultGrade.textContent = grade;
-        els.resultGrade.className = 'grade-stamp' + (isVictory ? '' : ' fail');
-
-        els.bdClean.textContent = `${state.stats.clean} × 100 = ${sClean.toLocaleString('ko-KR')}`;
-        els.bdBudget.textContent = `${state.stats.budget} × 10 = ${sBudget.toLocaleString('ko-KR')}`;
-        els.bdPublic.textContent = `${state.stats.public} × 50 = ${sPublic.toLocaleString('ko-KR')}`;
-        els.bdDays.textContent = `${survivedDays} × 20 = ${sDays.toLocaleString('ko-KR')}`;
+        state.lastResult = { endingId, survivedDays, reason, sClean, sBudget, sPublic, sDays, totalScore, grade, isNewRecord };
+        renderResultContent(state.lastResult);
 
         state.isResolving = false;
         showScreen('result');
@@ -6400,19 +8727,23 @@
       ========================================================================= */
       function renderCodex() {
         const unlockedCount = Object.keys(saveData.unlocked).length;
+        const seenCount = getSeenCardCount();
+        const en = isEn();
         els.codexCount.textContent = `${unlockedCount} / ${ENDINGS.length}`;
-        els.codexBest.textContent = saveData.highScore.toLocaleString('ko-KR') + '점';
+        els.codexSeen.textContent = `${seenCount} / ${TOTAL_DISCOVERABLE_CARDS}${en ? '' : '건'}`;
+        els.codexBest.textContent = saveData.highScore.toLocaleString(en ? 'en-US' : 'ko-KR') + (en ? ' pts' : '점');
 
-        els.codexList.innerHTML = ENDINGS.map(e => {
+        els.codexList.innerHTML = ENDINGS.map(rawE => {
+          const e = getEndingText(rawE);
           const isUnlocked = !!saveData.unlocked[e.id];
           if (isUnlocked) {
             return `
               <div class="codex-card unlocked ${e.isWin ? 'is-win' : ''}">
                 <div class="codex-num">${e.num}</div>
                 <div class="codex-info">
-                  <div class="codex-title">${e.title}</div>
-                  <div class="codex-cond">달성 조건: ${e.cond}</div>
-                  <div class="codex-desc">${e.summary}</div>
+                  <div class="codex-title">${escapeHtml(e.title)}</div>
+                  <div class="codex-cond">${t('달성 조건:', 'Unlocked by:')} ${escapeHtml(e.cond)}</div>
+                  <div class="codex-desc">${escapeHtml(e.summary)}</div>
                 </div>
               </div>`;
           }
@@ -6420,9 +8751,9 @@
             <div class="codex-card locked">
               <div class="codex-num">${e.num}</div>
               <div class="codex-info">
-                <div class="codex-title">??? (미해금 엔딩)</div>
-                <div class="codex-cond">힌트: ${e.cond}</div>
-                <div class="codex-desc">아직 기록되지 않은 메트로폴리스 C의 결말입니다.</div>
+                <div class="codex-title">${t('??? (미해금 엔딩)', '??? (Locked Ending)')}</div>
+                <div class="codex-cond">${t('힌트:', 'Hint:')} ${escapeHtml(e.cond)}</div>
+                <div class="codex-desc">${t('아직 기록되지 않은 메트로폴리스 C의 결말입니다.', 'An unwritten fate of Metropolis C awaits discovery.')}</div>
               </div>
             </div>`;
         }).join('');
@@ -6446,7 +8777,7 @@
           state.resetConfirmTimer = null;
         }
         els.btnResetSave.classList.remove('confirming');
-        els.btnResetSave.textContent = '저장 기록 초기화';
+        els.btnResetSave.textContent = t('저장 기록 초기화', 'Reset Save Data');
       }
 
       /* =========================================================================
@@ -6497,7 +8828,7 @@
             const dist = Math.hypot(dx, dy);
             if (dist > PREVIEW_THRESHOLD) {
               els.swipeHintBanner.className = 'swipe-hint-banner show-keep';
-              els.swipeHintBanner.textContent = '보관 · 서랍에 넣기';
+              els.swipeHintBanner.textContent = t('보관 · 서랍에 넣기', 'ARCHIVE · Stash in Drawer');
             } else {
               els.swipeHintBanner.className = 'swipe-hint-banner';
               els.swipeHintBanner.textContent = '';
@@ -6505,14 +8836,15 @@
             return;
           }
 
+          const view = getCardView(state.currentCard);
           if (dx > PREVIEW_THRESHOLD) {
             setPreviewSide('approve');
             els.swipeHintBanner.className = 'swipe-hint-banner show-approve';
-            els.swipeHintBanner.textContent = `승인: ${state.currentCard.approve.label}`;
+            els.swipeHintBanner.textContent = `${t('승인', 'APPROVE')}: ${view.approve.label}${endingWarningSuffix(state.currentCard.approve)}`;
           } else if (dx < -PREVIEW_THRESHOLD) {
             setPreviewSide('reject');
             els.swipeHintBanner.className = 'swipe-hint-banner show-reject';
-            els.swipeHintBanner.textContent = `반려: ${state.currentCard.reject.label}`;
+            els.swipeHintBanner.textContent = `${t('반려', 'DENY')}: ${view.reject.label}${endingWarningSuffix(state.currentCard.reject)}`;
           } else {
             setPreviewSide(null);
             els.swipeHintBanner.className = 'swipe-hint-banner';
@@ -6562,12 +8894,23 @@
       })();
 
       /* =========================================================================
-         15. BUTTONS, HOVER PREVIEW & KEYBOARD BINDINGS
+         15. BUTTONS, HOVER PREVIEW, LANGUAGE TOGGLE & KEYBOARD BINDINGS
       ========================================================================= */
+      document.querySelectorAll('[data-lang-btn]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const targetLang = btn.getAttribute('data-lang-btn');
+          if (targetLang && targetLang !== currentLang) {
+            setLanguage(targetLang);
+          }
+        });
+      });
+
       els.btnStart.addEventListener('click', startNewGame);
+      els.btnResume.addEventListener('click', resumeSavedGame);
       els.btnStartTerm2.addEventListener('click', startTerm2);
       els.btnRetry.addEventListener('click', startNewGame);
       els.btnHome.addEventListener('click', () => {
+        saveActiveRun();
         setPreviewSide(null);
         showScreen('title');
       });
@@ -6597,11 +8940,12 @@
       els.btnResetSave.addEventListener('click', () => {
         if (!els.btnResetSave.classList.contains('confirming')) {
           els.btnResetSave.classList.add('confirming');
-          els.btnResetSave.textContent = '정말 초기화할까요? (한 번 더 클릭)';
+          els.btnResetSave.textContent = t('정말 초기화할까요? (한 번 더 클릭)', 'Confirm Reset? (Click again)');
           state.resetConfirmTimer = setTimeout(resetResetBtnState, 3500);
         } else {
-          saveData = { unlocked: {}, highScore: 0, bestGrade: '-', bestDay: 0 };
+          saveData = { unlocked: {}, highScore: 0, bestGrade: '-', bestDay: 0, seenCardIds: {} };
           writeSave(saveData);
+          clearActiveRun();
           resetResetBtnState();
           renderCodex();
           updateTitleRecords();
@@ -6654,7 +8998,8 @@
         }
       });
 
-      // Boot initial title screen
+      // Boot initial title screen with saved language preference
+      applyStaticTranslations();
       updateTitleRecords();
     })();
   </script>
