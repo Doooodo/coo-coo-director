@@ -2055,6 +2055,12 @@
       line-height: 1.3;
     }
 
+    .term2-mission-bar.is-grace {
+      background: #FEF3C7;
+      border-bottom-color: #D97706;
+      color: #78350F;
+    }
+
     .term2-mission-bar.is-alert {
       background: #FDEAEA;
       border-bottom-color: var(--danger);
@@ -2122,6 +2128,171 @@
       line-height: 1.35;
       color: var(--ink-muted);
       word-break: keep-all;
+    }
+
+    .term2-mission-opt-status {
+      margin-top: 2px;
+      padding: 3px 6px;
+      border-radius: 3px;
+      font-size: 10px;
+      font-weight: 800;
+      line-height: 1.3;
+      background: #E8F4EE;
+      color: #1B5E3A;
+      border: 1px solid rgba(31, 122, 76, 0.25);
+    }
+
+    .term2-mission-opt-status.is-warn {
+      background: #FEF3C7;
+      color: #854D0E;
+      border-color: rgba(217, 119, 6, 0.35);
+    }
+
+    .doc-story-note.type-triage {
+      color: #B45309;
+    }
+
+    /* Term 2 Inauguration Briefing Modal */
+    .briefing-banner {
+      background: #FFF6DC;
+      border: 1.5px solid #B58522;
+      border-radius: 4px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+    }
+
+    .briefing-banner-tag {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #8A5A00;
+      letter-spacing: 0.04em;
+      margin-bottom: 3px;
+    }
+
+    .briefing-banner-title {
+      font-family: var(--font-serif);
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .briefing-banner-desc {
+      font-size: 12px;
+      line-height: 1.45;
+      color: #4A3918;
+      word-break: keep-all;
+    }
+
+    .briefing-section {
+      margin-bottom: 12px;
+    }
+
+    .briefing-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .briefing-sec-title {
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--ink);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 4px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .briefing-clamp-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    @media (max-width: 420px) {
+      .briefing-clamp-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .briefing-clamp-chip {
+      background: #FAF5E8;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 6px 8px;
+      font-size: 11.5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .briefing-clamp-chip.is-adjusted {
+      background: #EEF6F1;
+      border-color: #1F7A4C;
+    }
+
+    .briefing-clamp-vals {
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 11.5px;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .briefing-clamp-chip.is-adjusted .briefing-clamp-vals {
+      color: #1B5E3A;
+    }
+
+    .briefing-checklist {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .briefing-check-item {
+      padding: 8px 10px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background: #FFFDF8;
+      font-size: 12px;
+      line-height: 1.4;
+      color: var(--ink);
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      word-break: keep-all;
+    }
+
+    .briefing-check-item.is-urgent {
+      background: #FEF3C7;
+      border-color: #D97706;
+      color: #78350F;
+    }
+
+    .briefing-check-item.is-good {
+      background: #EEF6F1;
+      border-color: rgba(31, 122, 76, 0.35);
+      color: #1B5E3A;
+    }
+
+    .briefing-check-icon {
+      flex-shrink: 0;
+      font-size: 14px;
+      line-height: 1.3;
+    }
+
+    .briefing-check-body strong {
+      display: block;
+      font-size: 12px;
+      font-weight: 900;
+      margin-bottom: 2px;
     }
 
     /* Ordinance Synergy Chip */
@@ -2945,6 +3116,20 @@
       <div class="modal-footer">
         <button id="btn-reset-save" class="reset-link" type="button">저장 기록 초기화</button>
         <button id="btn-close-codex-2" class="btn-secondary" style="width:auto; min-height:40px; padding:8px 18px;" type="button">확인</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TERM 2 INAUGURATION BRIEFING MODAL ==================== -->
+  <div id="term2-briefing-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="term2-briefing-title">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h3 id="term2-briefing-title" class="modal-title">2기 취임 긴급 인수인계 브리핑</h3>
+        <button id="btn-close-briefing-x" class="icon-btn" type="button" aria-label="브리핑 닫기">닫기</button>
+      </div>
+      <div id="term2-briefing-body" class="modal-body"></div>
+      <div class="modal-footer" style="justify-content:flex-end;">
+        <button id="btn-confirm-briefing" class="btn-primary" style="min-height:44px; font-size:14.5px;" type="button">긴급 조건 확인 · 2기 첫 결재 시작</button>
       </div>
     </div>
   </div>
@@ -5004,6 +5189,117 @@
         }
       };
 
+      // 5 Term 2 Opening Emergency Triage Memos (DAY 32~34, max 2 per Term 2 — dynamic rescue, not in 83-memo codex)
+      const TERM2_TRIAGE_EVENTS = [
+        {
+          id: 'triage_animal',
+          docNo: '2기수습-01',
+          category: 'triage',
+          noRebalance: true,
+          author: 'choi',
+          check: (s, st) => (st.term2Mission === 'animal_audit' && s.animal < 55) || s.animal <= 32,
+          title: '[2기 긴급 수습] 국제 동물권 감사단 사전 현장 점검 대응안',
+          desc: '최팀장이 감사 체크리스트를 들고 뛰어왔습니다. "국장님, 2기 취임 직후 동물권 지표가 위험 수위입니다! 지금 바로 친환경 생태 보호 조치를 선포해야 감사 파면을 막을 수 있습니다!"',
+          approve: {
+            label: '도심 외곽 비둘기 보호 쉼터·인도적 방역 긴급 선언',
+            effects: { clean: -2, budget: -4, public: 3, animal: 16 },
+            trustDelta: { choi: 8 },
+            news: '[2기 긴급 수습] 구구국 인도적 보호 조치 발표! 동물권 감사단 "개선 의지 확인"'
+          },
+          reject: {
+            label: '최소 홍보 캠페인으로 예산 절약하며 점진 대응',
+            effects: { clean: 2, budget: 2, public: 1, animal: 8 },
+            trustDelta: { choi: 2 },
+            news: '2기 동물권 보호 홍보전 가동... 감사단이 추후 수치를 예의주시 중'
+          }
+        },
+        {
+          id: 'triage_budget',
+          docNo: '2기수습-02',
+          category: 'triage',
+          noRebalance: true,
+          author: 'mayor',
+          check: (s, st) => s.budget <= 32 || (st.term2Mission === 'austerity' && s.budget <= 40),
+          title: '[2기 긴급 수습] 2기 출범 긴급 추경 및 기업 후원 매칭안',
+          desc: '강시장이 결재판을 두드리며 말합니다. "1기 후유증으로 2기 초반 금고가 빠듯하군. 시의회 긴급 추경이나 지역 기업 위생 후원금을 끌어와 숨통부터 트겠나?"',
+          approve: {
+            label: '지역 기업 청결 파트너십 후원금 긴급 유치',
+            effects: { clean: 2, budget: 14, public: -2, animal: 0 },
+            trustDelta: { mayor: 5 },
+            news: '[2기 긴급 수습] 지역 기업 공동 위생 펀드 체결! 비둘기 대책본부 금고에 단비'
+          },
+          reject: {
+            label: '본부 운영비 긴축·중복 용역 정리로 자체 절감',
+            effects: { clean: -2, budget: 10, public: 4, animal: 2 },
+            news: '구구국, 출장비·행사비 전면 삭감! 납세자들 "알뜰한 2기 출발" 호평'
+          }
+        },
+        {
+          id: 'triage_public',
+          docNo: '2기수습-03',
+          category: 'triage',
+          noRebalance: true,
+          author: 'resident',
+          check: (s) => s.public <= 32,
+          title: '[2기 긴급 수습] 2기 취임 시민 타운홀 민원 해결 데이',
+          desc: '1기 강행군 여파로 시민 여론이 차갑게 식어 있습니다. 시청 광장에서 상인·주거민·어르신 대표를 직접 만나 즉석 민원을 수습할 기회입니다.',
+          approve: {
+            label: '전 계층 현장 타운홀 개최 및 생활 민원 즉석 해결',
+            effects: { clean: 2, budget: -4, public: 14, animal: 2 },
+            factionDelta: { merchant: 10, resident: 12, senior: 10 },
+            news: '[2기 긴급 수습] 구구국장 6시간 마라톤 타운홀! 냉랭하던 시민 지지율 급반등'
+          },
+          reject: {
+            label: '온라인 대국민 사과문 및 2기 공약 로드맵 공개',
+            effects: { clean: 0, budget: 0, public: 8, animal: 2 },
+            factionDelta: { merchant: 6, resident: 7, senior: 6 },
+            news: '2기 투명 행정 로드맵 발표... 성난 시민 여론 다소 진정세'
+          }
+        },
+        {
+          id: 'triage_cool_high',
+          docNo: '2기수습-04',
+          category: 'triage',
+          noRebalance: true,
+          author: 'mayor',
+          check: (s) => s.budget >= 72 || s.public >= 72 || s.animal >= 72,
+          title: '[2기 긴급 수습] 2기 과열 지표 균형 조정 · 시의회 협치안',
+          desc: '1기에서 특정 지표가 지나치게 높아져 시의회 견제와 부작용 경고가 쏟아지고 있습니다. 2기 초반에 힘을 적절히 분산해 상한선 파면 리스크를 낮출 시점입니다.',
+          approve: {
+            label: '잉여 예산·공적을 시의회·타 부서와 대승적 분배',
+            effects: { clean: 4, budget: -10, public: -10, animal: -8 },
+            trustDelta: { mayor: 8 },
+            news: '[2기 긴급 수습] 구구국장 "공은 모두의 것" 권한 분산 선언! 강시장 질투·시의회 견제 급감'
+          },
+          reject: {
+            label: '비둘기 보호구역 축소 및 현장 위생 집중 재배치',
+            effects: { clean: 6, budget: -6, public: -4, animal: -12 },
+            news: '과열됐던 도심 비둘기 성지화 우려 진정... 실용적 균형 행정으로 선회'
+          }
+        },
+        {
+          id: 'triage_heatwave_clean',
+          docNo: '2기수습-05',
+          category: 'triage',
+          noRebalance: true,
+          author: 'park',
+          check: (s, st) => st.term2Mission === 'heatwave' && s.clean < 78,
+          title: '[2기 긴급 수습] 폭염 경보 선제 야간 고압 스팀 방역',
+          desc: '박과장이 땀을 닦으며 보고합니다. "국장님, 폭염 탓에 비둘기 번식이 2배로 치솟고 있습니다! 청결 목표 85를 맞추려면 초반부터 야간 스팀 방역으로 기선을 제압해야 합니다!"',
+          approve: {
+            label: '폭염 대응 야간 고압 스팀 살수차 전격 투입',
+            effects: { clean: 12, budget: -5, public: 4, animal: -4 },
+            trustDelta: { park: 8 },
+            news: '[2기 긴급 수습] 폭염 속 새벽 스팀 대청소 감행! 도심 청결도 단숨에 급상승'
+          },
+          reject: {
+            label: '친환경 쿨링 미스트 분사로 온건 위생 관리',
+            effects: { clean: 8, budget: -3, public: 4, animal: 3 },
+            news: '도심 쿨링 미스트 가동... 시민들 "시원하고 쾌적하다" 호평 속 청결 개선'
+          }
+        }
+      ];
+
       /* =========================================================================
          4. 11 ENDINGS DEFINITION (FOR RESULT SCREEN & CODEX X/11)
       ========================================================================= */
@@ -6168,6 +6464,38 @@
           desc: 'Eighty Central Park retirees staged a peaceful bench sit-in. "Tossing a handful of crumbs is the highlight of our morning walk! Don\'t just slap us with fines—at least carve out one safe feeding corner!"',
           approve: { label: 'Create an eco birth-control feeding nook', news: 'Designated eco-seed nook delights park seniors — though downtown merchants grumble.' },
           reject: { label: 'City hygiene first — zero exceptions', news: 'Strict no-feeding ban holds; park seniors sigh at "cold, heartless bureaucracy."' }
+        },
+
+        // === TERM 2 OPENING EMERGENCY TRIAGE MEMOS (5) ===
+        '2기수습-01': {
+          title: '[Term 2 Triage] Pre-Audit Animal Welfare Emergency Package',
+          desc: 'Director Choi rushes in waving the audit binder. "Director, our Bird Rights score is way too close to the firing line! Issue an immediate humane sanctuary pledge before the grace window expires!"',
+          approve: { label: 'Declare outer-park sanctuary & humane patrol pledge', news: '[Term 2 Triage] Humane pigeon sanctuary pledge calms auditors — Bird Rights surging!' },
+          reject: { label: 'Run low-cost eco-awareness drive to save cash', news: 'Modest humane campaign rolls out; auditors keep a close eye on the next few days.' }
+        },
+        '2기수습-02': {
+          title: '[Term 2 Triage] Emergency Supplemental Fund & Civic Sponsors',
+          desc: 'Mayor Kang taps your ledger. "Term 1 drained the vaults—you\'re starting Term 2 on fumes. Want to bring in corporate hygiene sponsors or trim overhead before the checks bounce?"',
+          approve: { label: 'Sign downtown corporate clean-sky sponsorship', news: '[Term 2 Triage] Local corporate hygiene fund signed! Fresh cash stabilizes OPA vaults.' },
+          reject: { label: 'Slash duplicate contracts & office travel perks', news: 'OPA trims internal overhead — taxpayers applaud a disciplined Term 2 kickoff.' }
+        },
+        '2기수습-03': {
+          title: '[Term 2 Triage] Term 2 Kickoff Citizen Town Hall Blitz',
+          desc: 'Voters are bruised from Term 1\'s whirlwind policies and approval is dangerously thin. Hosting an open plaza town hall with merchants, families, and seniors could turn the tide fast.',
+          approve: { label: 'Host 6-hour open town hall & fix quick complaints', news: '[Term 2 Triage] Marathon plaza town hall wins back angry voters across every district!' },
+          reject: { label: 'Publish candid open letter & Term 2 roadmap', news: 'Transparent Term 2 roadmap cools public frustration and steadies approval.' }
+        },
+        '2기수습-04': {
+          title: '[Term 2 Triage] Cool Overheated Stats via Council Power-Share',
+          desc: 'One or more of your Term 1 stats climbed dangerously close to the 100 ceiling, sparking City Council pushback and side effects. Spreading credit and trimming excess now prevents a sudden blowout.',
+          approve: { label: 'Share surplus funds & spotlight with City Council', news: '[Term 2 Triage] "Credit belongs to the whole city" — Council jealousy and hoarding alarms cool off.' },
+          reject: { label: 'Scale back sanctuary hype & refocus on upkeep', news: 'Overheated Pigeon Mecca buzz eases as OPA pivots back to steady municipal upkeep.' }
+        },
+        '2기수습-05': {
+          title: '[Term 2 Triage] Heatwave Preemptive Midnight Steam Sweep',
+          desc: 'Chief Park wipes sweat off his brow. "Heatwave breeding is doubling flocks overnight! If we\'re hitting Cleanliness 85, we need a midnight steam-truck blitz before downtown gets buried!"',
+          approve: { label: 'Deploy midnight high-pressure steam sweep', news: '[Term 2 Triage] Dawn steam blitz leaves downtown plazas gleaming ahead of the heatwave!' },
+          reject: { label: 'Use eco cooling-mist sprayers for gentler wash', news: 'Downtown cooling mist refreshes commuters while lifting cleanliness without ruffling feathers.' }
         }
       };
 
@@ -6232,7 +6560,12 @@
           '익명 협박장-05': 'RANSOM-NOTE #05',
           '계층민원-상인': 'PETITION · MERCHANTS',
           '계층민원-주거': 'PETITION · FAMILIES',
-          '계층민원-노년': 'PETITION · SENIORS'
+          '계층민원-노년': 'PETITION · SENIORS',
+          '2기수습-01': 'T2-TRIAGE #01',
+          '2기수습-02': 'T2-TRIAGE #02',
+          '2기수습-03': 'T2-TRIAGE #03',
+          '2기수습-04': 'T2-TRIAGE #04',
+          '2기수습-05': 'T2-TRIAGE #05'
         };
         if (mapExact[docNo]) return mapExact[docNo];
         if (docNo.startsWith('조례심사-')) {
@@ -6450,6 +6783,10 @@
         term2Mission: null, // 'austerity' | 'animal_audit' | 'heatwave' | null
         selectedTerm2Mission: null,
         animalAuditWarned: false,
+        animalAuditGraceUntil: 0,
+        term2TriageUsed: {},
+        term2TriageCount: 0,
+        term2BriefingData: null,
         chronicle: [],
         lastNews: '',
         lastNewsEn: '',
@@ -6526,6 +6863,9 @@
             shownRandomDocNos: { ...state.shownRandomDocNos },
             term2Mission: state.term2Mission,
             animalAuditWarned: !!state.animalAuditWarned,
+            animalAuditGraceUntil: state.animalAuditGraceUntil || 0,
+            term2TriageUsed: { ...state.term2TriageUsed },
+            term2TriageCount: state.term2TriageCount || 0,
             chronicle: state.chronicle.slice(-80),
             lastNews: state.lastNews || '',
             lastNewsEn: state.lastNewsEn || '',
@@ -6693,6 +7033,18 @@
             };
           }
           return base;
+        }
+
+        // P1.5: Term 2 Opening Emergency Triage Memos (DAY 32~34, max 2, prioritize urgent stabilization)
+        if (state.term === 2 && state.day >= 32 && state.day <= 34 && state.term2TriageCount < 2) {
+          const triageCard = TERM2_TRIAGE_EVENTS.find(
+            tc => !state.term2TriageUsed[tc.id] && tc.check(state.stats, state)
+          );
+          if (triageCard) {
+            state.term2TriageUsed[triageCard.id] = true;
+            state.term2TriageCount += 1;
+            return triageCard;
+          }
         }
 
         // P2: Expired Ordinance Review Card (mandatory decision once lock-in expires)
@@ -6928,7 +7280,12 @@
         codexList: document.getElementById('codex-list'),
         btnCloseCodex: document.getElementById('btn-close-codex'),
         btnCloseCodex2: document.getElementById('btn-close-codex-2'),
-        btnResetSave: document.getElementById('btn-reset-save')
+        btnResetSave: document.getElementById('btn-reset-save'),
+        term2BriefingModal: document.getElementById('term2-briefing-modal'),
+        term2BriefingTitle: document.getElementById('term2-briefing-title'),
+        term2BriefingBody: document.getElementById('term2-briefing-body'),
+        btnCloseBriefingX: document.getElementById('btn-close-briefing-x'),
+        btnConfirmBriefing: document.getElementById('btn-confirm-briefing')
       };
 
       const metricEls = {};
@@ -7201,6 +7558,10 @@
         setAttr('proposal-card', 'aria-label', '결재 기안서', 'Policy memo card');
         setAttr('term2-mission-picker', 'aria-label', '2기 특별 임무 선택', 'Select Term 2 special mission');
         setAttr('btn-close-codex', 'aria-label', '도감 닫기', 'Close codex');
+        setTxt('term2-briefing-title', '2기 취임 긴급 인수인계 브리핑', 'Term 2 Inauguration & Urgent Briefing');
+        setTxt('btn-close-briefing-x', '닫기', 'Close');
+        setAttr('btn-close-briefing-x', 'aria-label', '브리핑 닫기', 'Close briefing');
+        setTxt('btn-confirm-briefing', '긴급 조건 확인 · 2기 첫 결재 시작', 'Got It · Start Term 2 (DAY 31)');
         setTxt('stamp-main', '승인', 'APPROVED');
         setTxt('stamp-sub', `DAY ${state.day} · 구구국장`, `DAY ${state.day} · DIRECTOR`);
         resetResetBtnState();
@@ -7226,6 +7587,9 @@
         }
         if (els.codexModal.classList.contains('open')) {
           renderCodex();
+        }
+        if (els.term2BriefingModal.classList.contains('open') && state.term2BriefingData) {
+          renderTerm2Briefing();
         }
       }
 
@@ -7269,15 +7633,38 @@
           els.term2MissionBar.innerHTML = '';
           return;
         }
+        const isAuditGrace =
+          spec.id === 'animal_audit' &&
+          state.day <= (state.animalAuditGraceUntil || 0) &&
+          state.stats.animal < 55;
         const isAuditAlert = spec.id === 'animal_audit' && state.animalAuditWarned;
+        const isAuditCheckDay =
+          spec.id === 'animal_audit' &&
+          !isAuditAlert &&
+          !isAuditGrace &&
+          state.stats.animal < 55;
         els.term2MissionBar.style.display = 'flex';
-        els.term2MissionBar.className = 'term2-mission-bar' + (isAuditAlert ? ' is-alert' : '');
-        const ruleText = isAuditAlert
-          ? t(
-              '⚠ 동물권 55 미만 경고 발령! 이번 결재에서 55↑ 미회복 시 즉시 파면',
-              '⚠ Bird Rights under 55! Recover to 55+ this turn or face immediate firing'
-            )
-          : spec.shortRule;
+        els.term2MissionBar.className =
+          'term2-mission-bar' +
+          (isAuditAlert ? ' is-alert' : (isAuditGrace || isAuditCheckDay ? ' is-grace' : ''));
+        let ruleText = spec.shortRule;
+        if (isAuditAlert) {
+          ruleText = t(
+            `⚠ 동물권 ${state.stats.animal}(55 미만) 경고 발령! 이번 결재에서 55↑ 미회복 시 즉시 파면`,
+            `⚠ Bird Rights ${state.stats.animal} (<55) WARNING! Hit 55+ this turn or get fired`
+          );
+        } else if (isAuditGrace) {
+          const graceLeft = Math.max(1, (state.animalAuditGraceUntil || 33) - state.day + 1);
+          ruleText = t(
+            `⏳ 감사 유예 ${graceLeft}턴 남음 · DAY 34 전까지 동물권 55↑ 필요 (현재 ${state.stats.animal})`,
+            `⏳ Audit Grace: ${graceLeft} turn(s) left · Reach Bird Rights 55+ before DAY 34 (Now ${state.stats.animal})`
+          );
+        } else if (isAuditCheckDay) {
+          ruleText = t(
+            `⚡ 감사 유예 종료! 오늘 결재 후 동물권 55 미만 시 경고 발령 (현재 ${state.stats.animal})`,
+            `⚡ Grace ended! Ending today under Bird Rights 55 triggers firing warning (Now ${state.stats.animal})`
+          );
+        }
         els.term2MissionBar.innerHTML = `
           <strong>★ ${t('2기 특별 임무', 'Term 2 Mission')} · ${escapeHtml(spec.name)}</strong>
           <span>${escapeHtml(ruleText)}</span>
@@ -7717,6 +8104,10 @@
           els.docStoryNote.style.display = 'block';
           els.docStoryNote.classList.add('type-wildcard');
           els.docStoryNote.textContent = t('⚡ 지표 극단 상황 · 긴급 돌발 안건', '⚡ Extreme Stat Crisis · Wildcard Memo');
+        } else if (card.category === 'triage') {
+          els.docStoryNote.style.display = 'block';
+          els.docStoryNote.classList.add('type-triage');
+          els.docStoryNote.textContent = t('🚑 2기 초반 긴급 수습 안건 · 위험 지표 회복 기회', '🚑 Term 2 Opening Triage · Emergency Recovery Memo');
         } else if (card.category === 'trust') {
           els.docStoryNote.style.display = 'block';
           els.docStoryNote.classList.add('type-trust');
@@ -7844,6 +8235,10 @@
         state.term2Mission = null;
         state.selectedTerm2Mission = null;
         state.animalAuditWarned = false;
+        state.animalAuditGraceUntil = 0;
+        state.term2TriageUsed = {};
+        state.term2TriageCount = 0;
+        state.term2BriefingData = null;
         state.chronicle = [];
         state.lastResult = null;
         state.randomPool = buildPrioritizedRandomPool();
@@ -7904,6 +8299,10 @@
         state.term2Mission = saved.term2Mission || null;
         state.selectedTerm2Mission = state.term2Mission;
         state.animalAuditWarned = !!saved.animalAuditWarned;
+        state.animalAuditGraceUntil = typeof saved.animalAuditGraceUntil === 'number' ? saved.animalAuditGraceUntil : 0;
+        state.term2TriageUsed = { ...(saved.term2TriageUsed || {}) };
+        state.term2TriageCount = typeof saved.term2TriageCount === 'number' ? saved.term2TriageCount : 0;
+        state.term2BriefingData = null;
         state.chronicle = Array.isArray(saved.chronicle) ? saved.chronicle.slice() : [];
         state.lastResult = null;
 
@@ -7941,6 +8340,48 @@
         SoundFX.playPaperFlip();
       }
 
+      function getMissionPreviewStatus(missionId) {
+        const s = state.stats;
+        if (missionId === 'austerity') {
+          const cur = s.budget;
+          if (cur > 40) {
+            return {
+              warn: true,
+              text: t(`현재 예산 ${cur} → 40으로 삭감 시작`, `Budget ${cur} → Cut to 40 at start`)
+            };
+          }
+          return {
+            warn: false,
+            text: t(`현재 예산 ${cur} → 40 긴급 편성 출발`, `Budget ${cur} → Boosted to 40 at start`)
+          };
+        }
+        if (missionId === 'animal_audit') {
+          const clamped = Math.max(25, Math.min(75, s.animal));
+          if (clamped < 55) {
+            return {
+              warn: true,
+              text: t(
+                `동물권 ${s.animal}${clamped !== s.animal ? `→${clamped}` : ''} · 3턴 유예 (DAY 34 전 55↑ 필요)`,
+                `Birds ${s.animal}${clamped !== s.animal ? `→${clamped}` : ''} · 3-turn grace (55+ by DAY 34)`
+              )
+            };
+          }
+          return {
+            warn: false,
+            text: t(`현재 동물권 ${s.animal} · 감사 기준 충족 출발`, `Birds ${s.animal} · Starting above 55 threshold`)
+          };
+        }
+        // heatwave
+        const gap = Math.max(0, 85 - Math.max(25, Math.min(75, s.clean)));
+        return {
+          warn: gap > 10,
+          text: t(
+            `현재 청결 ${s.clean} · 목표 85 (+${gap} 필요 · 번식 2배)`,
+            `Clean ${s.clean} · Goal 85 (+${gap} needed · 2× breeding)`
+          )
+        };
+      }
+
       function renderTerm2MissionPicker() {
         if (!state.selectedTerm2Mission) {
           const randIdx = Math.floor(Math.random() * TERM2_MISSIONS.length);
@@ -7949,6 +8390,7 @@
         els.term2MissionPicker.innerHTML = TERM2_MISSIONS.map(rawM => {
           const m = getMissionText(rawM);
           const isSel = state.selectedTerm2Mission === m.id;
+          const preview = getMissionPreviewStatus(m.id);
           return `
             <button type="button" class="term2-mission-opt${isSel ? ' selected' : ''}" data-mission-id="${m.id}">
               <span class="term2-mission-opt-title">
@@ -7956,6 +8398,7 @@
                 <span>${isSel ? t('✓ 선택', '✓ Active') : escapeHtml(m.badge)}</span>
               </span>
               <span class="term2-mission-opt-desc">${escapeHtml(m.shortRule)}</span>
+              <span class="term2-mission-opt-status${preview.warn ? ' is-warn' : ''}">${escapeHtml(preview.text)}</span>
             </button>
           `;
         }).join('');
@@ -7968,22 +8411,217 @@
         });
       }
 
+      function syncFactionsToPublicTarget(targetPublic) {
+        const curAvg = Math.round(
+          (state.factions.merchant + state.factions.resident + state.factions.senior) / 3
+        );
+        const shift = targetPublic - curAvg;
+        if (!shift) return;
+        FACTION_KEYS.forEach(fk => {
+          state.factions[fk] = Math.max(15, Math.min(85, state.factions[fk] + shift));
+        });
+        const newAvg = Math.round(
+          (state.factions.merchant + state.factions.resident + state.factions.senior) / 3
+        );
+        const rem = targetPublic - newAvg;
+        if (rem !== 0) {
+          state.factions.resident = Math.max(15, Math.min(85, state.factions.resident + rem * 3));
+        }
+        state.stats.public = targetPublic;
+      }
+
+      function renderTerm2Briefing() {
+        const data = state.term2BriefingData;
+        if (!data) return;
+        const rawSpec = getTerm2MissionSpec(data.missionId) || TERM2_MISSIONS[0];
+        const m = getMissionText(rawSpec);
+        const en = isEn();
+        const metricLabels = en
+          ? { clean: 'Cleanliness', budget: 'Budget', public: 'Approval', animal: 'Bird Rights' }
+          : { clean: '청결도', budget: '예산', public: '지지율', animal: '동물권' };
+
+        const clampCardsHtml = METRIC_KEYS.map(k => {
+          const before = data.beforeStats[k];
+          const after = data.afterStats[k];
+          const adjusted = before !== after;
+          const note = adjusted
+            ? (k === 'budget' && data.missionId === 'austerity'
+                ? t('긴축 고정', 'Austerity')
+                : (after > before ? t('안전 보정 ↑', 'Soft Floor ↑') : t('과열 진정 ↓', 'Soft Cap ↓')))
+            : t('유지', 'Kept');
+          return `
+            <div class="briefing-clamp-chip${adjusted ? ' is-adjusted' : ''}">
+              <span><strong>${metricLabels[k]}</strong> · ${note}</span>
+              <span class="briefing-clamp-vals">${adjusted ? `${before} → ${after}` : `${after}`}</span>
+            </div>
+          `;
+        }).join('');
+
+        const checks = [];
+        // 1. Primary mission urgent requirement
+        if (data.missionId === 'animal_audit') {
+          if (data.afterStats.animal < 55) {
+            checks.push({
+              tone: 'is-urgent',
+              icon: '⏳',
+              title: t(
+                `동물권 55↑ 달성 필요 (현재 ${data.afterStats.animal} · 초반 3턴 유예)`,
+                `Reach Bird Rights 55+ (Now ${data.afterStats.animal} · 3-Turn Grace)`
+              ),
+              desc: t(
+                'DAY 31~33은 감사 파면 유예 기간이며, 초반에 [동물권 긴급 수습 안건]이 우선 배정됩니다. DAY 34 전까지 55 이상으로 끌어올리세요!',
+                'DAY 31–33 are audit grace days, and an emergency Bird Rights recovery memo will be prioritized early. Lift Bird Rights to 55+ before DAY 34!'
+              )
+            });
+          } else {
+            checks.push({
+              tone: 'is-good',
+              icon: '✅',
+              title: t(
+                `동물권 감사 기준 충족 출발 (현재 ${data.afterStats.animal} / 기준 55)`,
+                `Starting Above Audit Threshold (Now ${data.afterStats.animal} / Min 55)`
+              ),
+              desc: t(
+                '2기 중 동물권이 55 아래로 떨어지면 파면 경고가 발령되니 55 이상을 유지하세요.',
+                'Keep Bird Rights at 55+ throughout Term 2 to avoid triggering an audit firing warning.'
+              )
+            });
+          }
+        } else if (data.missionId === 'austerity') {
+          checks.push({
+            tone: 'is-urgent',
+            icon: '💰',
+            title: t('긴축 재정: 예산 40 출발 · 증감 폭 1.5배', 'Austerity: Start at Budget 40 · 1.5× Budget Swings'),
+            desc: t(
+              '예산 변동이 1.5배 커져 금방 바닥나거나(0) 과잉 적립(100)될 수 있습니다. 초반 추경 수습 안건을 적극 활용하세요.',
+              'Every budget gain & loss is amplified 1.5×. Watch both 0 (Bankruptcy) and 100 (Hoarding) closely.'
+            )
+          });
+        } else if (data.missionId === 'heatwave') {
+          checks.push({
+            tone: 'is-urgent',
+            icon: '☀️',
+            title: t(`폭염 경보: DAY 60까지 청결도 ${data.cleanTarget}↑ · 번식 압박 2배`, `Heatwave: Hit Cleanliness ${data.cleanTarget}+ by DAY 60 · 2× Breeding`),
+            desc: t(
+              '주기적 비둘기 자연 번식 페널티가 2배로 강화됩니다. 초반 폭염 스팀 방역 안건으로 청결도를 먼저 확보하세요.',
+              'Periodic pigeon breeding drops Cleanliness twice as fast. Use early steam-sweep triage memos to build a cushion.'
+            )
+          });
+        }
+
+        // 2. Final Term 2 clean target (if not already heatwave)
+        if (data.missionId !== 'heatwave') {
+          checks.push({
+            tone: '',
+            icon: '🎯',
+            title: t(`2기 최종 승리 목표: DAY 60 청결도 ${data.cleanTarget} 이상`, `Term 2 Victory Goal: Cleanliness ${data.cleanTarget}+ on DAY 60`),
+            desc: t(
+              `현재 청결도 ${data.afterStats.clean}에서 시작합니다. 4대 지표 중 하나라도 0 또는 100에 닿으면 즉시 파면됩니다.`,
+              `Starting from Cleanliness ${data.afterStats.clean}. Hitting 0 or 100 on any metric still ends your term immediately.`
+            )
+          });
+        }
+
+        // 3. Early triage guarantee notice if any stat is close to edges or mission needs rescue
+        const riskLabels = [];
+        if (data.afterStats.budget <= 32 || (data.missionId === 'austerity' && data.afterStats.budget <= 40)) {
+          riskLabels.push(t(`예산 ${data.afterStats.budget}`, `Budget ${data.afterStats.budget}`));
+        }
+        if (data.afterStats.public <= 32) {
+          riskLabels.push(t(`지지율 ${data.afterStats.public}`, `Approval ${data.afterStats.public}`));
+        }
+        if (data.afterStats.animal <= 32 || (data.missionId === 'animal_audit' && data.afterStats.animal < 55)) {
+          riskLabels.push(t(`동물권 ${data.afterStats.animal}`, `Bird Rights ${data.afterStats.animal}`));
+        }
+        if (data.afterStats.budget >= 72 || data.afterStats.public >= 72 || data.afterStats.animal >= 72) {
+          riskLabels.push(t('과열 지표(72+)', 'Overheated Stat (72+)'));
+        }
+        if (riskLabels.length || data.missionId === 'heatwave') {
+          checks.push({
+            tone: 'is-good',
+            icon: '🚑',
+            title: t('DAY 32~34 전용 긴급 수습 안건 우선 배치 활성화', 'DAY 32–34 Emergency Triage Memos Armed'),
+            desc: t(
+              riskLabels.length
+                ? `주의 지표(${riskLabels.join(', ')})를 바로 수습할 수 있도록 초반 2~3턴에 전용 회복 안건이 우선 등장합니다.`
+                : '폭염 대응 선제 방역 안건이 2기 초반에 우선 배정되어 안정적인 출발을 돕습니다.',
+              riskLabels.length
+                ? `Dedicated recovery memos for your watch metrics (${riskLabels.join(', ')}) will be prioritized on DAY 32–34.`
+                : 'A preemptive Heatwave recovery memo will be prioritized early in Term 2 so you can stabilize cleanly.'
+            )
+          });
+        }
+
+        const anyAdjusted = METRIC_KEYS.some(k => data.beforeStats[k] !== data.afterStats[k]);
+        els.term2BriefingBody.innerHTML = `
+          <div class="briefing-banner">
+            <div class="briefing-banner-tag">★ ${t('2기 특별 임무 발령 · DAY 31~60', 'TERM 2 SPECIAL MISSION · DAY 31–60')}</div>
+            <div class="briefing-banner-title">${escapeHtml(m.name)} (${escapeHtml(m.badge)})</div>
+            <div class="briefing-banner-desc">${escapeHtml(m.desc)}</div>
+          </div>
+
+          <div class="briefing-section">
+            <div class="briefing-sec-title">
+              <span>${t('1기 → 2기 지표 인수인계 (위험 수치 25~75 완충)', 'Term 1 → Term 2 Handover (25–75 Safety Buffer)')}</span>
+              <span>${anyAdjusted ? t('보정 적용됨', 'Buffered') : t('안전 구간 유지', 'All Safe')}</span>
+            </div>
+            <div class="briefing-clamp-grid">${clampCardsHtml}</div>
+          </div>
+
+          <div class="briefing-section">
+            <div class="briefing-sec-title">
+              <span>${t('지금 당장 챙겨야 할 2기 긴급 조건', 'Urgent Term 2 Checklist')}</span>
+            </div>
+            <ul class="briefing-checklist">
+              ${checks.map(ch => `
+                <li class="briefing-check-item ${ch.tone}">
+                  <span class="briefing-check-icon">${ch.icon}</span>
+                  <div class="briefing-check-body">
+                    <strong>${escapeHtml(ch.title)}</strong>
+                    <span>${escapeHtml(ch.desc)}</span>
+                  </div>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+        `;
+      }
+
+      function openTerm2Briefing() {
+        renderTerm2Briefing();
+        els.term2BriefingModal.classList.add('open');
+      }
+
+      function closeTerm2Briefing() {
+        els.term2BriefingModal.classList.remove('open');
+      }
+
       function startTerm2() {
         const chosenId = state.selectedTerm2Mission || TERM2_MISSIONS[Math.floor(Math.random() * TERM2_MISSIONS.length)].id;
         const mission = getTerm2MissionSpec(chosenId) || TERM2_MISSIONS[0];
         const missionEn = EN_MISSIONS[mission.id] || mission;
+        const beforeStats = { ...state.stats };
+
         state.term = 2;
         state.day = 31;
         state.term2Mission = mission.id;
         state.animalAuditWarned = false;
+        state.animalAuditGraceUntil = mission.id === 'animal_audit' ? 33 : 0;
+        state.term2TriageUsed = {};
+        state.term2TriageCount = 0;
         state.isResolving = false;
         state.lastResult = null;
 
-        // Apply mission opening aftermath rules
-        if (mission.id === 'austerity') {
-          state.stats.budget = 40;
-        } else if (mission.id === 'animal_audit' && state.stats.animal < 55) {
-          state.animalAuditWarned = true;
+        // Soft-clamp extreme Term 1 stats into safe buffer [25..75] so Term 2 never instant-kills on Turn 1
+        METRIC_KEYS.forEach(k => {
+          if (k === 'budget' && mission.id === 'austerity') {
+            state.stats.budget = 40;
+          } else {
+            state.stats[k] = Math.max(25, Math.min(75, state.stats[k]));
+          }
+        });
+        if (state.stats.public !== beforeStats.public) {
+          syncFactionsToPublicTarget(state.stats.public);
         }
 
         // Allow extreme wildcards, trust & faction protest events to re-arm freshly for Term 2 drama
@@ -8016,18 +8654,28 @@
           `Term 2 Special Mission [${missionEn.name}] (${missionEn.shortRule})`
         );
 
+        const goal = getCleanTarget();
+        state.term2BriefingData = {
+          missionId: mission.id,
+          beforeStats,
+          afterStats: { ...state.stats },
+          cleanTarget: goal,
+          graceUntil: state.animalAuditGraceUntil
+        };
+
         state.currentCard = pickNextCard();
         showScreen('game');
+        resetWindowScroll();
         renderTerm2MissionBar();
         renderMetrics(null);
         renderOrdinanceStrip();
         renderCard(state.currentCard, true);
-        const goal = getCleanTarget();
         setNewsTicker(
           `연봉 5억 2기 재계약 체결! 특별 임무 [${mission.name}] · 목표 청결도 ${goal} 돌파 개막!`,
           `$500K Term 2 Signed! Special Mission [${missionEn.name}] · Chase Cleanliness ${goal}+!`
         );
         saveActiveRun();
+        openTerm2Briefing();
         SoundFX.playOrdinanceChime();
       }
 
@@ -8432,10 +9080,13 @@
             return;
           }
 
-          // Term 2 Special Mission: Animal Rights Audit check (<55 warning -> next turn dismissal)
+          // Term 2 Special Mission: Animal Rights Audit check (DAY 31~33 grace -> DAY 34+ warning -> next turn dismissal)
           let auditWarnTriggered = false;
+          const inAuditGrace = state.day <= (state.animalAuditGraceUntil || 0);
           if (state.term === 2 && state.term2Mission === 'animal_audit') {
-            if (state.stats.animal < 55) {
+            if (inAuditGrace) {
+              state.animalAuditWarned = false;
+            } else if (state.stats.animal < 55) {
               if (wasAnimalAuditWarned) {
                 finishGame('animal_zero', state.day, 'animal_audit_fail');
                 return;
@@ -8470,9 +9121,12 @@
             return;
           }
 
-          // Re-check Animal Rights Audit after daily ordinances tick
+          // Re-check Animal Rights Audit after daily ordinances tick (skip while inside grace window or on DAY 34 entry)
+          const graceEndsDay = state.animalAuditGraceUntil || 0;
           if (state.term === 2 && state.term2Mission === 'animal_audit') {
-            if (state.stats.animal < 55) {
+            if (state.day <= graceEndsDay + 1) {
+              if (state.day <= graceEndsDay) state.animalAuditWarned = false;
+            } else if (state.stats.animal < 55) {
               if (!state.animalAuditWarned) {
                 state.animalAuditWarned = true;
                 auditWarnTriggered = true;
@@ -8936,6 +9590,12 @@
         if (e.target === els.codexModal) closeCodex();
       });
 
+      els.btnCloseBriefingX.addEventListener('click', closeTerm2Briefing);
+      els.btnConfirmBriefing.addEventListener('click', closeTerm2Briefing);
+      els.term2BriefingModal.addEventListener('click', e => {
+        if (e.target === els.term2BriefingModal) closeTerm2Briefing();
+      });
+
       // Inline two-step reset confirmation (no window.confirm)
       els.btnResetSave.addEventListener('click', () => {
         if (!els.btnResetSave.classList.contains('confirming')) {
@@ -8977,6 +9637,13 @@
 
       // Keyboard controls for desktop
       document.addEventListener('keydown', e => {
+        if (els.term2BriefingModal.classList.contains('open')) {
+          if (e.key === 'Escape' || e.key === 'Enter') {
+            e.preventDefault();
+            closeTerm2Briefing();
+          }
+          return;
+        }
         if (els.codexModal.classList.contains('open')) {
           if (e.key === 'Escape') closeCodex();
           return;
