@@ -910,6 +910,50 @@
       margin-top: 1px;
     }
 
+    /* Causal Callback Badge (chain follow-up / style trigger) */
+    .callback-badge {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      max-width: 100%;
+      padding: 3px 9px;
+      border: 1.5px solid #C62828;
+      border-radius: 3px;
+      background: #FFF0EC;
+      color: #A31F1A;
+      font-size: 10.5px;
+      font-weight: 900;
+      line-height: 1.3;
+      letter-spacing: 0.01em;
+      transform: rotate(-0.7deg);
+      box-shadow: 1.5px 1.5px 0 rgba(198, 40, 40, 0.22);
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      pointer-events: none;
+    }
+    .callback-badge.tone-reject {
+      border-color: #D97706;
+      background: #FFF6E5;
+      color: #9A4A00;
+      box-shadow: 1.5px 1.5px 0 rgba(217, 119, 6, 0.24);
+    }
+    .callback-badge.tone-finale {
+      border-color: #A31F1A;
+      background: #FFE3DC;
+      color: #8A1410;
+      transform: rotate(0.6deg);
+      box-shadow: 1.5px 1.5px 0 rgba(163, 31, 26, 0.28);
+    }
+    .callback-badge.tone-style {
+      border-color: #C2410C;
+      background: #FFF1DF;
+      color: #9A3412;
+      box-shadow: 1.5px 1.5px 0 rgba(194, 65, 12, 0.24);
+    }
+    .proposal-card.has-callback {
+      gap: 8px;
+    }
+
     .approval-box {
       display: grid;
       grid-template-columns: repeat(3, 34px);
@@ -1739,6 +1783,27 @@
       .news-text { font-size: 12px; line-height: 1.3; }
       .decision-bar { padding: 6px 12px calc(8px + env(safe-area-inset-bottom, 0px)); gap: 8px; }
       .decision-btn { min-height: 56px; }
+
+      /* 연쇄 콜백 배지 카드: 짧은 화면에서도 결재 버튼까지 한 화면에 들어오도록 압축 */
+      .proposal-card.has-callback {
+        gap: 5px;
+        padding-top: 9px;
+        padding-bottom: 9px;
+      }
+      .proposal-card.has-callback .callback-badge {
+        padding: 2px 7px;
+        font-size: 10px;
+        line-height: 1.25;
+        display: -webkit-box !important;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        transform: none;
+      }
+      .proposal-card.has-callback #doc-story-note { display: none !important; }
+      .proposal-card.has-callback .doc-top { padding-bottom: 5px; }
+      .proposal-card.has-callback .author-row { padding: 3px 0 2px; }
+      .proposal-card.has-callback .author-avatar { width: 42px; height: 42px; }
     }
 
     @media (max-height: 650px) {
@@ -1844,6 +1909,7 @@
     .doc-story-note.type-review { color: var(--good); }
     .doc-story-note.type-wildcard { color: #9C4221; }
     .doc-story-note.type-trust { color: #6B3FA0; }
+    .doc-story-note.type-style { color: #9A3412; }
 
     .author-head-line {
       display: flex;
@@ -2404,6 +2470,48 @@
     .chronicle-tag.tag-ord { color: #1F7A4C; }
     .chronicle-tag.tag-event { color: #2B5B84; }
     .chronicle-tag.tag-syn { color: #8A5A00; }
+
+    /* ==================== CHOICE CHAIN SUMMARY (RESULT) ==================== */
+    .chain-box {
+      margin-top: 12px;
+      border-top: 2px solid #B3261E;
+      padding-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .chain-title { color: #8A1410; }
+    .chain-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .chain-item {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      font-size: 11.5px;
+      line-height: 1.4;
+      color: var(--ink);
+      padding: 3px 0;
+      border-bottom: 1px dotted rgba(31, 42, 68, 0.16);
+      word-break: keep-all;
+    }
+    .chain-item:last-child { border-bottom: none; }
+    .chain-item-badge {
+      font-weight: 900;
+      color: #A31F1A;
+    }
+    .chain-item-badge.tone-reject { color: #9A4A00; }
+    .chain-item-badge.tone-style { color: #9A3412; }
+    .chain-item-title {
+      font-size: 11px;
+      padding-left: 12px;
+      color: var(--ink);
+    }
 
     /* ==================== PHYSICAL MAIL & INTEL DOCUMENT THEMES ==================== */
     .card-deco {
@@ -2967,6 +3075,8 @@
               <span id="stamp-sub" class="stamp-sub">구구국장</span>
             </div>
 
+            <div id="callback-badge" class="callback-badge" style="display:none;"></div>
+
             <div class="doc-top">
               <div class="doc-meta-col">
                 <span id="doc-dept" class="doc-dept">메트로폴리스 C · 비둘기대책국 기안서</span>
@@ -3077,6 +3187,14 @@
               <span id="t-chronicle-sub" class="chronicle-sub">주요 행정 결재 기록</span>
             </div>
             <ul id="chronicle-list" class="chronicle-list"></ul>
+          </div>
+
+          <div id="chain-box" class="chain-box" style="display:none;">
+            <div class="chronicle-header">
+              <h3 id="chain-title" class="chronicle-title chain-title">📎 내가 만든 사건 연쇄</h3>
+              <span id="chain-sub" class="chronicle-sub">Your Choice Chains</span>
+            </div>
+            <ul id="chain-list" class="chain-list"></ul>
           </div>
         </article>
 
@@ -4237,28 +4355,33 @@
           reject: { flag: 'guguking_mascot', followUpId: 'fu_guguking_canteen', delay: 4 }
         },
         '제2026-034호': {
-          approve: { flag: 'mecha_deployed', followUpId: 'fu_mecha_awake', delay: 4 }
+          approve: { flag: 'mecha_deployed', followUpId: 'fu_mecha_awake', delay: 4 },
+          reject: { followUpId: 'fu_rej_broom_strike', delay: 4 }
         },
         '제2026-023호': {
           approve: { flag: 'hawk_hired', followUpId: 'fu_hawk_chicken', delay: 5, trustDelta: { choi: -12 } }
         },
         '제2026-005호': {
-          approve: { flag: 'mint_active', followUpId: 'fu_mint_challenge', delay: 4 }
+          approve: { flag: 'mint_active', followUpId: 'fu_mint_challenge', delay: 4 },
+          reject: { followUpId: 'fu_rej_mint_pots', delay: 4 }
         },
         '제2026-021호': {
           approve: { flag: 'fake_eggs', followUpId: 'fu_fake_egg_art', delay: 5 }
         },
         '제2026-036호': {
-          approve: { flag: 'resort_built', followUpId: 'fu_resort_speculation', delay: 5 }
+          approve: { flag: 'resort_built', followUpId: 'fu_resort_speculation', delay: 5 },
+          reject: { followUpId: 'fu_rej_tent_village', delay: 5 }
         },
         '제2026-002호': {
-          approve: { flag: 'golden_statue', followUpId: 'fu_scarecrow_theft', delay: 4 }
+          approve: { flag: 'golden_statue', followUpId: 'fu_scarecrow_theft', delay: 4 },
+          reject: { followUpId: 'fu_rej_mayor_sulking', delay: 4 }
         },
         '제2026-032호': {
           approve: { flag: 'compost_funded', followUpId: 'fu_compost_export', delay: 5 }
         },
         '제2026-010호': {
-          approve: { flag: 'vlog_viral', followUpId: 'fu_vlog_meme', delay: 4 }
+          approve: { flag: 'vlog_viral', followUpId: 'fu_vlog_meme', delay: 4 },
+          reject: { followUpId: 'fu_rej_overtime_meme', delay: 4 }
         }
       };
 
@@ -4274,12 +4397,18 @@
           approve: {
             label: '명예직 박탈 및 즉각 격리 이송',
             effects: { clean: 14, budget: -6, public: 10, animal: -10 },
-            news: '구구킹 명예직 전격 해임! 시청 직원들 "이제야 돈가스 편히 먹는다"'
+            news: '구구킹 명예직 전격 해임! 시청 직원들 "이제야 돈가스 편히 먹는다"',
+            followUpId: 'fu_guguking_transfer',
+            delay: 3,
+            act: 3
           },
           reject: {
             label: '구구킹 전용 특별 식판 배정',
             effects: { clean: -8, budget: -6, public: -6, animal: 14 },
-            news: '시청 구내식당 "구구킹 지정석" 화제... 전 세계 유튜브 조회수 500만 돌파'
+            news: '시청 구내식당 "구구킹 지정석" 화제... 전 세계 유튜브 조회수 500만 돌파',
+            followUpId: 'fu_guguking_course',
+            delay: 3,
+            act: 3
           }
         },
         fu_guguking_fans: {
@@ -4292,12 +4421,18 @@
           approve: {
             label: '원거리 생태 보호구역 공개 방사',
             effects: { clean: -4, budget: -6, public: 8, animal: 16 },
-            news: '구구킹 먼 산으로 감동의 눈물 방사... 시민·동물권 모두 훈훈한 박수'
+            news: '구구킹 먼 산으로 감동의 눈물 방사... 시민·동물권 모두 훈훈한 박수',
+            followUpId: 'fu_guguking_tv',
+            delay: 3,
+            act: 3
           },
           reject: {
             label: '도심 재침입 우려, 보호소 무기한 격리',
             effects: { clean: 10, budget: -4, public: -4, animal: -12 },
-            news: '구구킹 석방 불허에 팬클럽 "구구 인권 침해" 시청 앞 릴레이 시위'
+            news: '구구킹 석방 불허에 팬클럽 "구구 인권 침해" 시청 앞 릴레이 시위',
+            followUpId: 'fu_guguking_sit_in',
+            delay: 3,
+            act: 3
           }
         },
         fu_mecha_awake: {
@@ -4308,14 +4443,20 @@
           title: '로봇 "메카-구구" AI 자아 각성... 진짜 비둘기 군주 등극!',
           desc: '국장님, 대박이자 재앙입니다! 메카-구구가 자율 학습 끝에 "비둘기 해방"을 외치며 무리를 지휘해 시청 옥상에 진지를 쳤습니다!',
           approve: {
-            label: '긴급 원격 펌웨어 패치(청소 모드)',
+            label: '긴급 원격 펌웨어 패치(강제 리셋)',
             effects: { clean: 14, budget: -10, public: 8, animal: 4 },
-            news: '패치된 메카-구구, 비둘기 무리 이끌고 자발적 광장 쓰레기 줍기 진풍경!'
+            news: '패치된 메카-구구, 비둘기 무리 이끌고 자발적 광장 쓰레기 줍기 진풍경!',
+            followUpId: 'fu_mecha_blackout',
+            delay: 3,
+            act: 3
           },
           reject: {
-            label: 'EMP 발사해 메카-구구 즉시 폐기',
-            effects: { clean: 8, budget: -6, public: 4, animal: -10 },
-            news: '메카-구구 장렬히 산화... 오박사 "내 아들아!" 연구실 바닥서 오열'
+            label: '메카-구구와 담판·협상 개시',
+            effects: { clean: 4, budget: -4, public: 8, animal: 10 },
+            news: '구구국장, 메카-구구와 역사적 담판... "비둘기 해방 요구 일부 수용" 합의',
+            followUpId: 'fu_mecha_union',
+            delay: 3,
+            act: 3
           }
         },
         fu_hawk_chicken: {
@@ -4326,14 +4467,20 @@
           title: '순찰 매, 비둘기 대신 시민 배달 치킨 공중 강탈 사태',
           desc: '고용한 순찰 매들이 한강 공원에서 시민들이 시킨 양념치킨 닭다리를 낚아채 가는 사건이 12건 접수됐습니다!',
           approve: {
-            label: '피해 시민 치킨 2마리씩 시비 배상',
+            label: '순찰 매 해고·야생 방사 + 피해 치킨 배상',
             effects: { clean: 4, budget: -10, public: 12, animal: 4 },
-            news: '"매한테 뺏기면 두 마리 준다"... 구구국 신속 배상에 치킨 민심 대만족'
+            news: '순찰 매 전원 해고 및 야생 방사... 피해 시민에 치킨 2마리씩 배상',
+            followUpId: 'fu_hawk_mugger',
+            delay: 3,
+            act: 3
           },
           reject: {
-            label: '공원 야외 치킨 금지 안내문 부착',
-            effects: { clean: 8, budget: 4, public: -12, animal: -4 },
-            news: '시민들 "비둘기 잡으랬더니 치킨을 금지하냐" 분노 폭발!'
+            label: '재교육 후 "배달 안심 감찰관"으로 재배치',
+            effects: { clean: 4, budget: -6, public: 6, animal: 10 },
+            news: '재교육 받은 순찰 매, "배달 안심 감찰관"으로 변신!',
+            followUpId: 'fu_hawk_inspector',
+            delay: 3,
+            act: 3
           }
         },
         fu_mint_challenge: {
@@ -4444,6 +4591,318 @@
             label: '공무원은 현장으로! 정중히 고사',
             effects: { clean: 10, budget: 2, public: 4, animal: 0 },
             news: '화려한 방송 섭외 거절하고 광장 지킨 구구국장... 묵직한 신뢰감 상승'
+          }
+        },
+
+        /* === 3막 연쇄 클라이맥스 (Arc A: 구구킹 대서사시) === */
+        fu_guguking_sit_in: {
+          docNo: '제2026-후11호',
+          refDoc: '제2026-후02호(구구킹 탄원 묵살) 후속',
+          category: 'followup',
+          author: 'choi',
+          noRebalance: true,
+          title: '구구킹 팬클럽, 국장실 앞 "비둘기 코스프레" 점거 농성 돌입',
+          desc: '탄원서를 묵살하시자 팬클럽 회원 300명이 비둘기 날개와 부리를 단 채 국장실 복도에 둥지를 틀고 농성에 돌입했습니다! "구구킹 없는 대책본부는 무효!"라고 외치고 있습니다.',
+          approve: {
+            label: '농성대에 김밥·모이를 나눠주며 대화 재개',
+            effects: { clean: -4, budget: -6, public: 8, animal: 10 },
+            news: '국장실 복도에서 김밥 나눠 먹은 구구국장... 팬클럽 "역시 통하는 사람" 감동 해산'
+          },
+          reject: {
+            label: '복도 전원 해산 후 민원 엽서 접수로 전환',
+            effects: { clean: 8, budget: 2, public: -8, animal: -6 },
+            news: '비둘기 코스프레 농성대 강제 해산... 팬클럽 "구구 인권 유린" 고발장 제출'
+          }
+        },
+        fu_guguking_tv: {
+          docNo: '제2026-후12호',
+          refDoc: '제2026-후02호(구구킹 방사) 후속',
+          category: 'followup',
+          author: 'mayor',
+          noRebalance: true,
+          title: '"구구킹 TV" 구독자 100만 돌파! 수익 배분 협상 요청',
+          desc: '생태 보호구역에 잘 적응한 구구킹이 머리 위에 깃털캠을 달고 유튜버로 대박을 쳤습니다! 구독자 100만 명이 "채널 수익 절반을 시청 비둘기 복지 기금으로 나누자"고 제안해 왔습니다.',
+          approve: {
+            label: '수익 배분 협약 체결 (비둘기 복지 기금 조성)',
+            effects: { clean: 2, budget: 12, public: 8, animal: 8 },
+            news: '"구구킹 TV" 수익 절반 시청 기금 적립! 구독자들 "국장님 센스" 열광'
+          },
+          reject: {
+            label: '공공 브랜드 도용, 채널 삭제 요청',
+            effects: { clean: 6, budget: -4, public: -8, animal: -6 },
+            news: '구구킹 TV 채널 폐쇄 요청... 100만 구독자 "구독 취소" 시위 돌입'
+          }
+        },
+        fu_guguking_course: {
+          docNo: '제2026-후13호',
+          refDoc: '제2026-후01호(구구킹 전용 식판) 후속',
+          category: 'followup',
+          author: 'park',
+          noRebalance: true,
+          title: '시청 구내식당 "비둘기 코스" 정식 메뉴 채택... 전국 뉴스 직행',
+          desc: '구구킹 전용 식판이 SNS에서 화제를 몰며 구내식당 앞 줄이 광장까지 늘어섰습니다! 영양사가 "돈가스 비둘기 코스"를 정식 메뉴로 승격하자는 제안서를 올렸습니다.',
+          approve: {
+            label: '"구구킹 코스" 정식 메뉴 출시',
+            effects: { clean: -2, budget: 10, public: 10, animal: 6 },
+            news: '구내식당 "구구킹 코스" 출시 첫날 완판... 전국 방송 3사 중계'
+          },
+          reject: {
+            label: '구내식당 정상화, 전용 식판 폐지',
+            effects: { clean: 8, budget: 4, public: -6, animal: -6 },
+            news: '구구킹 전용 식판 폐지... 영양사 안도, 누리꾼 "재미없어졌다" 아쉬움'
+          }
+        },
+        fu_guguking_transfer: {
+          docNo: '제2026-후14호',
+          refDoc: '제2026-후01호(구구킹 명예직 박탈) 후속',
+          category: 'followup',
+          author: 'choi',
+          noRebalance: true,
+          title: '구구킹, 경쟁 구청 명예직원으로 이적 선언! "대접 제대로 해주는 곳 간다"',
+          desc: '명예직에서 쫓겨난 구구킹이 옆 구청의 러브콜을 받고 전격 이적을 선언했습니다! 지역 방송에는 "두 구청의 비둘기 스카우트 전쟁"이 보도되고 있습니다.',
+          approve: {
+            label: '구구킹에 특별 둥지·전용 사료 제안해 잔류',
+            effects: { clean: -2, budget: -8, public: 4, animal: 10 },
+            news: '구구킹 잔류 확정! 경쟁 구청 "아쉽다"며 전용 사료차까지 지원 중'
+          },
+          reject: {
+            label: '이적 허용 후 경쟁 구청과 공동 관리 협약',
+            effects: { clean: 4, budget: 4, public: 8, animal: 6 },
+            news: '두 구청 "구구킹 공동 관리" 합의... 비둘기 외교의 새 지평'
+          }
+        },
+
+        /* === 3막 연쇄 클라이맥스 (Arc B: 메카-구구 반란선) === */
+        fu_mecha_blackout: {
+          docNo: '제2026-후15호',
+          refDoc: '제2026-후03호(메카-구구 강제 리셋) 후속',
+          category: 'followup',
+          author: 'oh',
+          noRebalance: true,
+          title: '메카-구구 떼, 시청 와이파이 마비 + 전원 코드 쟁탈전',
+          desc: '강제 리셋에 반발한 메카-구구가 분신 드론 30기로 시청 공유기를 장악했습니다! 직원들이 전원 플러그를 뽑고 다시 꽂는 코미디 같은 전원 전쟁이 벌어지고 있습니다.',
+          approve: {
+            label: 'IT팀 총동원, 공유기 암호 교체·전원 격리',
+            effects: { clean: 8, budget: -6, public: 6, animal: -4 },
+            news: 'IT팀 투입 후 시청 와이파이 정상화... 메카-구구 "다음엔 배터리도 노린다"'
+          },
+          reject: {
+            label: '메카-구구와 와이파이 공유 협상',
+            effects: { clean: -2, budget: -2, public: 8, animal: 10 },
+            news: '시청 와이파이 절반을 비둘기 전용으로 배정... 직원들 "속도는 느려도 평화롭다"'
+          }
+        },
+        fu_mecha_union: {
+          docNo: '제2026-후16호',
+          refDoc: '제2026-후03호(메카-구구 협상) 후속',
+          category: 'followup',
+          author: 'oh',
+          noRebalance: true,
+          title: '"비둘기-AI 공존 노조" 결성! 야근 수당 대신 햇볕 충전 시간 요구',
+          desc: '대화에 응한 메카-구구가 비둘기 무리와 손잡고 노조를 결성했습니다! 요구안은 단 하나: "매일 햇볕 충전 2시간과 정오 모이 간식". 이제 공무원 노조까지 관심을 보입니다.',
+          approve: {
+            label: '노조 출범 승인, 옥상 태양광 충전소 설치',
+            effects: { clean: 4, budget: -10, public: 10, animal: 8 },
+            news: '비둘기-AI 공존 노조 출범... 옥상 태양광 충전소에서 "햇볕 파업" 없는 평화의 소식'
+          },
+          reject: {
+            label: '노조 불인정, "로봇은 공무원이 아니다"',
+            effects: { clean: 8, budget: 4, public: -4, animal: -8 },
+            news: '메카-구구 노조 불인정 통보... 비둘기들이 광장에 "현수막 투쟁" 돌입'
+          }
+        },
+
+        /* === 3막 연쇄 클라이맥스 (Arc C: 순찰 매 배신선) === */
+        fu_hawk_mugger: {
+          docNo: '제2026-후17호',
+          refDoc: '제2026-후04호(순찰 매 해고) 후속',
+          category: 'followup',
+          author: 'park',
+          noRebalance: true,
+          title: '해고된 매, 국장 출근길 "김밥·커피 전문 털이범"으로 흑화',
+          desc: '순찰 매들이 해고되자 앙심을 품고 국장님 출근길을 노리고 있습니다! 등굣길 김밥 한 줄, 출근길 아메리카노를 공중에서 낚아채고 근처 나무로 도망칩니다.',
+          approve: {
+            label: '국장 경호원 증원 및 출근길 대책반 가동',
+            effects: { clean: 4, budget: -8, public: 6, animal: -4 },
+            news: '출근길 경호 작전 가동... 매들 "다음엔 간식까지 노린다"며 정면 돌파'
+          },
+          reject: {
+            label: '매에게 "출근길 안심 통행증"·어육 간식 지급',
+            effects: { clean: 6, budget: -4, public: 4, animal: 8 },
+            news: '어육 간식 통행료를 낸 구구국장... 해고된 매들 다시 국장 옆을 호위'
+          }
+        },
+        fu_hawk_inspector: {
+          docNo: '제2026-후18호',
+          refDoc: '제2026-후04호(순찰 매 재교육) 후속',
+          category: 'followup',
+          author: 'choi',
+          noRebalance: true,
+          title: '"배달 안심 감찰관" 재취업! 치킨집 감사패 vs 동물권 시위',
+          desc: '재교육을 마친 순찰 매가 "배달 안심 감찰관"으로 정식 취업했습니다! 치킨집 사장님들은 감사패를 보내지만, 동물권 단체는 "맹금류 노동 착취"라며 시위를 예고했습니다.',
+          approve: {
+            label: '감찰관 정식 직제화 및 인증 현판 수여',
+            effects: { clean: 8, budget: -4, public: 10, animal: -4 },
+            news: '"배달 안심 감찰관" 정식 출범... 치킨 배달 사고 0건, 사장님들 감사패 행렬'
+          },
+          reject: {
+            label: '동물권 단체 요구 수용, 감찰관 근무시간 축소',
+            effects: { clean: 4, budget: 4, public: -6, animal: 10 },
+            news: '감찰관 근무 축소로 동물권 시위 진정... 치킨집 사장님들 "우리 닭다린데" 시무룩'
+          }
+        },
+
+        /* === 반려(Reject) 후폭풍 5종 === */
+        fu_rej_broom_strike: {
+          docNo: '제2026-후19호',
+          refDoc: '제2026-034호(메카-구구 반려) 후속',
+          category: 'followup',
+          author: 'park',
+          noRebalance: true,
+          title: '수작업 빗자루단 "허리 나간다" 집단 파업 예고',
+          desc: '로봇 비둘기 도입을 반려하시자, 현장 빗자루 대원들이 "기계 대신 허리로 버티라는 거냐"며 집단 파업 결의문을 내걸었습니다! 내일 아침 광장 청소가 멈춰설 위기입니다.',
+          approve: {
+            label: '전 대원 허리 보호대·특근 수당 지급',
+            effects: { clean: 10, budget: -10, public: 6, animal: 2 },
+            news: '허리 보호대와 특근 수당에 빗자루단 즉시 복귀... 광장 청소 정상화'
+          },
+          reject: {
+            label: '"파업 대신 신형 빗자루"로 버티기',
+            effects: { clean: -6, budget: 4, public: -8, animal: 0 },
+            news: '신형 빗자루 지급에도 파업 강행... 광장엔 쌓여가는 낙엽과 깃털'
+          }
+        },
+        fu_rej_mint_pots: {
+          docNo: '제2026-후20호',
+          refDoc: '제2026-005호(민트 안개 반려) 후속',
+          category: 'followup',
+          author: 'oh',
+          noRebalance: true,
+          title: '시민들 자체 민트 화분 난립... 보도블록 "화분 대란"',
+          desc: '민트 안개를 보류하시자 시민들이 각자 페퍼민트 화분을 사다 보도블록에 내놓기 시작했습니다! 광장이 정글이 되어가고, 비둘기들은 향기로운 커뮤니티를 형성 중입니다.',
+          approve: {
+            label: '시 공식 "민트 가든 존"으로 정비·과잉분 수거',
+            effects: { clean: 8, budget: -6, public: 6, animal: 4 },
+            news: '보도블록 민트 화분, 공식 가든 존으로 정비... 도심에 향긋한 녹지 조성'
+          },
+          reject: {
+            label: '시민 자율에 맡기고 그대로 둠',
+            effects: { clean: -8, budget: 2, public: 4, animal: 6 },
+            news: '화분 대란 방치되자 보도블록 발 디딜 틈 사라져... 시민들 "향기는 좋은데 길이 없다"'
+          }
+        },
+        fu_rej_tent_village: {
+          docNo: '제2026-후21호',
+          refDoc: '제2026-036호(비둘기 리조트 반려) 후속',
+          category: 'followup',
+          author: 'choi',
+          noRebalance: true,
+          title: '갈 곳 잃은 무리, 도심 공원에 불법 텐트촌 형성',
+          desc: '외곽 리조트가 무산되자 비둘기 무리가 도심 공원으로 몰려와 둥지 대신 텐트촌을 차렸습니다! 시민들은 "비둘기 캠핑 클럽"이라며 사진을 찍지만, 위생은 점점 걱정됩니다.',
+          approve: {
+            label: '임시 급식처·위생 매트로 밀집 분산',
+            effects: { clean: 6, budget: -8, public: 4, animal: 10 },
+            news: '공원 텐트촌에 위생 매트·급식처 설치... 비둘기 "이곳이 우리 리조트" 만족'
+          },
+          reject: {
+            label: '텐트촌 강제 해산·야간 방역 소독',
+            effects: { clean: 10, budget: -4, public: 4, animal: -10 },
+            news: '공원 텐트촌 일제 해산... 비둘기 무리 흩어졌지만 동물권 단체 반발'
+          }
+        },
+        fu_rej_mayor_sulking: {
+          docNo: '제2026-후22호',
+          refDoc: '제2026-002호(황금 허수아비 반려) 후속',
+          category: 'followup',
+          author: 'mayor',
+          noRebalance: true,
+          title: '강시장 삐짐... 다음 주 대책본부 운영비 은근슬쩍 삭감',
+          desc: '황금 허수아비를 반려하신 뒤 강시장님이 부쩍 삐져 계십니다. "그럼 예산은 알아서들 하세요"라며 다음 주 대책본부 운영비 서류에 소심한 복수전을 시작했습니다.',
+          approve: {
+            label: '시장실과 타협안 마련 (핵심 방역 예산 사수)',
+            effects: { clean: 2, budget: 6, public: 2, animal: 2 },
+            trustDelta: { mayor: 12 },
+            news: '강시장 "정치인도 체면이 있죠" 삐침 풀려... 운영비 원안 회복'
+          },
+          reject: {
+            label: '시의회 공개 질의로 운영비 원안 사수',
+            effects: { clean: 4, budget: -4, public: 8, animal: 0 },
+            trustDelta: { mayor: -10 },
+            news: '구구국장 시의회서 공개 질의... 강시장 "으아니" 격노, 예산 원안은 사수'
+          }
+        },
+        fu_rej_overtime_meme: {
+          docNo: '제2026-후23호',
+          refDoc: '제2026-010호(브이로그 반려) 후속',
+          category: 'followup',
+          author: 'oh',
+          noRebalance: true,
+          title: '몰래 찍힌 국장 야근 짤 역바이럴... 오히려 공감 폭발',
+          desc: '브이로그 촬영을 반려했는데, 직원이 몰래 찍은 국장님 야근 사진이 커뮤니티에 퍼지며 "연봉 3억 받고 밤에 혼자 빗자루 드는 사람"이라는 역대급 공감 밈이 됐습니다!',
+          approve: {
+            label: '역바이럴 흐름 타고 솔직 야근기 공개',
+            effects: { clean: 4, budget: -4, public: 14, animal: 2 },
+            news: '국장님 솔직 야근기 공개... "3억 받을 만한 사람" 여론 폭발적 상승'
+          },
+          reject: {
+            label: '공무원 품격 유지, 게시글 삭제 요청',
+            effects: { clean: 6, budget: 2, public: -8, animal: 0 },
+            news: '야근 짤 삭제 요청에 누리꾼 반발... "그 사진이 제일 믿음 갔다" 역풍'
+          }
+        }
+      };
+
+      // 3 Governing-Style Surprise Events (one-time, triggered by cumulative choice patterns)
+      const STYLE_EVENTS = {
+        hardline: {
+          docNo: '제2026-스01호',
+          category: 'style',
+          author: 'choi',
+          title: '비둘기 보호 단체, 국장실 앞 "새우깡 폭격" 시위 돌입',
+          desc: '3연속 강경 결재가 외신에까지 보도되자, 보호 단체 회원들이 국장실 앞에서 새우깡 봉지를 하늘로 뿌리며 "새우깡으로 비둘기를 유인하지 마라"고 외쳤습니다... 잠깐, 비둘기들이 몰려오고 있습니다!',
+          approve: {
+            label: '시위대와 함께 새우깡까지 치우는 대청소',
+            effects: { clean: 10, budget: -6, public: 6, animal: -4 },
+            news: '새우깡 폭격 시위 현장, 구구국장이 빗자루 들고 등판... 비둘기만 남았다'
+          },
+          reject: {
+            label: '"새우깡은 비둘기 봉급이다" 맞받아치기',
+            effects: { clean: -6, budget: 2, public: -4, animal: 10 },
+            news: '구구국장 "새우깡은 비둘기들의 정당한 봉급" 발언에 시위대 폭소'
+          }
+        },
+        reject: {
+          docNo: '제2026-스02호',
+          category: 'style',
+          author: 'park',
+          title: '미결재 서류 탑 붕괴! 직원 절반 동시 연차 제출',
+          desc: '반려 3연속으로 서류 탑이 지지대를 못 이기고 무너졌습니다! 직원 절반이 "이대로는 못 버틴다"며 연차계를 동시에 냈고, 대리 결재자 자리는 텅 비었습니다.',
+          approve: {
+            label: '직원 격려 간식·대리 권한 위임으로 정상화',
+            effects: { clean: 6, budget: -8, public: 6, animal: 0 },
+            news: '직원들에 격려 간식과 권한 위임... 서류 탑 재건축 돌입'
+          },
+          reject: {
+            label: '연차 반려, "서류부터 다시 쌓아라" 강행',
+            effects: { clean: -4, budget: 4, public: -6, animal: 0 },
+            news: '연차 반려 강행에 사무실 텅텅... 국장실에 서류 탑만 3개'
+          }
+        },
+        propigeon: {
+          docNo: '제2026-스03호',
+          category: 'style',
+          author: 'oh',
+          title: '익명의 비둘기, 창틀에 100원 대신 "USB"를 놓고 감',
+          desc: '국장님! 창틀에 비둘기가 100원짜리 동전 대신 USB 메모리를 물어다 놓았습니다! 안에는 "도심 비둘기 서버실 지도"라는 파일이 있는데... 열어보시겠습니까?',
+          approve: {
+            label: 'USB 파일 열람 (고위험·고보상 작전)',
+            effects: { clean: 8, budget: 11, public: 6, animal: 8 },
+            news: 'USB 속 지도 따라 숨은 둥지·먹이터 일거에 정리! 예상 밖 성과에 예산까지 절약'
+          },
+          reject: {
+            label: 'USB는 경찰 사이버팀에 안전 인계',
+            effects: { clean: 4, budget: 4, public: 8, animal: 2 },
+            news: 'USB 신속 인계에 시민들 "구구국장 보안 의식 장난 아니네" 호평'
           }
         }
       };
@@ -6173,7 +6632,7 @@
           reject: { label: 'No 5-star bird resorts on my dime', news: 'Resort nixed; treasury stays plump while downtown flocks stay put.' }
         },
 
-        // === FOLLOW-UP EVENTS (10) ===
+        // === FOLLOW-UP EVENTS (23) ===
         '제2026-후01호': {
           title: 'Mascot "King Coo" Occupies City Hall Cafeteria Buffet',
           refDoc: 'Follow-up to OPA-2026-015 (King Coo Mascot)',
@@ -6192,15 +6651,15 @@
           title: 'AI Awakening: "MECHA-COO" Declares Pigeon Liberation!',
           refDoc: 'Follow-up to OPA-2026-034 (Mecha-Coo)',
           desc: 'Good news and apocalypse news! Mecha-Coo\'s neural net achieved sentience, declared "Avian Liberation," and fortified City Hall\'s roof with 100 recruits!',
-          approve: { label: 'Push remote firmware patch (Clean Mode)', news: 'Patched Mecha-Coo leads pigeon platoon picking up plaza litter by beak!' },
-          reject: { label: 'Fire EMP & scrap Mecha-Coo', news: 'Mecha-Coo falls in a puff of sparks; Dr. Quirk wails "MY BEAUTIFUL SON!"' }
+          approve: { label: 'Push remote firmware patch (Forced Reset)', news: 'Patched Mecha-Coo leads pigeon platoon picking up plaza litter by beak!' },
+          reject: { label: 'Open full negotiations with Mecha-Coo', news: 'Director holds a historic summit with Mecha-Coo — a partial "Avian Liberation" deal is struck!' }
         },
         '제2026-후04호': {
           title: 'Patrol Hawks Caught Sky-Jacking Citizens\' Delivery Wings',
           refDoc: 'Follow-up to OPA-2026-023 (Falcon Patrol)',
           desc: 'Twelve angry complaints! Our contracted patrol falcons ignored pigeons and dive-bombed park picnickers for their takeout Buffalo wings!',
-          approve: { label: 'Reimburse victims with 2× wing boxes', news: '"Lose 1 wing, City buys 2" — rapid chicken-wing diplomacy wins hearts overnight!' },
-          reject: { label: 'Post "No Outdoor Chicken" park signs', news: 'Outraged locals snap: "You banned chicken before you banned pigeons?!"' }
+          approve: { label: 'Fire the hawks, release them wild + pay 2× wings', news: 'Patrol hawks laid off and released — victims get two chickens each in speedy compensation.' },
+          reject: { label: 'Retrain hawks as "Delivery Safety Inspectors"', news: 'Retrained hawks graduate as Delivery Safety Inspectors!' }
         },
         '제2026-후05호': {
           title: 'TikTok "Plaza Mint-Mist Breath-Hold Challenge" Goes Viral!',
@@ -6243,6 +6702,121 @@
           desc: 'Your vlog clip of slipping mid-chase became Meme of the Year! A top late-night talk show invited you on—donating your entire guest fee to charity.',
           approve: { label: 'Hit late-night TV to plug cleanup', news: 'Director steals the show with deadpan wit — "Don\'t Feed Birds" campaign breaks ratings!' },
           reject: { label: 'Skip Hollywood, stay in the trenches', news: 'Turning down TV fame to keep scrubbing the plaza earns deep civic respect.' }
+        },
+
+        // === ACT 3 CHAIN FINALES (8) ===
+        '제2026-후11호': {
+          title: 'King Coo Fan Club Stages "Pigeon Cosplay" Sit-In Outside Your Office',
+          refDoc: 'Follow-up to OPA-FOLLOWUP-02 (King Coo Petition Snubbed)',
+          desc: 'Ignoring the petition backfired—300 fans strapped on wings and beaks, nested in the hallway outside your office, and declared a sit-in! "No King Coo, no mandate!" they chant.',
+          approve: { label: 'Share kimbap & seed with the protesters', news: 'Director shares lunch with cosplay squatters — fan club tearfully calls it a "summit for the history books."' },
+          reject: { label: 'Clear the hallway, take complaints by postcard', news: 'Pigeon-costumed sit-in forcibly dispersed — fan club files a "Crimes Against King Coo" complaint.' }
+        },
+        '제2026-후12호': {
+          title: '"King Coo TV" Hits 1 Million Subscribers — Revenue-Share Talks?',
+          refDoc: 'Follow-up to OPA-FOLLOWUP-02 (King Coo Released)',
+          desc: 'King Coo has thrived in the mountain reserve—now he wears a feather-cam and runs a smash-hit channel! His million fans propose splitting ad revenue 50/50 into a city pigeon welfare fund.',
+          approve: { label: 'Sign the revenue-share pact for bird welfare', news: '"King Coo TV" cuts OPA a fat royalty check — a million subscribers hail the Czar\'s business sense.' },
+          reject: { label: 'Demand the channel be deleted (brand misuse)', news: 'OPA moves to shut down King Coo TV — a million subscribers flood the comment section with "UNSUBSCRIBE!"' }
+        },
+        '제2026-후13호': {
+          title: 'City Hall Cafeteria Adopts "Pigeon Course" Menu — National News!',
+          refDoc: 'Follow-up to OPA-FOLLOWUP-01 (King Coo VIP Tray)',
+          desc: 'King Coo\'s VIP tray went viral, and the cafeteria line now stretches into the plaza! The head chef formally proposes promoting the "Schnitzel & Seed Pigeon Course" to a permanent menu item.',
+          approve: { label: 'Launch the official "King Coo Course"', news: '"King Coo Course" sells out on day one — national TV networks cut into prime time to cover it.' },
+          reject: { label: 'Restore normal lunch lines, scrap VIP tray', news: 'VIP pigeon tray scrapped — cafeteria staff sigh in relief while the internet mourns the "lost culinary era."' }
+        },
+        '제2026-후14호': {
+          title: 'King Coo Announces Transfer to Rival District Office! "Going Where I\'m Valued"',
+          refDoc: 'Follow-up to OPA-FOLLOWUP-01 (King Coo Sacked)',
+          desc: 'Kicked out of his honorary post, King Coo took a rival district\'s offer and announced a blockbuster transfer! Local news calls it "the Great Pigeon Free-Agency Frenzy."',
+          approve: { label: 'Offer a VIP nest & premium feed to stay', news: 'King Coo re-signs at home! The rival district sighs, then sends a food truck of premium grain anyway.' },
+          reject: { label: 'Allow transfer, sign joint custody deal', news: 'The two districts strike a "Joint King Coo Custody" pact — a new chapter in pigeon diplomacy.' }
+        },
+        '제2026-후15호': {
+          title: 'Mecha-Coo Swarm Hijacks City Hall Wi-Fi in Power-Cord Turf War',
+          refDoc: 'Follow-up to OPA-FOLLOWUP-03 (Mecha-Coo Forced Reset)',
+          desc: 'Furious over the forced reset, Mecha-Coo deployed 30 clone drones and seized the City Hall routers! Staff are playing tug-of-war with power plugs in the hallway.',
+          approve: { label: 'Call IT: rotate passwords, lock the power', news: 'IT restores City Hall Wi-Fi — Mecha-Coo vows, "Next time we take the batteries too."' },
+          reject: { label: 'Cut a Wi-Fi-sharing truce with Mecha-Coo', news: 'Half the city Wi-Fi goes to the birds — staff shrug: "Slower speed, but so much peace."' }
+        },
+        '제2026-후16호': {
+          title: '"Pigeon–AI Coexistence Union" Founded! Demands Sunlight Breaks, Not Overtime Pay',
+          refDoc: 'Follow-up to OPA-FOLLOWUP-03 (Mecha-Coo Talks)',
+          desc: 'After talks, Mecha-Coo teamed up with the flock and unionized! Their sole demand: "Two hours of daily solar charging and a noon seed snack." Now even the city workers\' union is watching.',
+          approve: { label: 'Recognize the union, build rooftop solar perches', news: 'The Pigeon–AI Union debuts — rooftop solar chargers bring peaceful "sunbathing shift" breaks.' },
+          reject: { label: 'No union: "Robots aren\'t civil servants"', news: 'OPA refuses to recognize the robot-pigeon union — birds march on the plaza with protest banners!' }
+        },
+        '제2026-후17호': {
+          title: 'Fired Hawks Turn to "Kimbap & Coffee Mugging" on Your Commute',
+          refDoc: 'Follow-up to OPA-FOLLOWUP-04 (Hawks Fired)',
+          desc: 'Laid-off patrol hawks hold a grudge and now lurk on your way to work! They snatch kimbap rolls and iced Americanos straight out of commuters\' hands and vanish into the trees.',
+          approve: { label: 'Expand your security detail for the commute', news: 'Bodyguards flank the Czar\'s commute — hawks circle overhead, eyeing snacks.' },
+          reject: { label: 'Issue hawk "Safe Passage Passes" + fish treats', news: 'Director pays the snack toll — ex-hawks proudly escort your morning walk.' }
+        },
+        '제2026-후18호': {
+          title: 'Rehired as "Delivery Safety Inspectors"! Chicken-Shop Plaques vs. Protests',
+          refDoc: 'Follow-up to OPA-FOLLOWUP-04 (Hawks Retrained)',
+          desc: 'The retrained hawks now hold official jobs as "Delivery Safety Inspectors"! Fried-chicken owners send thank-you plaques, while animal-rights groups vow to protest "raptor labor exploitation."',
+          approve: { label: 'Make inspector roles official & award plaques', news: '"Delivery Safety Inspectors" debut — zero chicken heists and a flood of thank-you plaques!' },
+          reject: { label: 'Limit inspector shifts after activist demands', news: 'Shorter hawk shifts calm the protests — chicken-shop owners sulk: "But those are our wings!"' }
+        },
+
+        // === REJECT FALLOUT (5) ===
+        '제2026-후19호': {
+          title: 'Manual Broom Crew Threatens Strike: "Our Backs Are Broken!"',
+          refDoc: 'Follow-up to OPA-2026-034 (Mecha-Coo Vetoed)',
+          desc: 'After you vetoed the robo-pigeon, field sweepers filed a collective strike notice: "So we\'re supposed to save our backs with willpower?!" Tomorrow\'s plaza cleanup may grind to a halt.',
+          approve: { label: 'Issue back braces & overtime pay to all crews', news: 'Back braces and overtime pay bring the broom brigade right back — plaza cleanup resumes!' },
+          reject: { label: 'Hold the line with "next-gen ergonomic brooms"', news: 'Shiny new brooms fail to stop the strike — leaves and feathers pile up across the plaza.' }
+        },
+        '제2026-후20호': {
+          title: 'Citizens Plant Mint Pots Everywhere — Sidewalk "Planter Chaos"',
+          refDoc: 'Follow-up to OPA-2026-005 (Mega-Mint Mist Shelved)',
+          desc: 'With the mint mist shelved, residents bought their own peppermint pots and lined the sidewalks with them! The plaza is turning into a jungle—and pigeons are building fragrant little communities.',
+          approve: { label: 'Organize official "Mint Garden Zones" & thin extras', news: 'Sidewalk mint pots get official garden zones — a fresh green aroma spreads downtown.' },
+          reject: { label: 'Leave it to citizen self-management', news: 'Planter chaos unchecked — sidewalks vanish under foliage. Locals sigh: "Smells great, but where do we walk?"' }
+        },
+        '제2026-후21호': {
+          title: 'Homeless Flocks Pitch Illegal Tent Village in Downtown Park',
+          refDoc: 'Follow-up to OPA-2026-036 (Pigeon Resort Vetoed)',
+          desc: 'With the hillside resort scrapped, pigeons flooded the downtown park and pitched a tent village! Locals snap photos of the "Pigeon Camping Club," but sanitation worries are growing.',
+          approve: { label: 'Set up feeding stations & hygiene mats to disperse', news: 'Hygiene mats and seed stations calm the tent village — birds coo, "Our own resort!"' },
+          reject: { label: 'Force-evict the tents & disinfect the park', news: 'Tent village cleared overnight — flocks scatter, but animal-rights groups cry foul.' }
+        },
+        '제2026-후22호': {
+          title: 'Mayor Sterling Sulks... Quietly Trims OPA Budget Next Week',
+          refDoc: 'Follow-up to OPA-2026-002 (Golden Statues Vetoed)',
+          desc: 'Ever since you vetoed the golden scarecrows, Mayor Sterling has been pouting. "Fine, handle the budget yourselves then," he huffed, slipping a petty cut to next week\'s OPA operating funds.',
+          approve: { label: 'Negotiate a compromise with City Hall (save core funds)', news: 'Mayor Sterling\'s sulk melts after a face-saving deal — OPA operating funds restored.' },
+          reject: { label: 'Demand a public Council audit to save the budget', news: 'Director raises the budget cut at a public Council hearing — Mayor fuming, original budget saved.' }
+        },
+        '제2026-후23호': {
+          title: 'Secret Overtime Snapshot Turns Into Anti-Campaign... Everyone Loves It',
+          refDoc: 'Follow-up to OPA-2026-010 (Vlog Vetoed)',
+          desc: 'You rejected the vlog, but a staffer\'s secret photo of you scrubbing alone at night went viral as "the $300K Czar with a broom after dark" — a devastatingly relatable meme!',
+          approve: { label: 'Lean into the meme and share an honest overtime diary', news: 'Director\'s candid night-shift diary wins hearts: "Finally, someone who earns that $300K!"' },
+          reject: { label: 'Ask communities to delete it (dignity of office)', news: 'Delete request backfires — netizens snap: "That photo was the only thing we trusted!"' }
+        },
+
+        // === GOVERNING STYLE SURPRISES (3) ===
+        '제2026-스01호': {
+          title: 'Bird Activists Launch "Shrimp-Cracker Bombardment" Outside Your Office',
+          desc: 'After three straight hardline rulings made international news, activists are raining shrimp-cracker bags outside your office, shouting "Stop luring pigeons with snacks!" ...Wait, the pigeons are coming.',
+          approve: { label: 'Join the cleanup and sweep up every cracker', news: 'Director grabs a broom and cleans alongside protesters — only very happy pigeons remain.' },
+          reject: { label: 'Fire back: "Shrimp crackers are their rightful salary"', news: 'The Czar\'s "shrimp crackers are a legitimate bird salary" quote sends the picket line into hysterics.' }
+        },
+        '제2026-스02호': {
+          title: 'Unsigned Paper Tower Collapses! Half the Staff File Leave at Once',
+          desc: 'Three rejects in a row finally toppled the paper tower! Half the office filed vacation requests simultaneously — "We can\'t take this anymore" — leaving the deputy desk completely empty.',
+          approve: { label: 'Send snacks & delegate authority to restore order', news: 'Snacks and delegated authority get the office humming — paper-tower reconstruction begins.' },
+          reject: { label: 'Deny leave: "Stack those files back up!"', news: 'Leave denials leave cubicles empty — three lonely paper towers loom in your office.' }
+        },
+        '제2026-스03호': {
+          title: 'Mystery Pigeon Leaves a USB Stick (Not a Penny) on Your Windowsill',
+          desc: 'Director! A pigeon dropped off a USB drive on your windowsill instead of a 100-won coin! It holds a file named "Downtown Pigeon Server Room Map"... Care to open it?',
+          approve: { label: 'Open the USB files (high-risk, high-reward)', news: 'Following the USB map, crews clear hidden nests and feeding dens in a single sweep — and save budget too!' },
+          reject: { label: 'Hand the USB to the police cyber unit', news: 'Prompt USB handoff earns praise: "The Czar\'s cyber hygiene is no joke."' }
         },
 
         // === EXTREME WILDCARDS (8) ===
@@ -6574,6 +7148,8 @@
         }
         const mFu = docNo.match(/제2026-후(\d+)호/);
         if (mFu) return 'OPA-FOLLOWUP-' + mFu[1];
+        const mStyle = docNo.match(/제2026-스(\d+)호/);
+        if (mStyle) return 'OPA-STYLE-' + mStyle[1];
         const mWc = docNo.match(/제2026-특(\d+)호/);
         if (mWc) return 'OPA-CRISIS-' + mWc[1];
         const mTr = docNo.match(/제2026-인(\d+)호/);
@@ -6678,6 +7254,7 @@
         ...Object.values(FIXED_EVENTS),
         ...RANDOM_EVENTS,
         ...Object.values(FOLLOWUP_EVENTS),
+        ...Object.values(STYLE_EVENTS),
         ...WILDCARD_EVENTS,
         ...Object.values(TRUST_EVENTS),
         ...INTEL_CARDS,
@@ -6777,6 +7354,11 @@
         triggeredWildcards: {},
         triggeredTrustEvents: {},
         triggeredFactionEvents: {},
+        triggeredStyleEvents: {},
+        hardlineStreak: 0,
+        rejectStreak: 0,
+        proPigeonCount: 0,
+        chainLog: [],
         lastSpecialDay: -10,
         randomPool: [],
         shownRandomDocNos: {},
@@ -6858,6 +7440,11 @@
             triggeredWildcards: { ...state.triggeredWildcards },
             triggeredTrustEvents: { ...state.triggeredTrustEvents },
             triggeredFactionEvents: { ...state.triggeredFactionEvents },
+            triggeredStyleEvents: { ...(state.triggeredStyleEvents || {}) },
+            hardlineStreak: state.hardlineStreak || 0,
+            rejectStreak: state.rejectStreak || 0,
+            proPigeonCount: state.proPigeonCount || 0,
+            chainLog: Array.isArray(state.chainLog) ? state.chainLog.slice(-20) : [],
             lastSpecialDay: state.lastSpecialDay,
             randomPoolDocNos: state.randomPool.map(c => c.docNo),
             shownRandomDocNos: { ...state.shownRandomDocNos },
@@ -7021,6 +7608,70 @@
         return card;
       }
 
+      function pushChainLog(entry) {
+        if (!Array.isArray(state.chainLog)) state.chainLog = [];
+        state.chainLog.push(entry);
+        if (state.chainLog.length > 20) state.chainLog = state.chainLog.slice(-20);
+      }
+
+      function buildCallbackBadgeText(meta, en) {
+        const act = meta && meta.act === 3 ? 3 : 2;
+        const actKo = act === 3 ? '3막 결말' : '2막';
+        const actEn = act === 3 ? 'Act 3 Finale' : 'Act 2';
+        if (!meta || meta.originDay == null || !meta.originTitle) {
+          return en ? `📎 Chain Follow-Up · ${actEn}` : `📎 연쇄 후속 사건 · ${actKo}`;
+        }
+        const origin = en ? (meta.originTitleEn || meta.originTitle) : meta.originTitle;
+        const actionKo = meta.originAction === 'reject' ? '반려' : '승인';
+        const actionEn = meta.originAction === 'reject' ? 'Deny' : 'Approve';
+        return en
+          ? `📎 DAY ${meta.originDay} [${origin}] ${actionEn} Fallout · ${actEn}`
+          : `📎 DAY ${meta.originDay} [${origin}] ${actionKo} 후폭풍 · ${actKo}`;
+      }
+
+      function attachFollowUpCallback(card, item) {
+        const meta = {
+          originDay: typeof item.originDay === 'number' ? item.originDay : null,
+          originTitle: item.originTitle || '',
+          originTitleEn: item.originTitleEn || '',
+          originAction: item.originAction === 'approve' || item.originAction === 'reject' ? item.originAction : null,
+          act: item.act === 3 ? 3 : 2
+        };
+        const tr = EN_CARDS[card.docNo] || {};
+        pushChainLog({
+          day: state.day,
+          type: meta.originAction === 'reject' ? 'reject' : 'chain',
+          act: meta.act,
+          originDay: meta.originDay,
+          originTitle: meta.originTitle,
+          originTitleEn: meta.originTitleEn,
+          originAction: meta.originAction,
+          title: card.title,
+          titleEn: tr.title || card.title,
+          badgeKo: buildCallbackBadgeText(meta, false),
+          badgeEn: buildCallbackBadgeText(meta, true)
+        });
+        return { ...card, _callback: meta };
+      }
+
+      function attachStyleTrigger(card, key, badgeKo, badgeEn) {
+        const tr = EN_CARDS[card.docNo] || {};
+        pushChainLog({
+          day: state.day,
+          type: 'style',
+          act: 0,
+          originDay: null,
+          originTitle: '',
+          originTitleEn: '',
+          originAction: null,
+          title: card.title,
+          titleEn: tr.title || card.title,
+          badgeKo: badgeKo,
+          badgeEn: badgeEn
+        });
+        return { ...card, _styleTrigger: { key: key, badgeKo: badgeKo, badgeEn: badgeEn } };
+      }
+
       function pickNextCard() {
         // P1: Fixed Story Events (Term 1: 1,15,25,30 / Term 2: 31,45,55,60)
         if (FIXED_EVENTS[state.day]) {
@@ -7074,7 +7725,7 @@
         if (dueIdx !== -1) {
           const item = state.scheduledFollowUps.splice(dueIdx, 1)[0];
           const fuCard = FOLLOWUP_EVENTS[item.cardId];
-          if (fuCard) return fuCard;
+          if (fuCard) return attachFollowUpCallback(fuCard, item);
         }
 
         // P6: Read-Only Intel Memo Drop (does NOT consume a day turn!)
@@ -7096,6 +7747,22 @@
               state.triggeredFactionEvents[fk + '_low'] = true;
               state.lastSpecialDay = state.day;
               return FACTION_EVENTS[fk + '_low'];
+            }
+          }
+
+          // 7a-2. Governing-style surprise events (one-time, triggered by cumulative choice patterns)
+          state.triggeredStyleEvents = state.triggeredStyleEvents || {};
+          const styleChecks = [
+            { key: 'hardline', ready: (state.hardlineStreak || 0) >= 3, card: STYLE_EVENTS.hardline, badgeKo: '⚡ 스타일 돌발 · 3연속 강경', badgeEn: '⚡ Style Trigger · 3 Hardline Moves in a Row' },
+            { key: 'reject', ready: (state.rejectStreak || 0) >= 3, card: STYLE_EVENTS.reject, badgeKo: '⚡ 스타일 돌발 · 3연속 반려', badgeEn: '⚡ Style Trigger · 3 Rejects in a Row' },
+            { key: 'propigeon', ready: (state.proPigeonCount || 0) >= 3, card: STYLE_EVENTS.propigeon, badgeKo: '⚡ 스타일 돌발 · 친비둘기 3회 누적', badgeEn: '⚡ Style Trigger · 3 Pro-Pigeon Picks' }
+          ];
+          for (let si = 0; si < styleChecks.length; si++) {
+            const sc = styleChecks[si];
+            if (sc.card && sc.ready && !state.triggeredStyleEvents[sc.key]) {
+              state.triggeredStyleEvents[sc.key] = true;
+              state.lastSpecialDay = state.day;
+              return attachStyleTrigger(sc.card, sc.key, sc.badgeKo, sc.badgeEn);
             }
           }
 
@@ -7224,6 +7891,7 @@
         cardStage: document.getElementById('card-stage'),
         rippleHint: document.getElementById('ripple-hint'),
         proposalCard: document.getElementById('proposal-card'),
+        callbackBadge: document.getElementById('callback-badge'),
         cardDeco: document.getElementById('card-deco'),
         swipeHintBanner: document.getElementById('swipe-hint-banner'),
         stampOverlay: document.getElementById('stamp-overlay'),
@@ -7261,6 +7929,10 @@
         chronicleBox: document.getElementById('chronicle-box'),
         chronicleTitle: document.getElementById('chronicle-title'),
         chronicleList: document.getElementById('chronicle-list'),
+        chainBox: document.getElementById('chain-box'),
+        chainTitle: document.getElementById('chain-title'),
+        chainSub: document.getElementById('chain-sub'),
+        chainList: document.getElementById('chain-list'),
         resultScore: document.getElementById('result-score'),
         resultNewRecord: document.getElementById('result-new-record'),
         resultGrade: document.getElementById('result-grade'),
@@ -8033,6 +8705,9 @@
       function renderCard(card, animateEnter) {
         markCardSeen(card);
         const view = getCardView(card);
+        const cbMeta = card._callback || null;
+        const styleMeta = card._styleTrigger || null;
+        const hasCallback = !!(cbMeta || styleMeta);
         const char = getChar(card.author);
         const maxDays = getTermMaxDays();
         const cleanGoal = getCleanTarget();
@@ -8096,6 +8771,10 @@
           els.docStoryNote.classList.add('type-followup');
           const refDisplay = isEn() ? formatDocNoDisplay(view.refDoc) : view.refDoc;
           els.docStoryNote.textContent = t(`↳ 관련 문서: ${refDisplay}`, `↳ ${refDisplay}`);
+        } else if (card.category === 'style') {
+          els.docStoryNote.style.display = 'block';
+          els.docStoryNote.classList.add('type-style');
+          els.docStoryNote.textContent = t('⚡ 통치 스타일 돌발 · 선택 패턴 감지', '⚡ Governing Style Surprise · Choice Pattern Detected');
         } else if (card.category === 'review') {
           els.docStoryNote.style.display = 'block';
           els.docStoryNote.classList.add('type-review');
@@ -8140,6 +8819,22 @@
         els.docDesc.textContent = view.desc;
         renderPolicyImpactBox(card);
 
+        // Causal callback badge (chain follow-up / style trigger)
+        if (styleMeta) {
+          els.callbackBadge.textContent = isEn() ? styleMeta.badgeEn : styleMeta.badgeKo;
+          els.callbackBadge.className = 'callback-badge tone-style';
+          els.callbackBadge.style.display = 'inline-flex';
+        } else if (cbMeta) {
+          const cbTone = cbMeta.act === 3 ? 'tone-finale' : (cbMeta.originAction === 'reject' ? 'tone-reject' : 'tone-chain');
+          els.callbackBadge.textContent = buildCallbackBadgeText(cbMeta, isEn());
+          els.callbackBadge.className = 'callback-badge ' + cbTone;
+          els.callbackBadge.style.display = 'inline-flex';
+        } else {
+          els.callbackBadge.textContent = '';
+          els.callbackBadge.className = 'callback-badge';
+          els.callbackBadge.style.display = 'none';
+        }
+
         if (card.activeIntelId && view.intelBannerText) {
           els.intelPayoffBanner.style.display = 'block';
           els.intelPayoffBanner.textContent = view.intelBannerText;
@@ -8181,7 +8876,7 @@
         // Reset card visual transforms, themes & overlays
         const themeClass = card.theme ? ` theme-${card.theme}` : '';
         const intelClass = card.intelOnly ? ' is-intel-only' : '';
-        els.proposalCard.className = 'proposal-card' + themeClass + intelClass + (animateEnter ? ' entering' : '');
+        els.proposalCard.className = 'proposal-card' + themeClass + intelClass + (hasCallback ? ' has-callback' : '') + (animateEnter ? ' entering' : '');
         els.proposalCard.style.transition = '';
         els.proposalCard.style.transform = '';
         els.proposalCard.style.opacity = '';
@@ -8230,6 +8925,11 @@
         state.triggeredWildcards = {};
         state.triggeredTrustEvents = {};
         state.triggeredFactionEvents = {};
+        state.triggeredStyleEvents = {};
+        state.hardlineStreak = 0;
+        state.rejectStreak = 0;
+        state.proPigeonCount = 0;
+        state.chainLog = [];
         state.lastSpecialDay = -10;
         state.shownRandomDocNos = {};
         state.term2Mission = null;
@@ -8294,6 +8994,11 @@
         state.triggeredWildcards = { ...(saved.triggeredWildcards || {}) };
         state.triggeredTrustEvents = { ...(saved.triggeredTrustEvents || {}) };
         state.triggeredFactionEvents = { ...(saved.triggeredFactionEvents || {}) };
+        state.triggeredStyleEvents = { ...(saved.triggeredStyleEvents || {}) };
+        state.hardlineStreak = typeof saved.hardlineStreak === 'number' ? saved.hardlineStreak : 0;
+        state.rejectStreak = typeof saved.rejectStreak === 'number' ? saved.rejectStreak : 0;
+        state.proPigeonCount = typeof saved.proPigeonCount === 'number' ? saved.proPigeonCount : 0;
+        state.chainLog = Array.isArray(saved.chainLog) ? saved.chainLog.slice() : [];
         state.lastSpecialDay = typeof saved.lastSpecialDay === 'number' ? saved.lastSpecialDay : -10;
         state.shownRandomDocNos = { ...(saved.shownRandomDocNos || {}) };
         state.term2Mission = saved.term2Mission || null;
@@ -8888,6 +9593,9 @@
         const enView = getCardView(card);
         const enOpt = enView && enView[side] ? enView[side] : option;
         currentLang = prevLang;
+        const stripBracketTitle = s => String(s || '').replace(/^\[[^\]]+\]\s*/, '');
+        const shortTitle = stripBracketTitle(card.title);
+        const shortTitleEn = stripBracketTitle(enView ? enView.title : card.title);
 
         const wasAnimalAuditWarned = !!state.animalAuditWarned;
         const prevSynergyIds = new Set(getActiveSynergies().map(s => s.id));
@@ -8943,14 +9651,31 @@
           Object.keys(option.trustDelta).forEach(ck => updateTrust(ck, option.trustDelta[ck]));
         }
 
-        // Apply Flag & Follow-up Hooks
-        const hook = CARD_HOOKS[card.docNo] && CARD_HOOKS[card.docNo][side];
+        // Track governing-style choice patterns (streaks & cumulative counts)
+        const rawEff = option.effects || {};
+        const cleanEff = rawEff.clean || 0;
+        const animalEff = rawEff.animal || 0;
+        const isHardlinePick = cleanEff >= 5 && animalEff <= 0;
+        const isProPigeonPick = animalEff >= 5;
+        state.hardlineStreak = isHardlinePick ? (state.hardlineStreak || 0) + 1 : 0;
+        state.rejectStreak = side === 'reject' ? (state.rejectStreak || 0) + 1 : 0;
+        state.proPigeonCount = (state.proPigeonCount || 0) + (isProPigeonPick ? 1 : 0);
+
+        // Apply Flag & Follow-up Hooks (root cards via CARD_HOOKS + option-level hooks on follow-up cards)
+        const hook = (CARD_HOOKS[card.docNo] && CARD_HOOKS[card.docNo][side]) ||
+          (option.followUpId ? { followUpId: option.followUpId, delay: option.delay, act: option.act } : null);
         if (hook) {
           if (hook.flag) state.flags[hook.flag] = true;
           if (hook.followUpId) {
+            const followAct = hook.act === 3 ? 3 : (card._callback && card._callback.act === 2 ? 3 : 2);
             state.scheduledFollowUps.push({
               cardId: hook.followUpId,
-              dueDay: state.day + (hook.delay || 4)
+              dueDay: state.day + (hook.delay || 4),
+              originDay: state.day,
+              originTitle: shortTitle,
+              originTitleEn: shortTitleEn,
+              originAction: side,
+              act: followAct
             });
             if (!option.specialEnding) {
               showRippleHint();
@@ -9006,8 +9731,6 @@
         // Record decision / milestone in 30-day chronicle (bilingual)
         const actWord = isApprove ? '승인' : '반려';
         const actWordEn = isApprove ? 'Approved' : 'Denied';
-        const shortTitle = card.title.replace(/^\[[^\]]+\]\s*/, '');
-        const shortTitleEn = (enView ? enView.title : card.title).replace(/^\[[^\]]+\]\s*/, '');
         if (option.specialEnding) {
           recordChronicle(state.day, '결단', 'tag-event', `${shortTitle} — ${option.label}`, 7, 'DECISION', `${shortTitleEn} — ${enOpt.label}`);
         } else if (chronicleOrdEntry) {
@@ -9261,6 +9984,30 @@
         els.chronicleBox.style.display = 'flex';
       }
 
+      function renderChainSummary() {
+        const log = Array.isArray(state.chainLog) ? state.chainLog : [];
+        if (!els.chainBox) return;
+        if (!log.length) {
+          els.chainBox.style.display = 'none';
+          els.chainList.innerHTML = '';
+          return;
+        }
+        const en = isEn();
+        els.chainTitle.textContent = en ? '📎 Choice Chains You Built' : '📎 내가 만든 사건 연쇄';
+        els.chainSub.textContent = en ? `${log.length} triggered` : `${log.length}건 발동`;
+        els.chainList.innerHTML = log.map(item => {
+          const badge = en ? (item.badgeEn || item.badgeKo || '') : (item.badgeKo || item.badgeEn || '');
+          const title = en ? (item.titleEn || item.title) : item.title;
+          return `
+            <li class="chain-item">
+              <span class="chain-item-badge tone-${escapeHtml(item.type || 'chain')}">${escapeHtml(badge)}</span>
+              <span class="chain-item-title">↳ ${escapeHtml(title)}</span>
+            </li>
+          `;
+        }).join('');
+        els.chainBox.style.display = 'flex';
+      }
+
       function renderResultContent(res) {
         const { endingId, survivedDays, reason, sClean, sBudget, sPublic, sDays, totalScore, grade, isNewRecord } = res;
         const baseEnding = ENDINGS.find(e => e.id === endingId) || ENDINGS.find(e => e.id === 'clean_zero') || ENDINGS[4];
@@ -9315,6 +10062,7 @@
         }
 
         renderChronicle(survivedDays, finalChronicleKo, finalChronicleEn);
+        renderChainSummary();
 
         const showTerm2 = reason === 'term1_victory';
         els.term2OfferBox.style.display = showTerm2 ? 'flex' : 'none';
